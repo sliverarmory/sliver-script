@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "source": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "commit": "3811cd819c475ef0f76d080721e9c0129b77e78e",
-    "tree": "4ce2ee001dfdb16e73e5b8f35d1d13fbb2cb1cc6"
+    "commit": "dbcae12bef4b3c2612d23c73e3cedb2b0e27c74d",
+    "tree": "ae27435269c1bbfdf5b43a5a274c5c58c328ca26"
   },
   "toolchain": {
     "protoc": "35.1",
     "tsProto": "2.12.3"
   },
   "protobuf": {
-    "descriptorSetSha256": "65023884e513fd9ab17415bfd810b16374143a7eed692343b44e14d969fc4d98",
+    "descriptorSetSha256": "5b04ebdc87c4468e6eacb30e1a5643d01c8432c2ed6fd2aa1431aa5998748dfa",
     "files": [
       {
         "path": "commonpb/common.proto",
@@ -21,12 +21,16 @@
         "sha256": "78379f42b25af61f3af08a7396a2961e240813e79be859bdd8cefa261e07a8a8"
       },
       {
+        "path": "clientpb/hostmetrics.proto",
+        "sha256": "65f7508866d64617d42c59f85a4e7422d93bc6846a1d3c82ff3733b1ed75b1b9"
+      },
+      {
         "path": "sliverpb/sliver.proto",
         "sha256": "2b218bf61b12d2ec26611c37a34cef414211f202977fd928f83a14b16e36f5c7"
       },
       {
         "path": "rpcpb/services.proto",
-        "sha256": "29110ddbf6d0437e8a48ecb3153a362af9487068f76fe89c3ef5eb3d0481ae78"
+        "sha256": "697675c72fc6df31f83722b87959412935b4798e570796a3a00bc00596c51be7"
       },
       {
         "path": "dnspb/dns.proto",
@@ -43,12 +47,16 @@
         "sha256": "39a36f0e52e9b37f42b3e302afdd68297885c7f99d10a687656b309ac6511f1b"
       },
       {
+        "path": "clientpb/hostmetrics.ts",
+        "sha256": "516208f9d75fb167ba88146cca48133a20337dca8e0096cf7ec66a994824086e"
+      },
+      {
         "path": "sliverpb/sliver.ts",
         "sha256": "127ecb82c502908895d71446e3caf13c5676e79477c3499a56686cb544199726"
       },
       {
         "path": "rpcpb/services.ts",
-        "sha256": "04e9dae7c7ebccd788db8f86cfd7c5056647ffdec3d84d0de9f830ce4920cada"
+        "sha256": "a869720ae97a9298ad03610e63bc640c16bd0be769b42c9ca55cdf51e2d9ed0f"
       },
       {
         "path": "dnspb/dns.ts",

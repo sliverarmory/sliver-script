@@ -7,7 +7,7 @@
   },
   "sliver": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "sourceCommit": "3811cd819c475ef0f76d080721e9c0129b77e78e",
+    "sourceCommit": "dbcae12bef4b3c2612d23c73e3cedb2b0e27c74d",
     "protobufLock": "protobuf.lock.json"
   },
   "importedPaths": [
@@ -21,6 +21,7 @@
     "src/internal/tunnelManager.ts",
     "src/messageBudget.ts",
     "src/pb/clientpb/client.ts",
+    "src/pb/clientpb/hostmetrics.ts",
     "src/pb/commonpb/common.ts",
     "src/pb/dnspb/dns.ts",
     "src/pb/rpcpb/services.ts",
