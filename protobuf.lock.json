@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "source": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "commit": "f8430cecf7ceb5cb332c84fb36aba9b75188802d",
-    "tree": "430f88ba6707f253c628022e201084657ac5a3c2"
+    "commit": "3811cd819c475ef0f76d080721e9c0129b77e78e",
+    "tree": "4ce2ee001dfdb16e73e5b8f35d1d13fbb2cb1cc6"
   },
   "toolchain": {
     "protoc": "35.1",
     "tsProto": "2.12.3"
   },
   "protobuf": {
-    "descriptorSetSha256": "efc0e4a08540f795a38bcaa03e4081c94756ab70e83ca1db3ba3c8e0ac4d80d6",
+    "descriptorSetSha256": "65023884e513fd9ab17415bfd810b16374143a7eed692343b44e14d969fc4d98",
     "files": [
       {
         "path": "commonpb/common.proto",
@@ -18,7 +18,7 @@
       },
       {
         "path": "clientpb/client.proto",
-        "sha256": "2735e7725118eb80cd158abfbe159a351d76f5907ebd8d63e545640226f0ec5e"
+        "sha256": "78379f42b25af61f3af08a7396a2961e240813e79be859bdd8cefa261e07a8a8"
       },
       {
         "path": "sliverpb/sliver.proto",
@@ -40,7 +40,7 @@
       },
       {
         "path": "clientpb/client.ts",
-        "sha256": "2df6ba59a3c630271a992786c4658969c70a522bfa73fee9721098d531d4fa0b"
+        "sha256": "39a36f0e52e9b37f42b3e302afdd68297885c7f99d10a687656b309ac6511f1b"
       },
       {
         "path": "sliverpb/sliver.ts",

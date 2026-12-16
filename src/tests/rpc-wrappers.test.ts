@@ -99,22 +99,31 @@ test("SliverClient.lootRemove() forwards to rpc.lootRm()", async () => {
   expect(lootRm).toHaveBeenCalledWith({ ID: "loot-1" } as Loot, expect.objectContaining({ signal: expect.any(AbortSignal) }));
 });
 
+test("WebContent distinguishes an empty replacement from a legacy metadata update", () => {
+  const metadata = WebContent.decode(Buffer.alloc(0));
+  expect(metadata.ReplaceContent).toBe(false);
+  expect(WebContent.encode(metadata).finish()).toHaveLength(0);
+
+  const replacement = WebContent.create({ ReplaceContent: true });
+  const encoded = WebContent.encode(replacement).finish();
+  // Field 10 is the only value on the wire when replacing content with zero bytes.
+  expect(Buffer.from(encoded)).toEqual(Buffer.from([0x50, 0x01]));
+  expect(WebContent.decode(encoded)).toMatchObject({ Content: Buffer.alloc(0), ReplaceContent: true });
+});
+
 test("SliverClient.websiteUpdateContent() forwards to rpc.websiteUpdateContent()", async () => {
   const websiteUpdateContent = jest.fn(async () => ({ ID: "w", Name: "w", Contents: {} }));
 
   const client = new SliverClient(dummyConfig());
   (client as any).rpcClients.artifact = { websiteUpdateContent };
 
-  const wc: WebContent = {
+  const wc = WebContent.create({
     ID: "c",
     WebsiteID: "w",
     Path: "/index.html",
     ContentType: "text/html",
-    Size: "0",
-    OriginalFile: "",
-    Sha256: "",
     Content: Buffer.from("hi"),
-  };
+  });
 
   await client.websiteUpdateContent("w", { "/index.html": wc }, 5);
   expect(websiteUpdateContent).toHaveBeenCalledWith(
