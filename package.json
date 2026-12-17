@@ -14,7 +14,7 @@
     "pb": "npm run protobuf:generate",
     "protobuf:generate": "node ./scripts/protobuf.mjs --write",
     "protobuf:check": "node ./scripts/protobuf.mjs --check",
-    "docs": "typedoc --out ./docs/ ./src",
+    "docs": "typedoc --out ./docs/",
     "test": "jest --config jestconfig.json",
     "test:scripts": "node --test scripts/npm-release/*.test.mjs",
     "test:e2e": "npm run build:e2e && node ./e2e/run.mjs",
@@ -70,6 +70,8 @@
   },
   "overrides": {
     "dprint-node": "1.0.8",
+    "glob": "14.0.9",
+    "minimatch": "11.0.13",
     "ts-poet": "6.12.0"
   }
 }
