@@ -127,6 +127,9 @@ jobs:
 
       - name: Verify an existing identical publication
         if: steps.registry.outputs.already_published == 'true'
+        env:
+          RELEASE_VERIFY_TIMEOUT_MS: '300000'
+          RELEASE_VERIFY_INTERVAL_MS: '30000'
         run: node scripts/npm-release/release.mjs verify-published
 
       - name: Record dry-run result
@@ -149,7 +152,8 @@ jobs:
     needs: [prepare, build, e2e, dry-run]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Allow the 60-minute registry wait plus setup, upload, and cleanup.
+    timeout-minutes: 75
     environment: npm
     concurrency:
       group: npm-publish-sliver-script
@@ -207,7 +211,10 @@ jobs:
           DIST_TAG: ${{ needs.prepare.outputs.dist_tag }}
         run: npm publish "$TARBALL" --ignore-scripts --access public --tag "$DIST_TAG" --provenance --registry https://registry.npmjs.org
 
-      - name: Verify registry, downloaded bytes, and provenance metadata
+      - name: Wait for registry processing and verify publication
+        env:
+          RELEASE_VERIFY_TIMEOUT_MS: '3600000'
+          RELEASE_VERIFY_INTERVAL_MS: '30000'
         run: node scripts/npm-release/release.mjs verify-published
 
       - name: Record verified publication
