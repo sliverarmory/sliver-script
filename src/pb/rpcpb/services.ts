@@ -106,6 +106,7 @@ import {
   WGClientConfig,
   WGListenerReq,
 } from "../clientpb/client";
+import { HostMetricsQuery, HostMetricsReading, HostMetricsUpdate } from "../clientpb/hostmetrics";
 import { Empty, Response } from "../commonpb/common";
 import {
   CallExtension,
@@ -1906,6 +1907,31 @@ export const SliverRPCDefinition = {
       responseStream: false,
       options: {},
     },
+    /** Whole-host monitoring. Reports are bound to the active registration. */
+    reportHostMetrics: {
+      name: "ReportHostMetrics",
+      requestType: HostMetricsReading as typeof HostMetricsReading,
+      requestStream: true,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    getHostMetrics: {
+      name: "GetHostMetrics",
+      requestType: HostMetricsQuery as typeof HostMetricsQuery,
+      requestStream: false,
+      responseType: HostMetricsUpdate as typeof HostMetricsUpdate,
+      responseStream: false,
+      options: {},
+    },
+    watchHostMetrics: {
+      name: "WatchHostMetrics",
+      requestType: HostMetricsQuery as typeof HostMetricsQuery,
+      requestStream: false,
+      responseType: HostMetricsUpdate as typeof HostMetricsUpdate,
+      responseStream: true,
+      options: {},
+    },
   },
 } as const;
 
@@ -2290,6 +2316,19 @@ export interface SliverRPCServiceImplementation<CallContextExt = {}> {
     request: Empty,
     context: CallContext & CallContextExt,
   ): Promise<DeepPartial<CrackBenchmarkSnapshots>>;
+  /** Whole-host monitoring. Reports are bound to the active registration. */
+  reportHostMetrics(
+    request: AsyncIterable<HostMetricsReading>,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<Empty>>;
+  getHostMetrics(
+    request: HostMetricsQuery,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<HostMetricsUpdate>>;
+  watchHostMetrics(
+    request: HostMetricsQuery,
+    context: CallContext & CallContextExt,
+  ): ServerStreamingMethodResult<DeepPartial<HostMetricsUpdate>>;
 }
 
 export interface SliverRPCClient<CallOptionsExt = {}> {
@@ -2679,6 +2718,19 @@ export interface SliverRPCClient<CallOptionsExt = {}> {
     request: DeepPartial<Empty>,
     options?: CallOptions & CallOptionsExt,
   ): Promise<CrackBenchmarkSnapshots>;
+  /** Whole-host monitoring. Reports are bound to the active registration. */
+  reportHostMetrics(
+    request: AsyncIterable<DeepPartial<HostMetricsReading>>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<Empty>;
+  getHostMetrics(
+    request: DeepPartial<HostMetricsQuery>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<HostMetricsUpdate>;
+  watchHostMetrics(
+    request: DeepPartial<HostMetricsQuery>,
+    options?: CallOptions & CallOptionsExt,
+  ): AsyncIterable<HostMetricsUpdate>;
 }
 
 type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;

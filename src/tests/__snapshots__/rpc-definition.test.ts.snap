@@ -467,6 +467,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "responseStream": false,
     },
     {
+      "key": "getHostMetrics",
+      "name": "GetHostMetrics",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
       "key": "getHTTPC2ProfileByName",
       "name": "GetHTTPC2ProfileByName",
       "requestStream": false,
@@ -881,6 +887,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "responseStream": false,
     },
     {
+      "key": "reportHostMetrics",
+      "name": "ReportHostMetrics",
+      "requestStream": true,
+      "responseStream": false,
+    },
+    {
       "key": "restartJobs",
       "name": "RestartJobs",
       "requestStream": false,
@@ -1137,6 +1149,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "name": "Upload",
       "requestStream": false,
       "responseStream": false,
+    },
+    {
+      "key": "watchHostMetrics",
+      "name": "WatchHostMetrics",
+      "requestStream": false,
+      "responseStream": true,
     },
     {
       "key": "website",

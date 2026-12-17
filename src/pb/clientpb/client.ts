@@ -5892,6 +5892,11 @@ export interface WebContent {
   OriginalFile: string;
   Sha256: string;
   Content: Buffer;
+  /**
+   * Upload request only: replace stored bytes even when Content is empty.
+   * Empty Content without this flag preserves existing content during metadata updates.
+   */
+  ReplaceContent: boolean;
 }
 
 export interface WebsiteAddContent {
@@ -17888,6 +17893,7 @@ function createBaseWebContent(): WebContent {
     OriginalFile: "",
     Sha256: "",
     Content: Buffer.alloc(0),
+    ReplaceContent: false,
   };
 }
 
@@ -17916,6 +17922,9 @@ export const WebContent: MessageFns<WebContent> = {
     }
     if (message.Content.length !== 0) {
       writer.uint32(74).bytes(message.Content);
+    }
+    if (message.ReplaceContent !== false) {
+      writer.uint32(80).bool(message.ReplaceContent);
     }
     return writer;
   },
@@ -17997,6 +18006,14 @@ export const WebContent: MessageFns<WebContent> = {
             message.Content = Buffer.from(reader.bytes());
             continue;
           }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.ReplaceContent = reader.bool();
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -18019,6 +18036,7 @@ export const WebContent: MessageFns<WebContent> = {
       OriginalFile: isSet(object.OriginalFile) ? globalThis.String(object.OriginalFile) : "",
       Sha256: isSet(object.Sha256) ? globalThis.String(object.Sha256) : "",
       Content: isSet(object.Content) ? Buffer.from(bytesFromBase64(object.Content)) : Buffer.alloc(0),
+      ReplaceContent: isSet(object.ReplaceContent) ? globalThis.Boolean(object.ReplaceContent) : false,
     };
   },
 
@@ -18048,6 +18066,9 @@ export const WebContent: MessageFns<WebContent> = {
     if (message.Content.length !== 0) {
       obj.Content = base64FromBytes(message.Content);
     }
+    if (message.ReplaceContent !== false) {
+      obj.ReplaceContent = message.ReplaceContent;
+    }
     return obj;
   },
 
@@ -18064,6 +18085,7 @@ export const WebContent: MessageFns<WebContent> = {
     message.OriginalFile = object.OriginalFile ?? "";
     message.Sha256 = object.Sha256 ?? "";
     message.Content = object.Content ?? Buffer.alloc(0);
+    message.ReplaceContent = object.ReplaceContent ?? false;
     return message;
   },
 };
