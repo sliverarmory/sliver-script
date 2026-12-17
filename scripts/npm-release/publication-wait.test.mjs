@@ -294,7 +294,7 @@ test('verify-published command applies environment timing, reports progress and 
 });
 
 test('publish workflow leaves time for registry processing within each job deadline', async () => {
-  const workflow = await readFile(new URL('../../.github/workflows/npm-publish.yml', import.meta.url), 'utf8');
+  const workflow = (await readFile(new URL('../../.github/workflows/npm-publish.yml', import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
   const jobs = [...workflow.matchAll(/^  ([a-z][a-z-]*):\n([\s\S]*?)(?=^  [a-z][a-z-]*:\n|$(?![\s\S]))/gm)];
   const verificationJob = (name) => {
     const source = jobs.find(([, job]) => job === name)?.[2];
