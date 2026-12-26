@@ -7,7 +7,7 @@
   },
   "toolchain": {
     "protoc": "35.1",
-    "tsProto": "2.12.3"
+    "tsProto": "2.13.0"
   },
   "protobuf": {
     "descriptorSetSha256": "5b04ebdc87c4468e6eacb30e1a5643d01c8432c2ed6fd2aa1431aa5998748dfa",
@@ -40,27 +40,27 @@
     "outputs": [
       {
         "path": "commonpb/common.ts",
-        "sha256": "b76fae7ecaa37c314e3de5c987f835d98ed92aaeba4ce6344880ebe2dd61109b"
+        "sha256": "dc32c8bb0a9374319bbce844b1c7f4539a8612dc7a502922875c2a81eafee53f"
       },
       {
         "path": "clientpb/client.ts",
-        "sha256": "39a36f0e52e9b37f42b3e302afdd68297885c7f99d10a687656b309ac6511f1b"
+        "sha256": "e1d8f94d76fa8e484344186834f17becef83ee774a36f5bacf674ca044bada1d"
       },
       {
         "path": "clientpb/hostmetrics.ts",
-        "sha256": "516208f9d75fb167ba88146cca48133a20337dca8e0096cf7ec66a994824086e"
+        "sha256": "40d379e7ff607308b64466dbbd29c053da949f3c565d6533fc24dc94bae7dcfc"
       },
       {
         "path": "sliverpb/sliver.ts",
-        "sha256": "127ecb82c502908895d71446e3caf13c5676e79477c3499a56686cb544199726"
+        "sha256": "ef851120d9f136c4ed16f98ab4db5d4239892d70ea645940aa80cf168d432972"
       },
       {
         "path": "rpcpb/services.ts",
-        "sha256": "a869720ae97a9298ad03610e63bc640c16bd0be769b42c9ca55cdf51e2d9ed0f"
+        "sha256": "e2fc1e5ee6847c2a7ee5c561d0332cabf85e2abcdf0177d26a883fef90342416"
       },
       {
         "path": "dnspb/dns.ts",
-        "sha256": "52f219771c5ce15737b66360050807f94d2ffcad39906cfe1baebbd5307a8783"
+        "sha256": "429443bbe11b7cefc2a11dc07a0577b6a010cd978fa1108fa3cd88ce8799679f"
       }
     ],
     "pluginOptions": [
