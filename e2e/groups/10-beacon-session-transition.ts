@@ -27,6 +27,10 @@ export async function run(context: E2ESuiteContext): Promise<void> {
   );
   assert.equal(completed.task.Response.length, 0, "open-session completion has an empty protobuf response");
   assert.deepEqual(completed.response.C2s, [], "open-session empty response decodes safely");
+  const typedCompleted = await context.client.beaconTask(
+    completed.task.ID, sliverScript.sliverpb.OpenSession, { beaconId: beacon.ID },
+  ).wait(30);
+  assert.deepEqual(typedCompleted, completed.response, "typed handle accepts empty open-session completion");
 
   const event = await context.waitForEvent(
     cursor,
