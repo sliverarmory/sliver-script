@@ -99,9 +99,9 @@ export function createBeaconTaskHandle<T>(dependencies: BeaconTaskHandleDependen
   };
 
   const decodeCompleted = (task: BeaconTask): T => {
-    if (task.Response.length === 0) {
-      throw new BeaconTaskResponseError(taskId, `Beacon task ${taskId} returned an empty response`);
-    }
+    // Completed operations such as OpenSession and Reconfigure can return an
+    // empty protobuf message. The task state establishes completion; the codec
+    // determines whether its response bytes are valid.
     if (task.Response.length > BEACON_TASK_MAX_PAYLOAD_BYTES) {
       throw new BeaconTaskResponseError(taskId, `Beacon task ${taskId} response exceeds the bounded task limit`);
     }

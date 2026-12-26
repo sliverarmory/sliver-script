@@ -1,7 +1,10 @@
 import { SliverClient } from "../client";
 import type { SliverClientConfig } from "../config";
+import { OperationAbortedError, OperationTimeoutError } from "../internal/timeout";
 import { BeaconTask } from "../pb/clientpb/client";
 import { Envelope, RegisterExtension, RegisterExtensionReq } from "../pb/sliverpb/sliver";
+
+afterEach(() => jest.useRealTimers());
 
 function client(): SliverClient {
   const config: SliverClientConfig = {
@@ -111,4 +114,92 @@ test("native extension registration rejects oversized DLLs before RPC", async ()
     name: "rusthound-ce-a1", data: Buffer.alloc(32 * 1024 * 1024 + 1), os: "windows",
   })).toThrow("Native extension must contain");
   expect(registerExtension).not.toHaveBeenCalled();
+});
+
+test("pre-aborted native extension operations dispatch no artifact RPC", async () => {
+  const sliver = client();
+  const registerExtension = jest.fn();
+  const getBeaconTaskContent = jest.fn();
+  (sliver as any).rpcClients["workbench-artifact"] = { registerExtension, getBeaconTaskContent };
+  const controller = new AbortController();
+  controller.abort();
+  const operation = { signal: controller.signal };
+  const extension = { name: "rusthound-ce-a1", data: Buffer.from([1]), os: "windows" as const };
+
+  await expect(sliver.registerNativeExtensionSession("session-1", extension, operation))
+    .rejects.toBeInstanceOf(OperationAbortedError);
+  await expect(sliver.registerNativeExtensionBeacon("beacon-1", extension, operation))
+    .rejects.toBeInstanceOf(OperationAbortedError);
+  await expect(sliver.fetchNativeExtensionRegistrationTask("beacon-1", "task-1", extension.name, operation))
+    .rejects.toBeInstanceOf(OperationAbortedError);
+
+  expect(registerExtension).not.toHaveBeenCalled();
+  expect(getBeaconTaskContent).not.toHaveBeenCalled();
+  expect(extension.data).toEqual(Buffer.from([1]));
+});
+
+describe.each(["session", "beacon"] as const)("native extension %s registration deadlines", (target) => {
+  test.each([
+    ["signal-only default", undefined, 60],
+    ["explicit override", 2, 2],
+  ] as const)("uses the %s for local and wire timeouts", async (_label, timeoutSeconds, expectedSeconds) => {
+    jest.useFakeTimers();
+    const sliver = client();
+    let sentRequest: RegisterExtensionReq | undefined;
+    let transportSignal: AbortSignal | undefined;
+    const registerExtension = jest.fn((request: RegisterExtensionReq, { signal }: { signal: AbortSignal }) => {
+      sentRequest = request;
+      transportSignal = signal;
+      return new Promise<RegisterExtension>((_resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+      });
+    });
+    (sliver as any).rpcClients["workbench-artifact"] = { registerExtension };
+    const extension = { name: "rusthound-ce-a1", data: Buffer.from([1, 2, 3]), os: "windows" as const };
+    const operation = { timeoutSeconds, signal: new AbortController().signal };
+    const pending = target === "session"
+      ? sliver.registerNativeExtensionSession("session-1", extension, operation)
+      : sliver.registerNativeExtensionBeacon("beacon-1", extension, operation);
+    let settled = false;
+    const result = pending.catch((error: unknown) => { settled = true; return error; });
+
+    expect(sentRequest?.Request?.Timeout).toBe((BigInt(expectedSeconds) * 1_000_000_000n - 1n).toString());
+    await jest.advanceTimersByTimeAsync(expectedSeconds * 1_000 - 1);
+    expect(settled).toBe(false);
+    expect(transportSignal?.aborted).toBe(false);
+    await jest.advanceTimersByTimeAsync(1);
+    expect(await result).toBeInstanceOf(OperationTimeoutError);
+    expect(transportSignal?.aborted).toBe(true);
+    expect(sentRequest?.Data).toEqual(Buffer.alloc(3));
+    expect(extension.data).toEqual(Buffer.from([1, 2, 3]));
+    expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+test.each([
+  ["signal-only default", undefined, 30],
+  ["explicit override", 2, 2],
+] as const)("native extension task fetch respects the %s deadline", async (_label, timeoutSeconds, expectedSeconds) => {
+  jest.useFakeTimers();
+  const sliver = client();
+  let transportSignal: AbortSignal | undefined;
+  const getBeaconTaskContent = jest.fn((_request: { ID: string }, { signal }: { signal: AbortSignal }) => {
+    transportSignal = signal;
+    return new Promise<BeaconTask>((_resolve, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  });
+  (sliver as any).rpcClients["workbench-artifact"] = { getBeaconTaskContent };
+  let settled = false;
+  const result = sliver.fetchNativeExtensionRegistrationTask("beacon-1", "task-1", "rusthound-ce-a1", {
+    timeoutSeconds, signal: new AbortController().signal,
+  }).catch((error: unknown) => { settled = true; return error; });
+
+  await jest.advanceTimersByTimeAsync(expectedSeconds * 1_000 - 1);
+  expect(settled).toBe(false);
+  expect(transportSignal?.aborted).toBe(false);
+  await jest.advanceTimersByTimeAsync(1);
+  expect(await result).toBeInstanceOf(OperationTimeoutError);
+  expect(transportSignal?.aborted).toBe(true);
+  expect(jest.getTimerCount()).toBe(0);
 });

@@ -108,6 +108,11 @@ export async function run(context: E2ESuiteContext): Promise<void> {
   );
   assert.equal(reconfigured.queued.Response?.Err, "", "beacon reconfigure queue error");
   assert.equal(reconfigured.response.Response?.Err ?? "", "", "beacon reconfigure response error");
+  assert.equal(reconfigured.task.Response.length, 0, "reconfigure completion has an empty protobuf response");
+  const typedReconfigured = await context.client.beaconTask(
+    reconfigured.task.ID, sliverScript.sliverpb.Reconfigure, { beaconId: beacon.ID },
+  ).wait(rpcTimeoutSeconds);
+  assert.deepEqual(typedReconfigured, reconfigured.response, "typed handle accepts empty reconfigure completion");
 
   const afterReconfigure = await context.client.getBeacons(rpcTimeoutSeconds);
   assert.equal(

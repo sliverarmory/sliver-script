@@ -187,3 +187,90 @@ test("connect deadline includes reconciliation and closes old channels before a 
     jest.useRealTimers();
   }
 });
+
+test("cancellation during connection handoff cleans up before a concurrent connect succeeds", async () => {
+  const controller = new AbortController();
+  const channels: Array<{ close: jest.Mock }> = [];
+  const ordering: string[] = [];
+  createChannel.mockImplementation(() => {
+    const index = channels.length;
+    ordering.push(`create-${index}`);
+    const channel = { close: jest.fn(() => ordering.push(`close-${index}`)) };
+    channels.push(channel);
+    return channel;
+  });
+  // Place cancellation after connectUnlocked's final check, while its result
+  // is still being handed through the lifecycle and timeout promises.
+  const abortAfterMicrotasks = (remaining: number): void => {
+    queueMicrotask(() => remaining === 0 ? controller.abort() : abortAfterMicrotasks(remaining - 1));
+  };
+  const getVersion = jest.fn()
+    .mockImplementationOnce(async () => { abortAfterMicrotasks(5); return {}; })
+    .mockResolvedValue({});
+  createClient.mockImplementation(() => ({
+    getVersion,
+    events: jest.fn(() => emptyStream()),
+    tunnelData: jest.fn(() => emptyStream()),
+  }));
+  const client = new SliverClient(dummyConfig());
+  try {
+    const first = client.connect({ signal: controller.signal });
+    const firstRejected = expect(first).rejects.toBeInstanceOf(OperationAbortedError);
+    const second = client.connect(0);
+    await firstRejected;
+    await expect(second).resolves.toBe(client);
+    expect(client.isConnected).toBe(true);
+    expect(channels).toHaveLength(12);
+    expect(channels.slice(0, 6).every((channel) => channel.close.mock.calls.length === 1)).toBe(true);
+    expect(channels.slice(6).every((channel) => channel.close.mock.calls.length === 0)).toBe(true);
+    expect(ordering.indexOf("close-5")).toBeLessThan(ordering.indexOf("create-6"));
+    expect(getVersion).toHaveBeenCalledTimes(2);
+  } finally {
+    await client.disconnect();
+  }
+});
+
+test.each(["caller", "deadline"] as const)("%s cancellation while connect is queued leaves the existing operation usable", async (cause) => {
+  jest.useFakeTimers();
+  let resolveVersion!: (value: object) => void;
+  let reportVersionStarted!: () => void;
+  const versionStarted = new Promise<void>((resolve) => { reportVersionStarted = resolve; });
+  const getVersion = jest.fn(() => {
+    reportVersionStarted();
+    return new Promise<object>((resolve) => { resolveVersion = resolve; });
+  });
+  const close = jest.fn();
+  createChannel.mockReturnValue({ close });
+  createClient.mockImplementation(() => ({
+    getVersion,
+    events: jest.fn(() => emptyStream()),
+    tunnelData: jest.fn(() => emptyStream()),
+  }));
+  const client = new SliverClient(dummyConfig());
+  try {
+    const first = client.connect(0);
+    await versionStarted;
+    const controller = new AbortController();
+    const queued = client.connect({ timeoutSeconds: 1, signal: controller.signal });
+    const rejected = expect(queued).rejects.toBeInstanceOf(
+      cause === "caller" ? OperationAbortedError : OperationTimeoutError,
+    );
+    if (cause === "caller") controller.abort();
+    else await jest.advanceTimersByTimeAsync(1_000);
+    await rejected;
+    expect(createChannel).toHaveBeenCalledTimes(6);
+    expect(close).not.toHaveBeenCalled();
+    expect(jest.getTimerCount()).toBe(0);
+
+    resolveVersion({});
+    await expect(first).resolves.toBe(client);
+    await expect(client.connect(0)).resolves.toBe(client);
+    expect(client.isConnected).toBe(true);
+    expect(getVersion).toHaveBeenCalledTimes(1);
+    expect(createChannel).toHaveBeenCalledTimes(6);
+    expect(close).not.toHaveBeenCalled();
+  } finally {
+    await client.disconnect();
+    jest.useRealTimers();
+  }
+});

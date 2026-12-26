@@ -109,6 +109,48 @@ test("legacy numeric lsTask calls retain wait and gain status and cancellation",
   expect(cancelBeaconTask).toHaveBeenCalledTimes(1);
 });
 
+test.each([
+  { configured: 0, override: undefined, deadline: 0 },
+  { configured: 7, override: undefined, deadline: 7 },
+  { configured: 45, override: undefined, deadline: 45 },
+  { configured: 0, override: 2, deadline: 2 },
+  { configured: 7, override: 0, deadline: 0 },
+])("lsTask wait preserves $configured seconds unless overridden by $override", async ({ configured, override, deadline }) => {
+  jest.useFakeTimers();
+  const ls = jest.fn(async () => sliverpb.Ls.create({
+    Response: { Async: true, TaskID: taskId, BeaconID: beaconId },
+  }));
+  const getBeaconTaskContent = jest.fn(async () => metadata({ State: "pending", Response: Buffer.alloc(0) }));
+  const cancelBeaconTask = jest.fn();
+  const { client } = clientWithRpc({
+    control: { ls }, artifact: { cancelBeaconTask }, "task-content": { getBeaconTaskContent },
+  });
+  const handle = await client.interactBeacon(beaconId).lsTask("/fixture", configured);
+  const controller = new AbortController();
+  let settled = false;
+  const waiting = handle.wait({ signal: controller.signal, timeoutSeconds: override }).then(
+    () => { settled = true; return undefined; },
+    (error: unknown) => { settled = true; return error; },
+  );
+  try {
+    await jest.advanceTimersByTimeAsync(deadline === 0 ? 31_000 : deadline * 1_000 - 1);
+    expect(settled).toBe(false);
+    if (deadline === 0) {
+      controller.abort();
+      await expect(waiting).resolves.toBeInstanceOf(OperationAbortedError);
+    } else {
+      await jest.advanceTimersByTimeAsync(1);
+      expect(settled).toBe(true);
+      await expect(waiting).resolves.toMatchObject({ message: `Timeout waiting for beacon task result: ${taskId}` });
+    }
+    expect(cancelBeaconTask).not.toHaveBeenCalled();
+    expect(jest.getTimerCount()).toBe(0);
+  } finally {
+    controller.abort();
+    await waiting;
+  }
+});
+
 test("canceling a public handle's local wait leaves another wait and remote task intact", async () => {
   jest.useFakeTimers();
   let complete = false;

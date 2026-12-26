@@ -707,7 +707,7 @@ export class InteractiveBeacon extends BaseCommands {
           this.taskResult$,
           this.taskContentRpc,
           taskId,
-          waitTimeoutSeconds,
+          operationOptions(waitTimeoutSeconds, operationTimeoutSeconds(timeoutSeconds)),
         );
         return Ls.decode(taskContent.Response);
       },
@@ -1059,12 +1059,23 @@ export class SliverClient {
   }
 
   connect(options: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<this> {
-    let owner: AbortController | undefined;
-    return withTimeoutSignal(options, (signal) => this.enqueueLifecycle(() => this.connectUnlocked({
-      timeoutSeconds: operationTimeoutSeconds(options), signal,
-    }, (connection) => { owner = connection; })), () => this.enqueueLifecycle(async () => {
-      if (owner && this.eventsAbort === owner) await this.disconnectUnlocked();
-    }));
+    let finishHandoff!: () => void;
+    const handoff = new Promise<void>((resolve) => { finishHandoff = resolve; });
+    const result = withTimeoutSignal(options, (signal) => {
+      let owner: AbortController | undefined;
+      const connecting = this.enqueueLifecycle(() => this.connectUnlocked({
+        timeoutSeconds: operationTimeoutSeconds(options), signal,
+      }, (connection) => { owner = connection; }));
+      // Reserve cleanup before another lifecycle operation can adopt these
+      // channels. Cancellation can still win while the connection's result is
+      // being handed back through the promise chain.
+      void this.enqueueLifecycle(async () => {
+        await handoff;
+        if (signal.aborted && owner && this.eventsAbort === owner) await this.disconnectUnlocked();
+      }).catch(() => undefined);
+      return connecting;
+    });
+    return result.finally(finishHandoff);
   }
 
   private async connectUnlocked(options: OperationTimeout, onCreated: (owner: AbortController) => void): Promise<this> {
@@ -2721,8 +2732,9 @@ export class SliverClient {
   registerNativeExtensionSession(
     sessionId: string,
     extension: NativeExtensionRegistration,
-    timeoutSeconds = M4_DEFAULT_TIMEOUT_SECONDS,
+    timeoutSeconds: OperationTimeout = M4_DEFAULT_TIMEOUT_SECONDS,
   ): Promise<RegisterExtension> {
+    timeoutSeconds = operationOptions(timeoutSeconds, M4_DEFAULT_TIMEOUT_SECONDS);
     return this.registerNativeExtension(this.sessionRequest(sessionId, timeoutSeconds), extension, timeoutSeconds);
   }
 
@@ -2730,15 +2742,16 @@ export class SliverClient {
   registerNativeExtensionBeacon(
     beaconId: string,
     extension: NativeExtensionRegistration,
-    timeoutSeconds = M4_DEFAULT_TIMEOUT_SECONDS,
+    timeoutSeconds: OperationTimeout = M4_DEFAULT_TIMEOUT_SECONDS,
   ): Promise<RegisterExtension> {
+    timeoutSeconds = operationOptions(timeoutSeconds, M4_DEFAULT_TIMEOUT_SECONDS);
     return this.registerNativeExtension(this.beaconRequest(beaconId, timeoutSeconds), extension, timeoutSeconds);
   }
 
   private registerNativeExtension(
     request: CommonRequest,
     extension: NativeExtensionRegistration,
-    timeoutSeconds: number,
+    timeoutSeconds: OperationTimeout,
   ): Promise<RegisterExtension> {
     const name = checkedNativeExtensionName(extension.name);
     const init = checkedNativeExtensionInit(extension.init);
@@ -2774,7 +2787,7 @@ export class SliverClient {
     beaconId: string,
     taskId: string,
     expectedExtensionName: string,
-    timeoutSeconds = DEFAULT_TIMEOUT_SECONDS,
+    timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS,
   ): Promise<BeaconTask> {
     assertNonEmptyString(beaconId, "Beacon id");
     assertNonEmptyString(taskId, "Task id");

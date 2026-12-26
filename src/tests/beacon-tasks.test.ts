@@ -11,7 +11,7 @@ import {
 import { OperationAbortedError, OperationTimeoutError } from "../internal/timeout";
 import { BEACON_TASK_MAX_PAYLOAD_BYTES } from "../messageBudget";
 import { BeaconTask, Event } from "../pb/clientpb/client";
-import { Ping } from "../pb/sliverpb/sliver";
+import { OpenSession, Ping, Reconfigure } from "../pb/sliverpb/sliver";
 
 const taskId = "task-42";
 const beaconId = "beacon-42";
@@ -217,13 +217,47 @@ test("decoded target errors are typed and do not reveal target error text", asyn
 });
 
 test.each([
-  Buffer.alloc(0),
   Buffer.from([0xff]),
   Buffer.alloc(BEACON_TASK_MAX_PAYLOAD_BYTES + 1),
-])("rejects empty, malformed, or oversized terminal task bytes", async (bytes) => {
+])("rejects malformed or oversized terminal task bytes", async (bytes) => {
   const { handle, rpc } = setup();
   rpc.getBeaconTaskContent.mockResolvedValue(task({ Response: bytes }));
   await expect(handle.wait()).rejects.toBeInstanceOf(BeaconTaskResponseError);
+});
+
+test.each([
+  { name: "OpenSession", decoder: OpenSession, expected: { C2s: [], Delay: "0", Request: undefined, Response: undefined } },
+  { name: "Reconfigure", decoder: Reconfigure, expected: { Response: undefined } },
+])("decodes an empty completed $name response", async ({ decoder, expected }) => {
+  const completed = task({ Response: Buffer.alloc(0) });
+  const handle = createBeaconTaskHandle<unknown>({
+    taskId, beaconId, decoder, events: of<Event>(),
+    getRpc: () => ({ getBeaconTaskContent: async () => completed }),
+    cancel: async () => completed,
+  });
+
+  await expect(handle.wait()).resolves.toStrictEqual(expected);
+});
+
+test.each(["pending", "sent", ""])("does not decode an empty response in state %j before completion", async (state) => {
+  jest.useFakeTimers();
+  let current = task({ State: state, Response: Buffer.alloc(0) });
+  const decode = jest.fn(Reconfigure.decode);
+  const handle = createBeaconTaskHandle({
+    taskId, beaconId, decoder: { decode }, events: of<Event>(),
+    getRpc: () => ({ getBeaconTaskContent: async () => current }),
+    cancel: async () => current,
+  });
+  const waiting = handle.wait(5);
+  await jest.advanceTimersByTimeAsync(1_000);
+  expect(decode).not.toHaveBeenCalled();
+
+  current = task({ State: "completed", Response: Buffer.alloc(0) });
+  await jest.advanceTimersByTimeAsync(1_000);
+  await expect(waiting).resolves.toStrictEqual({ Response: undefined });
+  expect(decode).toHaveBeenCalledTimes(1);
+  expect(decode).toHaveBeenCalledWith(Buffer.alloc(0));
+  expect(jest.getTimerCount()).toBe(0);
 });
 
 test("each concurrent decoder receives independent response bytes", async () => {
