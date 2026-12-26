@@ -84,6 +84,21 @@ artifact integrity, and registry state, and publishes the tarball without
 running lifecycle scripts or rebuilding it. The existing `prepublishOnly`
 checks are covered explicitly by the required CI jobs before publication.
 
+npm can accept an upload before the new version is available for installation.
+After a successful upload, verification polls read-only registry endpoints every
+30 seconds for up to 60 minutes. It waits for the version, channel, provenance
+metadata, and tarball, logging the elapsed time and the reason for each retry.
+It never repeats the upload while waiting. The publish job allows 75 minutes
+for setup, upload, verification, and cleanup. A dry-run checking an existing
+publication uses a five-minute verification budget within its ten-minute job.
+
+The helper accepts `RELEASE_VERIFY_TIMEOUT_MS` and
+`RELEASE_VERIFY_INTERVAL_MS` as positive integer milliseconds. These default to
+3,600,000 and 30,000. Request and sleep durations are capped by the remaining
+verification budget. HTTP 429/5xx and transport interruptions can retry.
+Authentication failures, invalid metadata or URLs, conflicting hashes, oversized
+responses, and a channel pointing to a newer version fail immediately.
+
 Publication jobs are serialized. Success requires the registry version and
 channel to match, the downloaded tarball to match the tested bytes, and npm's
 provenance metadata to be present. The summary records those results. This
@@ -102,9 +117,11 @@ metadata check does not independently validate Sigstore attestation signatures.
   workflow skips uploading and verifies its current channel, downloaded bytes,
   and provenance metadata. It never overwrites an existing version or repairs
   dist-tags automatically.
-- If uploading succeeded but verification failed, rerun the failed jobs. npm
-  publication is not rolled back. Conflicting bytes or a newer channel version
-  cause a failure that requires maintainer review.
+- If verification exhausts the registry wait, first confirm the version is
+  available with `npm view sliver-script@<version> version`, then rerun the failed
+  jobs. An accepted upload can still be under npm review. Avoid another upload
+  while it is pending. The timeout reports the version and last observed failure.
+  Conflicting bytes or a newer channel version require maintainer review.
 
 For local release-helper tests, run:
 

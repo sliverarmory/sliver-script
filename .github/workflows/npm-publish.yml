@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up exact Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.21.0
           package-manager-cache: false
@@ -93,7 +93,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up exact Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.21.0
           package-manager-cache: false
@@ -102,7 +102,7 @@ jobs:
         run: test "$(npm --version)" = "11.19.0"
 
       - name: Download the checked tarball from this run
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: npm-release
           path: ${{ env.RELEASE_DIR }}
@@ -127,6 +127,9 @@ jobs:
 
       - name: Verify an existing identical publication
         if: steps.registry.outputs.already_published == 'true'
+        env:
+          RELEASE_VERIFY_TIMEOUT_MS: '300000'
+          RELEASE_VERIFY_INTERVAL_MS: '30000'
         run: node scripts/npm-release/release.mjs verify-published
 
       - name: Record dry-run result
@@ -149,7 +152,8 @@ jobs:
     needs: [prepare, build, e2e, dry-run]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Allow the 60-minute registry wait plus setup, upload, and cleanup.
+    timeout-minutes: 75
     environment: npm
     concurrency:
       group: npm-publish-sliver-script
@@ -171,7 +175,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up exact Node.js and npm registry
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.21.0
           registry-url: https://registry.npmjs.org
@@ -181,7 +185,7 @@ jobs:
         run: test "$(npm --version)" = "11.19.0"
 
       - name: Download the checked tarball from this run
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: npm-release
           path: ${{ env.RELEASE_DIR }}
@@ -207,7 +211,10 @@ jobs:
           DIST_TAG: ${{ needs.prepare.outputs.dist_tag }}
         run: npm publish "$TARBALL" --ignore-scripts --access public --tag "$DIST_TAG" --provenance --registry https://registry.npmjs.org
 
-      - name: Verify registry, downloaded bytes, and provenance metadata
+      - name: Wait for registry processing and verify publication
+        env:
+          RELEASE_VERIFY_TIMEOUT_MS: '3600000'
+          RELEASE_VERIFY_INTERVAL_MS: '30000'
         run: node scripts/npm-release/release.mjs verify-published
 
       - name: Record verified publication

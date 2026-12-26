@@ -124,6 +124,7 @@ export async function checkArtifact(env) {
 }
 
 class RetryableError extends Error {}
+class ResponseTooLargeError extends Error {}
 
 async function request(url, { fetchImpl = fetch, timeoutMs = 15_000, binary = false, allow404 = false } = {}) {
   let response;
@@ -146,10 +147,11 @@ async function request(url, { fetchImpl = fetch, timeoutMs = 15_000, binary = fa
   try {
     for await (const chunk of response.body) {
       size += chunk.length;
-      requireCondition(size <= limit, 'Registry response exceeded the size limit');
+      if (size > limit) throw new ResponseTooLargeError('Registry response exceeded the size limit');
       chunks.push(chunk);
     }
   } catch (error) {
+    if (error instanceof ResponseTooLargeError) throw error;
     throw new RetryableError(`Could not read registry response: ${error.message}`);
   }
   const bytes = Buffer.concat(chunks);
@@ -195,28 +197,77 @@ export function provenanceUrl(version) {
   return url.href;
 }
 
-export async function verifyPublished(artifact, { attempts = 6, retryDelayMs = 5_000, sleep = delay, ...options } = {}) {
-  requireCondition(Number.isInteger(attempts) && attempts > 0 && attempts <= 12, 'Verification attempts must be between 1 and 12');
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+export function verificationOptions(env = {}) {
+  const duration = (name, fallback) => {
+    const value = env[name] ?? String(fallback);
+    const milliseconds = Number(value);
+    requireCondition(Number.isSafeInteger(milliseconds) && milliseconds > 0 && String(milliseconds) === value,
+      `${name} must be a positive integer in milliseconds`);
+    return milliseconds;
+  };
+  return {
+    maxWaitMs: duration('RELEASE_VERIFY_TIMEOUT_MS', 60 * 60_000),
+    pollIntervalMs: duration('RELEASE_VERIFY_INTERVAL_MS', 30_000),
+  };
+}
+
+export async function verifyPublished(artifact, {
+  maxWaitMs = 60 * 60_000, pollIntervalMs = 30_000, timeoutMs = 15_000,
+  now = () => performance.now(), sleep = delay, onRetry = () => {}, ...options
+} = {}) {
+  for (const [name, value] of Object.entries({ maxWaitMs, pollIntervalMs, timeoutMs })) {
+    requireCondition(Number.isSafeInteger(value) && value > 0, `${name} must be a positive integer in milliseconds`);
+  }
+  const started = now();
+  const deadline = started + maxWaitMs;
+  let attempt = 0;
+  let lastError = new RetryableError('Published version is not visible in the registry yet');
+  const remaining = () => {
+    const milliseconds = Math.ceil(deadline - now());
+    if (milliseconds <= 0) {
+      throw new Error(
+        `Timed out waiting for npm publication of ${PACKAGE}@${artifact.version} after ${maxWaitMs}ms. `
+        + `Last observed failure: ${lastError.message}. Check npm version availability before rerunning the publish job.`,
+        { cause: lastError },
+      );
+    }
+    return milliseconds;
+  };
+  const requestOptions = () => ({ ...options, timeoutMs: Math.min(timeoutMs, remaining()) });
+
+  while (true) {
+    remaining();
+    attempt += 1;
     try {
-      const document = await readRegistry(options);
+      const document = await readRegistry(requestOptions());
+      remaining();
+      const current = document?.['dist-tags'][artifact.distTag];
+      if (current !== undefined) {
+        requireCondition(compareVersions(current, artifact.version) <= 0,
+          `npm dist-tag ${artifact.distTag} has advanced to newer version ${current}`);
+      }
       const version = publishedVersion(document, artifact);
       if (!version) throw new RetryableError('Published version is not visible in the registry yet');
-      if (document['dist-tags'][artifact.distTag] !== artifact.version) {
+      if (current !== artifact.version) {
         throw new RetryableError(`npm dist-tag ${artifact.distTag} does not point to ${artifact.version}`);
       }
       if (!version.dist?.attestations?.provenance) throw new RetryableError('Published provenance metadata is not visible yet');
       const provenance = provenanceUrl(version);
       const tarballUrl = `${REGISTRY}/${PACKAGE}/-/${artifact.filename}`;
       requireCondition(version.dist.tarball === tarballUrl, 'Registry tarball URL does not match the expected npm artifact');
-      const bytes = await request(tarballUrl, { ...options, binary: true });
+      const bytes = await request(tarballUrl, { ...requestOptions(), binary: true, allow404: true });
+      remaining();
+      if (bytes === null) throw new RetryableError('Published npm tarball is not visible in the registry yet');
       const actual = digests(bytes);
       requireCondition(actual.integrity === artifact.integrity && actual.shasum === artifact.shasum,
         'Downloaded npm tarball does not match the tested artifact');
       return { version: artifact.version, dist_tag: artifact.distTag, integrity: actual.integrity, provenance_url: provenance };
     } catch (error) {
-      if (!(error instanceof RetryableError) || attempt === attempts) throw error;
-      await sleep(retryDelayMs);
+      if (!(error instanceof RetryableError)) throw error;
+      lastError = error;
+      const retryInMs = Math.min(pollIntervalMs, remaining());
+      onRetry({ attempt, elapsedMs: Math.floor(now() - started), retryInMs, reason: error.message });
+      await sleep(retryInMs);
     }
   }
 }
@@ -231,7 +282,13 @@ export async function main(command, env = process.env) {
     if (command === 'check-artifact') {
       outputs = { tarball: artifact.tarball, version: artifact.version, dist_tag: artifact.distTag, integrity: artifact.integrity };
     } else {
-      outputs = command === 'registry-check' ? await registryCheck(artifact) : await verifyPublished(artifact);
+      outputs = command === 'registry-check' ? await registryCheck(artifact) : await verifyPublished(artifact, {
+        ...verificationOptions(env),
+        onRetry: ({ attempt, elapsedMs, retryInMs, reason }) => console.error(
+          `Waiting for npm publication of ${PACKAGE}@${artifact.version}. Attempt ${attempt}, `
+          + `${Math.floor(elapsedMs / 1000)}s elapsed, retry in ${Math.ceil(retryInMs / 1000)}s. ${reason}`,
+        ),
+      });
     }
   }
   for (const [key, value] of Object.entries(outputs)) {

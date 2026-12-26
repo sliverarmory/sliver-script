@@ -214,30 +214,6 @@ test('provenance URLs and predicate types must match npm SLSA metadata', () => {
   }
 });
 
-test('published verification retries propagation delays within a fixed attempt budget', async () => {
-  let calls = 0;
-  const sleeps = [];
-  const fetchImpl = async (url) => {
-    if (url.endsWith('.tgz')) return new Response(bytes);
-    calls += 1;
-    if (calls === 1) return new Response('{}', { status: 404 });
-    if (calls === 2) return new Response(JSON.stringify(registryDocument({ version: '1.2.5' })));
-    if (calls === 3) return new Response(JSON.stringify(registryDocument({ dist: { attestations: undefined } })));
-    return new Response(JSON.stringify(registryDocument()));
-  };
-  await verifyPublished(artifact, { attempts: 4, retryDelayMs: 10, sleep: async (ms) => sleeps.push(ms), fetchImpl });
-  assert.equal(calls, 4);
-  assert.deepEqual(sleeps, [10, 10, 10]);
-  calls = 0;
-  await assert.rejects(verifyPublished(artifact, { attempts: 2, sleep: async () => {}, fetchImpl: async () => {
-    calls += 1;
-    throw new Error('offline');
-  } }), /offline/);
-  assert.equal(calls, 2);
-  await assert.rejects(verifyPublished(artifact, { attempts: 2, sleep: async () => {}, fetchImpl: jsonFetch(registryDocument({ dist: { attestations: undefined } })) }),
-    /provenance metadata is not visible/);
-});
-
 test('published verification rejects unexpected download URLs before fetching them', async () => {
   let calls = 0;
   await assert.rejects(verifyPublished(artifact, { fetchImpl: async () => {

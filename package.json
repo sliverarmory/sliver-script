@@ -1,6 +1,6 @@
 {
   "name": "sliver-script",
-  "version": "2.0.0-rc.5",
+  "version": "2.0.0-rc.7",
   "description": "TypeScript/JavaScript Sliver client library",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -14,7 +14,7 @@
     "pb": "npm run protobuf:generate",
     "protobuf:generate": "node ./scripts/protobuf.mjs --write",
     "protobuf:check": "node ./scripts/protobuf.mjs --check",
-    "docs": "typedoc --out ./docs/ ./src",
+    "docs": "typedoc --out ./docs/",
     "test": "jest --config jestconfig.json",
     "test:scripts": "node --test scripts/npm-release/*.test.mjs",
     "test:e2e": "npm run build:e2e && node ./e2e/run.mjs",
@@ -55,7 +55,7 @@
     "@typescript/native": "npm:typescript@7.0.2",
     "jest": "^30.5.1",
     "ts-jest": "^29.4.12",
-    "ts-proto": "2.12.3",
+    "ts-proto": "2.13.0",
     "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
@@ -73,6 +73,8 @@
       "js-yaml": "4.3.2"
     },
     "dprint-node": "1.0.8",
+    "glob": "14.0.9",
+    "minimatch": "11.0.13",
     "ts-poet": "6.12.0"
   }
 }
