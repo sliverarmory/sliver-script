@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "source": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "commit": "dbcae12bef4b3c2612d23c73e3cedb2b0e27c74d",
-    "tree": "ae27435269c1bbfdf5b43a5a274c5c58c328ca26"
+    "commit": "47e6ecd02efacb94ed57606ffaf96c2eb63ea191",
+    "tree": "424c3d84c5654d4a1d70990fe5cc082723dc9419"
   },
   "toolchain": {
     "protoc": "35.1",
     "tsProto": "2.13.0"
   },
   "protobuf": {
-    "descriptorSetSha256": "5b04ebdc87c4468e6eacb30e1a5643d01c8432c2ed6fd2aa1431aa5998748dfa",
+    "descriptorSetSha256": "d4e91b7cbb5f1dca729f9b7a6459b3c7041d2743d761b0032cf2cbe151dbcf4b",
     "files": [
       {
         "path": "commonpb/common.proto",
@@ -18,7 +18,7 @@
       },
       {
         "path": "clientpb/client.proto",
-        "sha256": "78379f42b25af61f3af08a7396a2961e240813e79be859bdd8cefa261e07a8a8"
+        "sha256": "e3b7c8607f3c9ad5910132913d19d0e84777b182923bdcfa5c902d320737da87"
       },
       {
         "path": "clientpb/hostmetrics.proto",
@@ -30,11 +30,15 @@
       },
       {
         "path": "rpcpb/services.proto",
-        "sha256": "697675c72fc6df31f83722b87959412935b4798e570796a3a00bc00596c51be7"
+        "sha256": "3348e0e5889ad2e7555adc1afca098c5ee9abab9ee228b1c9a6348841ac58728"
       },
       {
         "path": "dnspb/dns.proto",
         "sha256": "960f188447fda858047224f3ef22f926e5b9afecc7a278807f6c764431a587a2"
+      },
+      {
+        "path": "clientpb/chat.proto",
+        "sha256": "25843d02f6a60d23ac6d5613134f36ebcd83fd24c8e804355f88c589cbe7a497"
       }
     ],
     "outputs": [
@@ -44,7 +48,7 @@
       },
       {
         "path": "clientpb/client.ts",
-        "sha256": "e1d8f94d76fa8e484344186834f17becef83ee774a36f5bacf674ca044bada1d"
+        "sha256": "31fdc0ddbdc0643f348e97736ea33611e591594f412846fea33374a4b49e3e9c"
       },
       {
         "path": "clientpb/hostmetrics.ts",
@@ -56,11 +60,15 @@
       },
       {
         "path": "rpcpb/services.ts",
-        "sha256": "e2fc1e5ee6847c2a7ee5c561d0332cabf85e2abcdf0177d26a883fef90342416"
+        "sha256": "5bd77ceea6c2a0b3818365216806197ea1af962d170862d9bc3ef34d166663c5"
       },
       {
         "path": "dnspb/dns.ts",
         "sha256": "429443bbe11b7cefc2a11dc07a0577b6a010cd978fa1108fa3cd88ce8799679f"
+      },
+      {
+        "path": "clientpb/chat.ts",
+        "sha256": "cb99e0b05a6f8df0d32ee86162513334e8424c54206c6d69094f6654163982df"
       }
     ],
     "pluginOptions": [

@@ -7,7 +7,7 @@
   },
   "sliver": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "sourceCommit": "dbcae12bef4b3c2612d23c73e3cedb2b0e27c74d",
+    "sourceCommit": "47e6ecd02efacb94ed57606ffaf96c2eb63ea191",
     "protobufLock": "protobuf.lock.json"
   },
   "importedPaths": [
@@ -52,6 +52,15 @@
         "src/internal/socks5Proxy.ts"
       ],
       "reason": "Provide stateful TCP, reverse TCP, and SOCKS5 forwarding handles with bounded queues, exact tunnel ownership, reconnect reconciliation, and observable lifecycle accounting."
+    },
+    {
+      "paths": [
+        "src/chat.ts",
+        "src/hostMetrics.ts",
+        "src/internal/chat.ts",
+        "src/internal/hostMetrics.ts"
+      ],
+      "reason": "Expose typed operator chat and host metrics helpers with bounded chat inputs, lossless cursors, registration metadata, and cancellable metric streams."
     },
     {
       "paths": [

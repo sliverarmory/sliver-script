@@ -1,10 +1,23 @@
 import { createGunzip, gzip as gzipCb } from "node:zlib";
 import { promisify } from "node:util";
 
-import { createChannel, createClient, type Channel } from "nice-grpc";
+import { createChannel, createClient, Metadata, type Channel } from "nice-grpc";
 import { BehaviorSubject, Subject, filter, map, type Observable } from "rxjs";
 
 import type { SliverClientConfig } from "./config";
+import type { ChatChannelOptions, ChatHistoryOptions, ChatPageOptions, ChatSearchOptions, ChatTarget } from "./chat";
+import {
+  chatChannelId,
+  chatChannelName,
+  chatChannelSettings,
+  chatCursor,
+  chatInteger,
+  chatOperatorName,
+  chatSearchTime,
+  chatTarget,
+  chatText,
+} from "./internal/chat";
+import { ChatMessageKind, ChatRole, type ChatEvent } from "./pb/clientpb/chat";
 import type {
   ForwardingOperationOptions,
   PortForward,
@@ -15,6 +28,8 @@ import type {
   Socks5Proxy,
   Socks5ProxyOptions,
 } from "./forwarding";
+import { HOST_METRICS_REGISTRATION_HEADER, type HostMetricsQueryOptions, type HostMetricsStreamOptions } from "./hostMetrics";
+import { HostMetricsOperation, hostMetricsIterator, hostMetricsQuery, hostMetricsReadings } from "./internal/hostMetrics";
 import { createSliverRpcCredentials } from "./internal/credentials";
 import { createPortForward, type ManagedPortForward } from "./internal/portForward";
 import {
@@ -24,7 +39,7 @@ import {
   requestStopReversePortForward,
 } from "./internal/reversePortForward";
 import { SocksTunnelLeases, startSocks5Proxy, type ManagedSocks5Proxy } from "./internal/socks5Proxy";
-import { operationOptions, operationTimeoutSeconds, OperationAbortedError, OperationTimeoutError, timeoutSecondsToNanoseconds, withTimeoutSignal } from "./internal/timeout";
+import { operationOptions, operationTimeoutSeconds, OperationAbortedError, OperationTimeoutError, timeoutSecondsToNanoseconds, validateTimeoutSeconds, withTimeoutSignal } from "./internal/timeout";
 import { TunnelManager, type TunnelTransportState } from "./internal/tunnelManager";
 import type { OperationTimeout } from "./internal/timeout";
 import { createBeaconTaskHandle, type BeaconTaskDecoder, type BeaconTaskHandle } from "./beaconTasks";
@@ -63,6 +78,7 @@ import type {
   UniqueWGIP,
 } from "./pb/clientpb/client";
 import type { Empty, Request as CommonRequest } from "./pb/commonpb/common";
+import type { HostMetricsReading, HostMetricsUpdate } from "./pb/clientpb/hostmetrics";
 import { SliverRPCDefinition } from "./pb/rpcpb/services";
 import type { SliverRPCClient } from "./pb/rpcpb/services";
 import { Download, Envelope, Ls, RegisterExtensionReq, RegistryType } from "./pb/sliverpb/sliver";
@@ -943,6 +959,7 @@ export class InteractiveSession extends BaseCommands {
 export class SliverClient {
   static readonly EVENT_BEACON_REGISTERED = "beacon-registered";
   static readonly EVENT_BEACON_TASKRESULT = "beacon-taskresult";
+  static readonly EVENT_CHAT = "operator-chat";
 
   private readonly empty = {};
   private readonly rpcClients: Partial<Record<RpcMessageDomain, SliverRPCClient>> = {};
@@ -960,6 +977,7 @@ export class SliverClient {
   private readonly managedSocks5Proxies = new Set<ManagedSocks5Proxy>();
   private readonly socksTunnelLeases = new SocksTunnelLeases();
   private readonly managedReversePortForwards = new Map<string, ManagedReversePortForward>();
+  private readonly hostMetricsOperations = new Set<HostMetricsOperation>();
 
   private readonly eventSubject = new Subject<Event>();
   readonly event$ = this.eventSubject.asObservable();
@@ -978,6 +996,13 @@ export class SliverClient {
   readonly client$ = this.event$.pipe(filter((event): event is Event & { Client: NonNullable<Event["Client"]> } =>
     event.Client !== undefined
   ));
+
+  /** Live chat events, including ephemeral read-state updates. Recover missed events with chatGetHistory(). */
+  readonly chat$ = this.event$.pipe(
+    filter((event): event is Event & { Chat: ChatEvent } =>
+      event.EventType === SliverClient.EVENT_CHAT && event.Chat !== undefined),
+    map((event) => event.Chat),
+  );
 
   readonly beacon$ = this.event$.pipe(filter((event) => event.EventType === SliverClient.EVENT_BEACON_REGISTERED));
   readonly taskResult$ = this.event$.pipe(filter((event) => event.EventType === SliverClient.EVENT_BEACON_TASKRESULT));
@@ -1124,6 +1149,8 @@ export class SliverClient {
     this.eventsAbort?.abort();
     this.eventsAbort = null;
 
+    for (const operation of this.hostMetricsOperations) operation.abort();
+
     for (const forward of this.managedReversePortForwards.values()) {
       forward.markDetached("client-disconnected");
     }
@@ -1208,6 +1235,68 @@ export class SliverClient {
 
   getSessions(timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<Sessions> {
     return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.getSessions(this.empty, { signal }));
+  }
+
+  /** Publish the session this operator is using; an empty id clears that selection. */
+  setActiveSession(sessionId = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<Empty> {
+    if (typeof sessionId !== "string" || (sessionId !== "" && !sessionId.trim())) {
+      throw new Error("Session id must be non-empty or an empty string to clear the active session");
+    }
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.setActiveSession({ SessionID: sessionId }, { signal }));
+  }
+
+  getHostMetrics(options: HostMetricsQueryOptions = {}, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<HostMetricsUpdate> {
+    const query = hostMetricsQuery(options);
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.getHostMetrics(query, { signal }));
+  }
+
+  /** Initial snapshot followed by deltas. Breaking iteration cancels the stream. */
+  watchHostMetrics(
+    options: HostMetricsQueryOptions = {},
+    operation: HostMetricsStreamOptions = {},
+  ): AsyncIterable<HostMetricsUpdate> {
+    const query = hostMetricsQuery(options);
+    validateTimeoutSeconds(operation.timeoutSeconds ?? 0);
+    const client = this;
+    return {
+      [Symbol.asyncIterator]() {
+        const rpc = client.inventoryRpc;
+        const scope = client.createHostMetricsOperation(operation);
+        try {
+          scope.signal.throwIfAborted();
+          return hostMetricsIterator(rpc.watchHostMetrics(query, { signal: scope.signal }), scope);
+        } catch (error) {
+          scope.dispose();
+          throw error;
+        }
+      },
+    };
+  }
+
+  /** Report for a live builder/crackstation registration negotiated with metrics v1. */
+  async reportHostMetrics(
+    registrationId: string,
+    readings: AsyncIterable<HostMetricsReading>,
+    operation: HostMetricsStreamOptions = {},
+  ): Promise<Empty> {
+    assertNonEmptyString(registrationId, "Host metrics registration id");
+    const rpc = this.rpc;
+    const scope = this.createHostMetricsOperation(operation);
+    try {
+      scope.signal.throwIfAborted();
+      return await rpc.reportHostMetrics(hostMetricsReadings(readings, scope.signal), {
+        signal: scope.signal,
+        metadata: Metadata({ [HOST_METRICS_REGISTRATION_HEADER]: registrationId }),
+      });
+    } finally {
+      scope.abort();
+    }
+  }
+
+  private createHostMetricsOperation(options: HostMetricsStreamOptions): HostMetricsOperation {
+    const scope = new HostMetricsOperation(options, (completed) => this.hostMetricsOperations.delete(completed));
+    if (!scope.signal.aborted) this.hostMetricsOperations.add(scope);
+    return scope;
   }
 
   getBeacons(timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<Beacons> {
@@ -3133,6 +3222,168 @@ export class SliverClient {
     return withTimeoutSignal(timeoutSeconds, (signal) =>
       this.artifactRpc.websiteRemoveContent({ Name: name, Paths: paths }, { signal }),
     );
+  }
+
+  /** Creates a channel owned by the authenticated operator. */
+  async chatCreateChannel(name: string, options: ChatChannelOptions = {}, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { Name: chatChannelName(name), ...chatChannelSettings(options) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatCreateChannel(request, { signal }));
+  }
+
+  /** Lists visible channels and retains NextName for exclusive name pagination. */
+  async chatListChannels(options: ChatPageOptions = {}, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = {
+      AfterName: options.afterName === undefined || options.afterName === "" ? "" : chatChannelName(options.afterName, true),
+      Limit: chatInteger(options.limit ?? 0, "Chat page limit", 200),
+    };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.chatListChannels(request, { signal }));
+  }
+
+  async chatGetChannel(channelId: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { ChannelID: chatChannelId(channelId) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatGetChannel(request, { signal }));
+  }
+
+  /** Omitted settings remain unchanged; empty text, false, and zero are explicit updates. */
+  async chatUpdateChannel(channelId: string, changes: ChatChannelOptions, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { ChannelID: chatChannelId(channelId), ...chatChannelSettings(changes) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatUpdateChannel(request, { signal }));
+  }
+
+  async chatJoinChannel(channelId: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { ChannelID: chatChannelId(channelId) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatJoinChannel(request, { signal }));
+  }
+
+  async chatPartChannel(channelId: string, reason = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    const request = { ChannelID: chatChannelId(channelId), Reason: chatText(reason, "Chat reason", 512) };
+    await withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatPartChannel(request, { signal }));
+  }
+
+  /** Setting OWNER transfers channel ownership under the server's authorization rules. */
+  async chatSetMemberRole(channelId: string, operatorName: string, role: ChatRole, reason = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    const request = {
+      ChannelID: chatChannelId(channelId),
+      OperatorName: chatOperatorName(operatorName),
+      Role: chatInteger(role, "Chat role", ChatRole.CHAT_ROLE_OWNER),
+      Reason: chatText(reason, "Chat reason", 512),
+    };
+    await withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatSetMemberRole(request, { signal }));
+  }
+
+  async chatInvite(channelId: string, operatorName: string, reason = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    const request = {
+      ChannelID: chatChannelId(channelId), OperatorName: chatOperatorName(operatorName),
+      Reason: chatText(reason, "Chat reason", 512),
+    };
+    await withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatInvite(request, { signal }));
+  }
+
+  async chatKick(channelId: string, operatorName: string, reason = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    const request = {
+      ChannelID: chatChannelId(channelId), OperatorName: chatOperatorName(operatorName),
+      Reason: chatText(reason, "Chat reason", 512),
+    };
+    await withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatKick(request, { signal }));
+  }
+
+  async chatBan(channelId: string, operatorName: string, reason = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    const request = {
+      ChannelID: chatChannelId(channelId), OperatorName: chatOperatorName(operatorName),
+      Reason: chatText(reason, "Chat reason", 512),
+    };
+    await withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatBan(request, { signal }));
+  }
+
+  async chatUnban(channelId: string, operatorName: string, reason = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    const request = {
+      ChannelID: chatChannelId(channelId), OperatorName: chatOperatorName(operatorName),
+      Reason: chatText(reason, "Chat reason", 512),
+    };
+    await withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatUnban(request, { signal }));
+  }
+
+  async chatListBans(channelId: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { ChannelID: chatChannelId(channelId) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.chatListBans(request, { signal }));
+  }
+
+  /** Sends a channel message or DM; MESSAGE, NOTICE, and ACTION all use this method. */
+  async chatSendMessage(
+    target: ChatTarget,
+    body: string,
+    kind: ChatMessageKind = ChatMessageKind.CHAT_MESSAGE_KIND_MESSAGE,
+    timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS,
+  ) {
+    const request = {
+      ...chatTarget(target),
+      Body: chatText(body, "Chat message", 4096, true),
+      Kind: chatInteger(kind, "Chat message kind", ChatMessageKind.CHAT_MESSAGE_KIND_ACTION),
+    };
+    if (!body.trim()) throw new Error("Chat message must not be empty");
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatSendMessage(request, { signal }));
+  }
+
+  /** Returns chronological events and private read state. All cursors remain decimal strings. */
+  async chatGetHistory(target: ChatTarget, options: ChatHistoryOptions = {}, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = {
+      ...chatTarget(target),
+      AfterID: chatCursor(options.afterId),
+      BeforeID: chatCursor(options.beforeId),
+      Limit: chatInteger(options.limit ?? 0, "Chat page limit", 200),
+    };
+    if (request.AfterID !== "0" && request.BeforeID !== "0") {
+      throw new Error("Chat history after and before cursors are mutually exclusive");
+    }
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.chatGetHistory(request, { signal }));
+  }
+
+  async chatListDMs(options: ChatPageOptions = {}, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = {
+      AfterName: chatOperatorName(options.afterName ?? "", true),
+      Limit: chatInteger(options.limit ?? 0, "Chat page limit", 200),
+    };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.chatListDMs(request, { signal }));
+  }
+
+  /** Empty text clears the authenticated operator's away status. */
+  async chatSetAway(message = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { Message: chatText(message, "Chat away message", 512) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatSetAway(request, { signal }));
+  }
+
+  /** Empty operatorName selects the authenticated caller. */
+  async chatGetPresence(operatorName = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { OperatorName: chatOperatorName(operatorName, true) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatGetPresence(request, { signal }));
+  }
+
+  /** Advances only the caller's read cursor. The server validates conversation membership and never rewinds it. */
+  async chatMarkRead(target: ChatTarget, throughId: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = { ...chatTarget(target), ThroughID: chatCursor(throughId) };
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatMarkRead(request, { signal }));
+  }
+
+  /** Searches literal message text. Retains HasMore and NextBeforeID for backward pagination. */
+  async chatSearch(query: string, options: ChatSearchOptions = {}, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    const request = {
+      ...(options.target === undefined ? { ChannelID: "", OperatorName: "" } : chatTarget(options.target)),
+      Query: chatText(query, "Chat search query", 512, true),
+      ActorName: chatOperatorName(options.actorName ?? "", true),
+      AfterTime: chatSearchTime(options.afterTime),
+      BeforeTime: chatSearchTime(options.beforeTime),
+      BeforeID: chatCursor(options.beforeId),
+      Limit: chatInteger(options.limit ?? 0, "Chat page limit", 200),
+    };
+    if (request.BeforeTime !== "0" && BigInt(request.AfterTime) >= BigInt(request.BeforeTime)) {
+      throw new RangeError("Chat search after time must precede before time");
+    }
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.chatSearch(request, { signal }));
+  }
+
+  /** Explicitly opens chat and attempts the server's one-time default-channel enrollment. */
+  async chatOpen(timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.chatOpen(this.empty, { signal }));
   }
 
   // --- High-level helpers (ergonomic wrappers) ---

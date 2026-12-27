@@ -309,6 +309,22 @@ async function verifyWebsiteLifecycle(
       RPC_TIMEOUT_SECONDS,
     );
     assert.equal(updated.Contents[path]?.ContentType, "application/xhtml+xml", "updated website content type");
+    assert.deepEqual(updated.Contents[path]?.Content, payload, "metadata-only update preserves website bytes");
+
+    await context.client.websiteAddContent(
+      websiteName,
+      { [path]: clientpb.WebContent.create({
+        Path: path,
+        ContentType: "application/xhtml+xml",
+        Content: Buffer.alloc(0),
+        ReplaceContent: true,
+      }) },
+      RPC_TIMEOUT_SECONDS,
+    );
+    const emptied = await context.client.website(websiteName, RPC_TIMEOUT_SECONDS);
+    assert.deepEqual(emptied.Contents[path]?.Content, Buffer.alloc(0), "explicit zero-byte replacement");
+    assert.equal(emptied.Contents[path]?.Size, "0", "empty replacement size");
+    assert.equal(emptied.Contents[path]?.Sha256, createHash("sha256").digest("hex"), "empty replacement digest");
 
     const withoutContent: ClientPB.Website = await context.client.websiteRemoveContent(
       websiteName,

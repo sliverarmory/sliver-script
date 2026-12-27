@@ -7,6 +7,32 @@
 /* eslint-disable */
 import type { CallContext, CallOptions } from "nice-grpc-common";
 import {
+  ChatBans,
+  ChatChannel,
+  ChatChannelReq,
+  ChatChannels,
+  ChatCreateChannelReq,
+  ChatDMs,
+  ChatEvent,
+  ChatHistory,
+  ChatHistoryReq,
+  ChatJoinChannelReq,
+  ChatListChannelsReq,
+  ChatListDMsReq,
+  ChatMarkReadReq,
+  ChatMemberActionReq,
+  ChatOpenState,
+  ChatPartChannelReq,
+  ChatPresence,
+  ChatPresenceReq,
+  ChatReadState,
+  ChatSearchReq,
+  ChatSearchResults,
+  ChatSendMessageReq,
+  ChatSetAwayReq,
+  ChatUpdateChannelReq,
+} from "../clientpb/chat";
+import {
   AIConversation,
   AIConversationMessage,
   AIConversationMessages,
@@ -87,6 +113,7 @@ import {
   RenameReq,
   RestartJobReq,
   Sessions,
+  SetActiveSessionReq,
   ShellcodeEncode,
   ShellcodeEncodeReq,
   ShellcodeEncoderMap,
@@ -294,6 +321,167 @@ export const SliverRPCDefinition = {
       responseStream: false,
       options: {},
     },
+    /** ** Operator Chat *** */
+    chatCreateChannel: {
+      name: "ChatCreateChannel",
+      requestType: ChatCreateChannelReq as typeof ChatCreateChannelReq,
+      requestStream: false,
+      responseType: ChatChannel as typeof ChatChannel,
+      responseStream: false,
+      options: {},
+    },
+    chatListChannels: {
+      name: "ChatListChannels",
+      requestType: ChatListChannelsReq as typeof ChatListChannelsReq,
+      requestStream: false,
+      responseType: ChatChannels as typeof ChatChannels,
+      responseStream: false,
+      options: {},
+    },
+    chatGetChannel: {
+      name: "ChatGetChannel",
+      requestType: ChatChannelReq as typeof ChatChannelReq,
+      requestStream: false,
+      responseType: ChatChannel as typeof ChatChannel,
+      responseStream: false,
+      options: {},
+    },
+    chatUpdateChannel: {
+      name: "ChatUpdateChannel",
+      requestType: ChatUpdateChannelReq as typeof ChatUpdateChannelReq,
+      requestStream: false,
+      responseType: ChatChannel as typeof ChatChannel,
+      responseStream: false,
+      options: {},
+    },
+    chatJoinChannel: {
+      name: "ChatJoinChannel",
+      requestType: ChatJoinChannelReq as typeof ChatJoinChannelReq,
+      requestStream: false,
+      responseType: ChatChannel as typeof ChatChannel,
+      responseStream: false,
+      options: {},
+    },
+    chatPartChannel: {
+      name: "ChatPartChannel",
+      requestType: ChatPartChannelReq as typeof ChatPartChannelReq,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    chatSetMemberRole: {
+      name: "ChatSetMemberRole",
+      requestType: ChatMemberActionReq as typeof ChatMemberActionReq,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    chatInvite: {
+      name: "ChatInvite",
+      requestType: ChatMemberActionReq as typeof ChatMemberActionReq,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    chatKick: {
+      name: "ChatKick",
+      requestType: ChatMemberActionReq as typeof ChatMemberActionReq,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    chatBan: {
+      name: "ChatBan",
+      requestType: ChatMemberActionReq as typeof ChatMemberActionReq,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    chatUnban: {
+      name: "ChatUnban",
+      requestType: ChatMemberActionReq as typeof ChatMemberActionReq,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    chatListBans: {
+      name: "ChatListBans",
+      requestType: ChatChannelReq as typeof ChatChannelReq,
+      requestStream: false,
+      responseType: ChatBans as typeof ChatBans,
+      responseStream: false,
+      options: {},
+    },
+    chatSendMessage: {
+      name: "ChatSendMessage",
+      requestType: ChatSendMessageReq as typeof ChatSendMessageReq,
+      requestStream: false,
+      responseType: ChatEvent as typeof ChatEvent,
+      responseStream: false,
+      options: {},
+    },
+    chatGetHistory: {
+      name: "ChatGetHistory",
+      requestType: ChatHistoryReq as typeof ChatHistoryReq,
+      requestStream: false,
+      responseType: ChatHistory as typeof ChatHistory,
+      responseStream: false,
+      options: {},
+    },
+    chatListDMs: {
+      name: "ChatListDMs",
+      requestType: ChatListDMsReq as typeof ChatListDMsReq,
+      requestStream: false,
+      responseType: ChatDMs as typeof ChatDMs,
+      responseStream: false,
+      options: {},
+    },
+    chatSetAway: {
+      name: "ChatSetAway",
+      requestType: ChatSetAwayReq as typeof ChatSetAwayReq,
+      requestStream: false,
+      responseType: ChatPresence as typeof ChatPresence,
+      responseStream: false,
+      options: {},
+    },
+    chatGetPresence: {
+      name: "ChatGetPresence",
+      requestType: ChatPresenceReq as typeof ChatPresenceReq,
+      requestStream: false,
+      responseType: ChatPresence as typeof ChatPresence,
+      responseStream: false,
+      options: {},
+    },
+    chatMarkRead: {
+      name: "ChatMarkRead",
+      requestType: ChatMarkReadReq as typeof ChatMarkReadReq,
+      requestStream: false,
+      responseType: ChatReadState as typeof ChatReadState,
+      responseStream: false,
+      options: {},
+    },
+    chatSearch: {
+      name: "ChatSearch",
+      requestType: ChatSearchReq as typeof ChatSearchReq,
+      requestStream: false,
+      responseType: ChatSearchResults as typeof ChatSearchResults,
+      responseStream: false,
+      options: {},
+    },
+    chatOpen: {
+      name: "ChatOpen",
+      requestType: Empty as typeof Empty,
+      requestStream: false,
+      responseType: ChatOpenState as typeof ChatOpenState,
+      responseStream: false,
+      options: {},
+    },
     /** ** Generic *** */
     kill: {
       name: "Kill",
@@ -325,6 +513,14 @@ export const SliverRPCDefinition = {
       requestType: Empty as typeof Empty,
       requestStream: false,
       responseType: Sessions as typeof Sessions,
+      responseStream: false,
+      options: {},
+    },
+    setActiveSession: {
+      name: "SetActiveSession",
+      requestType: SetActiveSessionReq as typeof SetActiveSessionReq,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
       responseStream: false,
       options: {},
     },
@@ -1942,12 +2138,46 @@ export interface SliverRPCServiceImplementation<CallContextExt = {}> {
   clientLog(request: AsyncIterable<ClientLogData>, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
   /** ** Operator Commands *** */
   getOperators(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<Operators>>;
+  /** ** Operator Chat *** */
+  chatCreateChannel(
+    request: ChatCreateChannelReq,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<ChatChannel>>;
+  chatListChannels(
+    request: ChatListChannelsReq,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<ChatChannels>>;
+  chatGetChannel(request: ChatChannelReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatChannel>>;
+  chatUpdateChannel(
+    request: ChatUpdateChannelReq,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<ChatChannel>>;
+  chatJoinChannel(
+    request: ChatJoinChannelReq,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<ChatChannel>>;
+  chatPartChannel(request: ChatPartChannelReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  chatSetMemberRole(request: ChatMemberActionReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  chatInvite(request: ChatMemberActionReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  chatKick(request: ChatMemberActionReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  chatBan(request: ChatMemberActionReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  chatUnban(request: ChatMemberActionReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  chatListBans(request: ChatChannelReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatBans>>;
+  chatSendMessage(request: ChatSendMessageReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatEvent>>;
+  chatGetHistory(request: ChatHistoryReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatHistory>>;
+  chatListDMs(request: ChatListDMsReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatDMs>>;
+  chatSetAway(request: ChatSetAwayReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatPresence>>;
+  chatGetPresence(request: ChatPresenceReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatPresence>>;
+  chatMarkRead(request: ChatMarkReadReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatReadState>>;
+  chatSearch(request: ChatSearchReq, context: CallContext & CallContextExt): Promise<DeepPartial<ChatSearchResults>>;
+  chatOpen(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<ChatOpenState>>;
   /** ** Generic *** */
   kill(request: KillReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
   reconfigure(request: ReconfigureReq, context: CallContext & CallContextExt): Promise<DeepPartial<Reconfigure>>;
   rename(request: RenameReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
   /** ** Sessions *** */
   getSessions(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<Sessions>>;
+  setActiveSession(request: SetActiveSessionReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
   /** **Threat monitoring *** */
   monitorStart(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<Response>>;
   monitorStop(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
@@ -2338,12 +2568,46 @@ export interface SliverRPCClient<CallOptionsExt = {}> {
   clientLog(request: AsyncIterable<DeepPartial<ClientLogData>>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
   /** ** Operator Commands *** */
   getOperators(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<Operators>;
+  /** ** Operator Chat *** */
+  chatCreateChannel(
+    request: DeepPartial<ChatCreateChannelReq>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<ChatChannel>;
+  chatListChannels(
+    request: DeepPartial<ChatListChannelsReq>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<ChatChannels>;
+  chatGetChannel(request: DeepPartial<ChatChannelReq>, options?: CallOptions & CallOptionsExt): Promise<ChatChannel>;
+  chatUpdateChannel(
+    request: DeepPartial<ChatUpdateChannelReq>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<ChatChannel>;
+  chatJoinChannel(
+    request: DeepPartial<ChatJoinChannelReq>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<ChatChannel>;
+  chatPartChannel(request: DeepPartial<ChatPartChannelReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  chatSetMemberRole(request: DeepPartial<ChatMemberActionReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  chatInvite(request: DeepPartial<ChatMemberActionReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  chatKick(request: DeepPartial<ChatMemberActionReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  chatBan(request: DeepPartial<ChatMemberActionReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  chatUnban(request: DeepPartial<ChatMemberActionReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  chatListBans(request: DeepPartial<ChatChannelReq>, options?: CallOptions & CallOptionsExt): Promise<ChatBans>;
+  chatSendMessage(request: DeepPartial<ChatSendMessageReq>, options?: CallOptions & CallOptionsExt): Promise<ChatEvent>;
+  chatGetHistory(request: DeepPartial<ChatHistoryReq>, options?: CallOptions & CallOptionsExt): Promise<ChatHistory>;
+  chatListDMs(request: DeepPartial<ChatListDMsReq>, options?: CallOptions & CallOptionsExt): Promise<ChatDMs>;
+  chatSetAway(request: DeepPartial<ChatSetAwayReq>, options?: CallOptions & CallOptionsExt): Promise<ChatPresence>;
+  chatGetPresence(request: DeepPartial<ChatPresenceReq>, options?: CallOptions & CallOptionsExt): Promise<ChatPresence>;
+  chatMarkRead(request: DeepPartial<ChatMarkReadReq>, options?: CallOptions & CallOptionsExt): Promise<ChatReadState>;
+  chatSearch(request: DeepPartial<ChatSearchReq>, options?: CallOptions & CallOptionsExt): Promise<ChatSearchResults>;
+  chatOpen(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<ChatOpenState>;
   /** ** Generic *** */
   kill(request: DeepPartial<KillReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
   reconfigure(request: DeepPartial<ReconfigureReq>, options?: CallOptions & CallOptionsExt): Promise<Reconfigure>;
   rename(request: DeepPartial<RenameReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
   /** ** Sessions *** */
   getSessions(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<Sessions>;
+  setActiveSession(request: DeepPartial<SetActiveSessionReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
   /** **Threat monitoring *** */
   monitorStart(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<Response>;
   monitorStop(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<Empty>;

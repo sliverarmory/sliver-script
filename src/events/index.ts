@@ -4,6 +4,7 @@ export enum Events {
     SessionDisconnected = 'session-disconnected',
     ClientJoined = 'client-joined',
     ClientLeft = 'client-left',
+    Chat = 'operator-chat',
     Canary = 'canary',
     JobStarted = 'job-started',
     JobStopped = 'job-stopped',

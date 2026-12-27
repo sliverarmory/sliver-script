@@ -14,7 +14,9 @@ keeping each area of client behavior independently identifiable in diagnostics.
 | --- | --- |
 | `00-connectivity` | Profile parsing, authenticated/idempotent client lifecycle, exact Sliver commit and native platform provenance, operator identity, event-stream state, and derived client join/leave events |
 | `01-inventory` | Empty fresh-server session, beacon, and managed-job inventories through raw and convenience APIs |
-| `02-server-data` | Compiler, encoder, canary, and WireGuard-IP discovery plus implant-profile, loot, credential, and website-content CRUD |
+| `02-chat` | Default-channel enrollment and part/rejoin, channel creation and optional-field updates, all message kinds and authenticated chat events, exclusive history/search pagination, private read markers, self-DMs, and away/presence state |
+| `02-host-metrics` | Native server metric snapshots, source filtering, watch initialization and cancellation, and active-session clearing |
+| `02-server-data` | Compiler, encoder, canary, and WireGuard-IP discovery plus implant-profile, loot, credential, and website-content CRUD, including metadata-only updates and empty-file replacement |
 | `03-listener-generation-callbacks` | Loopback mTLS listener start/job event, native session and 10-second beacon generation, regeneration/staging, real process launch, exact raw and derived callback events, target metadata, and build inventory |
 | `04-session-core` | Session inventory, direct and interactive ping, rename/restore, and environment read/set/unset |
 | `05-session-filesystem` | Working-directory changes, directory listing and globbing, upload/download ranges, recursive archives and grep, copy/move/timestamps/removal, and Unix permission/ownership calls |

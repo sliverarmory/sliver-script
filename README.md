@@ -68,6 +68,46 @@ cancellation. `InteractiveBeacon.beaconTask` binds the expected beacon ID, and
 the existing `lsTask()` handle also exposes `status()` and `cancel()`. Decoded task
 responses retain the existing 64 KiB limit.
 
+### Host metrics and active operators
+
+`getHostMetrics()` returns a snapshot of the server, builders, and crackstations.
+`watchHostMetrics()` yields an initial snapshot followed by changes; apply both
+`Sources` and `RemovedSourceIDs` to maintain an inventory. Optional metric fields
+remain `undefined` when unavailable, and 64-bit counters and timestamps remain
+strings.
+
+```typescript
+import { hostmetricspb } from "sliver-script"
+
+const query = { kinds: [hostmetricspb.HostMetricsKind.SERVER], includeHistory: true }
+const snapshot = await client.getHostMetrics(query)
+const stop = new AbortController()
+for await (const update of client.watchHostMetrics(query, { signal: stop.signal })) {
+  console.log(update)
+  break // Cancels the watch; stop.abort() or disconnect() also cancels it.
+}
+
+await client.setActiveSession(sessionId)
+console.log((await client.sessions())[0].ActiveOperators)
+await client.setActiveSession("") // Clear this operator's active session.
+```
+
+Watch and report streams accept `signal` and `timeoutSeconds` (zero, the default,
+means no deadline). `reportHostMetrics(registrationId, readings, options)` sends
+an async iterable of `hostmetricspb.HostMetricsReading` values for an existing
+builder or crackstation registration. Negotiate that registration using the
+exported `HOST_METRICS_CAPABILITY_HEADER` with value `v1` on the generated
+`rpc.builderRegister` or `rpc.crackstationRegister` call, then read
+`HOST_METRICS_REGISTRATION_HEADER` from its response headers. Keep that
+registration stream open while reporting. The server validates ownership and
+permissions. Sample producers should observe the same cancellation signal to
+stop their own pending I/O; the client requests iterator closure on cancellation.
+
+Website upload calls can replace stored content with an empty file by passing
+`clientpb.WebContent.create({ Path: path, Content: Buffer.alloc(0), ReplaceContent: true })`
+to `websiteAddContent()`. An empty payload without `ReplaceContent` preserves
+existing bytes during metadata updates.
+
 ### Stateful forwarding
 
 The client provides stateful TCP port-forward, reverse-port-forward, and SOCKS5
@@ -121,6 +161,51 @@ still occur afterward. Authentication and `CONNECT` rejections are returned in
 the SOCKS wire replies and follow the ordinary connection-close lifecycle; the
 handle does not parse these negotiation results. A `protocol-error` event means
 malformed Sliver SOCKS framing, such as invalid sequence or acknowledgement data.
+
+### Operator chat
+
+The client exposes all chat RPCs as explicit `chat*` methods, and `chat$` emits
+typed `chatpb.ChatEvent` values from the existing authenticated event stream.
+Call `chatOpen()` explicitly to attempt one-time enrollment in `#default`;
+connecting alone does not change chat membership.
+
+```typescript
+import { chatpb } from "sliver-script"
+
+const opened = await client.chatOpen()
+const channel = opened.DefaultChannel ?? await client.chatCreateChannel("#operations", {
+  topic: "Operator coordination",
+  inviteOnly: true,
+})
+const target = { channelId: channel.ID }
+const subscription = client.chat$.subscribe((event) => console.log(event))
+
+await client.chatSendMessage(target, "Ready")
+await client.chatSendMessage({ operatorName: "Alice" }, "Checking in", chatpb.ChatMessageKind.CHAT_MESSAGE_KIND_NOTICE)
+const page = await client.chatGetHistory(target, { limit: 50 })
+if (page.Events.length > 0) {
+  await client.chatMarkRead(target, page.Events[page.Events.length - 1].ID)
+}
+const matches = await client.chatSearch("Ready", { target, limit: 50 })
+subscription.unsubscribe()
+```
+
+Channel methods cover create/list/get/update/join/part, invitations, member roles
+(including ownership transfer), kicks, bans, unbans, and ban lists.
+`chatSendMessage()` supports messages, notices, and actions for channels or DMs.
+`chatListDMs()`, `chatSetAway()`, and `chatGetPresence()` cover conversations and
+presence. Operator names retain exact certificate-name case. Responses preserve
+pagination and private read-state fields; IDs, unread counts, and Unix-millisecond
+timestamps remain decimal strings. Page limits default on the server and are
+capped at 200. Channel updates distinguish omitted settings from explicit `false`,
+`0`, or empty topic text.
+
+Live delivery is advisory. After an event-stream interruption, refresh channel
+state and use `chatGetHistory()` with the last durable event ID as `afterId` to
+recover missed events. History pages are chronological; `HasMore` indicates
+another page. Channel and DM listings use `NextName`; search uses `NextBeforeID`.
+Private read-state events have ID `"0"` and must not advance a history cursor.
+All chat methods accept a final whole-second timeout or `{ timeoutSeconds, signal }`, defaulting to 30 seconds.
 
 ### Reproducible protobuf generation
 

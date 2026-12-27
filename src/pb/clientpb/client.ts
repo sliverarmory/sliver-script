@@ -7,6 +7,7 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { File, Request, Response } from "../commonpb/common";
+import { ChatEvent } from "./chat";
 
 export const protobufPackage = "clientpb";
 
@@ -5233,6 +5234,11 @@ export interface Session {
   FirstContact: string;
   Integrity: string;
   Capabilities: string;
+  ActiveOperators: string[];
+}
+
+export interface SetActiveSessionReq {
+  SessionID: string;
 }
 
 export interface Beacon {
@@ -5871,6 +5877,7 @@ export interface Event {
   Data: Buffer;
   /** Can't trigger normal gRPC error */
   Err: string;
+  Chat?: ChatEvent | undefined;
 }
 
 export interface Operators {
@@ -7189,6 +7196,7 @@ function createBaseSession(): Session {
     FirstContact: "0",
     Integrity: "",
     Capabilities: "0",
+    ActiveOperators: [],
   };
 }
 
@@ -7274,6 +7282,9 @@ export const Session: MessageFns<Session> = {
     }
     if (message.Capabilities !== "0") {
       writer.uint32(232).uint64(message.Capabilities);
+    }
+    for (const v of message.ActiveOperators) {
+      writer.uint32(242).string(v!);
     }
     return writer;
   },
@@ -7507,6 +7518,14 @@ export const Session: MessageFns<Session> = {
             message.Capabilities = reader.uint64().toString();
             continue;
           }
+          case 30: {
+            if (tag !== 242) {
+              break;
+            }
+
+            message.ActiveOperators.push(reader.string());
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -7550,6 +7569,9 @@ export const Session: MessageFns<Session> = {
       FirstContact: isSet(object.FirstContact) ? globalThis.String(object.FirstContact) : "0",
       Integrity: isSet(object.Integrity) ? globalThis.String(object.Integrity) : "",
       Capabilities: isSet(object.Capabilities) ? globalThis.String(object.Capabilities) : "0",
+      ActiveOperators: globalThis.Array.isArray(object?.ActiveOperators)
+        ? object.ActiveOperators.map((e: any) => globalThis.String(e))
+        : [],
     };
   },
 
@@ -7636,6 +7658,9 @@ export const Session: MessageFns<Session> = {
     if (message.Capabilities !== "0") {
       obj.Capabilities = message.Capabilities;
     }
+    if (message.ActiveOperators?.length) {
+      obj.ActiveOperators = message.ActiveOperators;
+    }
     return obj;
   },
 
@@ -7671,6 +7696,74 @@ export const Session: MessageFns<Session> = {
     message.FirstContact = object.FirstContact ?? "0";
     message.Integrity = object.Integrity ?? "";
     message.Capabilities = object.Capabilities ?? "0";
+    message.ActiveOperators = object.ActiveOperators?.map((e) => e) || [];
+    return message;
+  },
+};
+
+function createBaseSetActiveSessionReq(): SetActiveSessionReq {
+  return { SessionID: "" };
+}
+
+export const SetActiveSessionReq: MessageFns<SetActiveSessionReq> = {
+  encode(message: SetActiveSessionReq, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.SessionID !== "") {
+      writer.uint32(10).string(message.SessionID);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SetActiveSessionReq {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseSetActiveSessionReq();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.SessionID = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): SetActiveSessionReq {
+    return { SessionID: isSet(object.SessionID) ? globalThis.String(object.SessionID) : "" };
+  },
+
+  toJSON(message: SetActiveSessionReq): unknown {
+    const obj: any = {};
+    if (message.SessionID !== "") {
+      obj.SessionID = message.SessionID;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<SetActiveSessionReq>): SetActiveSessionReq {
+    return SetActiveSessionReq.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<SetActiveSessionReq>): SetActiveSessionReq {
+    const message = createBaseSetActiveSessionReq();
+    message.SessionID = object.SessionID ?? "";
     return message;
   },
 };
@@ -17575,7 +17668,15 @@ export const Client: MessageFns<Client> = {
 };
 
 function createBaseEvent(): Event {
-  return { EventType: "", Session: undefined, Job: undefined, Client: undefined, Data: Buffer.alloc(0), Err: "" };
+  return {
+    EventType: "",
+    Session: undefined,
+    Job: undefined,
+    Client: undefined,
+    Data: Buffer.alloc(0),
+    Err: "",
+    Chat: undefined,
+  };
 }
 
 export const Event: MessageFns<Event> = {
@@ -17597,6 +17698,9 @@ export const Event: MessageFns<Event> = {
     }
     if (message.Err !== "") {
       writer.uint32(50).string(message.Err);
+    }
+    if (message.Chat !== undefined) {
+      ChatEvent.encode(message.Chat, writer.uint32(58).fork()).join();
     }
     return writer;
   },
@@ -17662,6 +17766,14 @@ export const Event: MessageFns<Event> = {
             message.Err = reader.string();
             continue;
           }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.Chat = ChatEvent.decode(reader, reader.uint32());
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -17682,6 +17794,7 @@ export const Event: MessageFns<Event> = {
       Client: isSet(object.Client) ? Client.fromJSON(object.Client) : undefined,
       Data: isSet(object.Data) ? Buffer.from(bytesFromBase64(object.Data)) : Buffer.alloc(0),
       Err: isSet(object.Err) ? globalThis.String(object.Err) : "",
+      Chat: isSet(object.Chat) ? ChatEvent.fromJSON(object.Chat) : undefined,
     };
   },
 
@@ -17705,6 +17818,9 @@ export const Event: MessageFns<Event> = {
     if (message.Err !== "") {
       obj.Err = message.Err;
     }
+    if (message.Chat !== undefined) {
+      obj.Chat = ChatEvent.toJSON(message.Chat);
+    }
     return obj;
   },
 
@@ -17723,6 +17839,7 @@ export const Event: MessageFns<Event> = {
       : undefined;
     message.Data = object.Data ?? Buffer.alloc(0);
     message.Err = object.Err ?? "";
+    message.Chat = (object.Chat !== undefined && object.Chat !== null) ? ChatEvent.fromPartial(object.Chat) : undefined;
     return message;
   },
 };

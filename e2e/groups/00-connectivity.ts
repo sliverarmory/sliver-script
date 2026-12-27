@@ -36,11 +36,15 @@ export async function run(context: E2ESuiteContext): Promise<void> {
     const operators = await client.operators();
     assert.ok(Array.isArray(operators), "operators helper must return an array");
     assert.deepEqual(
-      operators.map((candidate) => candidate.Name),
-      [environment.operator],
-      "operators helper identity",
+      operators.map((candidate) => candidate.Name).sort(),
+      [environment.operator, "server"].sort(),
+      "operators helper includes the configured operator and built-in server chat identity",
     );
-    assert.equal(operators[0].Online, true, "operators helper online state");
+    assert.equal(
+      operators.find((candidate) => candidate.Name === environment.operator)?.Online,
+      true,
+      "operators helper online state",
+    );
 
     await verifySecondaryClientLifecycle(context);
 }

@@ -167,7 +167,7 @@ try {
       "-e",
       [
         "const library = require('sliver-script')",
-        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb']) {",
+        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb', 'chatpb', 'hostmetricspb']) {",
         "  if (!(key in library)) throw new Error(`Missing public export: ${key}`)",
         "}",
       ].join("\n"),
@@ -182,7 +182,7 @@ try {
       "-e",
       [
         "const library = await import('sliver-script')",
-        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb']) {",
+        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb', 'chatpb', 'hostmetricspb']) {",
         "  if (!(key in library)) throw new Error(`Missing ESM public export: ${key}`)",
         "}",
       ].join("\n"),
@@ -197,7 +197,11 @@ try {
       "const Client: typeof library.SliverClient = library.SliverClient;",
       "const parse: typeof library.ParseConfigFile = library.ParseConfigFile;",
       "const messages: typeof library.clientpb = library.clientpb;",
-      "void [Client, parse, messages];",
+      "const chat: typeof library.chatpb = library.chatpb;",
+      "const metrics: typeof library.hostmetricspb = library.hostmetricspb;",
+      "const openChat: typeof library.SliverClient.prototype.chatOpen = Client.prototype.chatOpen;",
+      "const watchMetrics: typeof library.SliverClient.prototype.watchHostMetrics = Client.prototype.watchHostMetrics;",
+      "void [Client, parse, messages, chat, metrics, openChat, watchMetrics];",
       "",
     ].join("\n"),
   );
