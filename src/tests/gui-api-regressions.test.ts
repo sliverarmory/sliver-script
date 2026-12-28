@@ -4,6 +4,7 @@ import {
   Compiler,
   Event,
   Generate,
+  GenerateReq,
   ImplantConfig,
   ListenerJob,
   OutputFormat,
@@ -31,6 +32,7 @@ function clientWithRpc(rpc: Record<string, unknown>): SliverClient {
     control: rpc,
     inventory: rpc,
     artifact: rpc,
+    "build-artifact": rpc,
     "workbench-artifact": rpc,
     "task-content": rpc,
     "tunnel-stream": rpc,
@@ -41,7 +43,7 @@ function clientWithRpc(rpc: Record<string, unknown>): SliverClient {
 const rpcOptions = expect.objectContaining({ signal: expect.any(AbortSignal) });
 
 describe("GUI generation APIs", () => {
-  test("generateImplant forwards Name and preserves the full Generate response", async () => {
+  test("generate forwards Name and preserves the full Generate response", async () => {
     const config = ImplantConfig.create({ GOOS: "linux", GOARCH: "amd64" });
     const response = Generate.create({
       File: SliverFile.create({ Name: "operator-name", Data: Buffer.from([1, 2, 3]) }),
@@ -51,14 +53,14 @@ describe("GUI generation APIs", () => {
     const generate = jest.fn(async () => response);
     const client = clientWithRpc({ generate });
 
-    const result = await client.generateImplant(config, "operator-name", 5);
+    const result = await client.generate({ Config: config, Name: "operator-name" }, 5);
 
     expect(result).toBe(response);
     expect(result.File?.Name).toBe("operator-name");
     expect(result.ImplantName).toBe("operator-name");
     expect(result.ImplantBuildID).toBe("build-123");
     expect(generate).toHaveBeenCalledWith(
-      { Config: config, Name: "operator-name" },
+      GenerateReq.create({ Config: config, Name: "operator-name" }),
       rpcOptions,
     );
   });

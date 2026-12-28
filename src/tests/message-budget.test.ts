@@ -1,6 +1,8 @@
 import {
   BEACON_TASK_MAX_PAYLOAD_BYTES,
   BEACON_TASK_RPC_MESSAGE_BYTES,
+  BUILD_ARTIFACT_MAX_PAYLOAD_BYTES,
+  BUILD_ARTIFACT_RPC_MESSAGE_BYTES,
   RPC_MESSAGE_BUDGETS,
   RPC_MESSAGE_DOMAINS,
   TUNNEL_STREAM_MAX_PAYLOAD_BYTES,
@@ -23,8 +25,11 @@ describe("Sliver RPC message budgets", () => {
       "tunnel-stream",
       "workbench-artifact",
       "artifact",
+      "build-artifact",
     ]);
     expect(WORKBENCH_ARTIFACT_MAX_PAYLOAD_BYTES).toBe(64 * MiB);
+    expect(BUILD_ARTIFACT_MAX_PAYLOAD_BYTES).toBe(512 * MiB);
+    expect(BUILD_ARTIFACT_RPC_MESSAGE_BYTES).toBe(514 * MiB);
     expect(WORKBENCH_ARTIFACT_RPC_MESSAGE_BYTES).toBe(66 * MiB);
     expect(BEACON_TASK_MAX_PAYLOAD_BYTES).toBe(64 * KiB);
     expect(BEACON_TASK_RPC_MESSAGE_BYTES).toBe(80 * KiB);
@@ -37,6 +42,7 @@ describe("Sliver RPC message budgets", () => {
       "tunnel-stream": { maxSendBytes: 66 * KiB, maxReceiveBytes: 66 * KiB },
       "workbench-artifact": { maxSendBytes: 66 * MiB, maxReceiveBytes: 66 * MiB },
       artifact: { maxSendBytes: 256 * MiB, maxReceiveBytes: 256 * MiB },
+      "build-artifact": { maxSendBytes: 514 * MiB, maxReceiveBytes: 514 * MiB },
     });
   });
 

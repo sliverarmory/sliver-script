@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { access } from "node:fs/promises";
 import { isIP } from "node:net";
 import path from "node:path";
+import { ClientError, Status } from "nice-grpc";
 
 import type { clientpb, commonpb, sliverpb } from "../../lib";
 import type { E2ESuiteContext } from "../context";
@@ -19,23 +20,7 @@ export async function run(context: E2ESuiteContext): Promise<void> {
   const commands = context.client.interactBeacon(beaconId);
   const completedTaskIds: string[] = [];
 
-  // A full-info process list can legitimately exceed the public 64 KiB
-  // decoded beacon-task budget on a busy runner. The synchronous session group
-  // validates full-info metadata; keep this asynchronous call within the
-  // reviewed task-content boundary and verify the live implant is present.
-  const processes = await context.runBeaconTask(
-    beaconId,
-    () => commands.ps(false, rpcTimeoutSeconds),
-    sliverScript.sliverpb.Ps.decode,
-    "beacon basic process list",
-  );
-  assertResponseOk(processes.queued.Response, "beacon basic process-list queue");
-  assertResponseOk(processes.response.Response, "beacon basic process-list response");
-  const selfProcess: commonpb.Process | undefined = processes.response.Processes.find(
-    (candidate) => candidate.Pid === implant.pid,
-  );
-  assert.ok(selfProcess, "beacon basic process list must contain the implant PID");
-  completedTaskIds.push(processes.task.ID);
+  completedTaskIds.push(await exerciseProcessInventory(context, beaconId, implant.pid));
 
   const interfaces = await context.runBeaconTask(
     beaconId,
@@ -77,6 +62,67 @@ export async function run(context: E2ESuiteContext): Promise<void> {
 
   const history = await context.client.getBeaconTasks(beaconId, rpcTimeoutSeconds);
   for (const taskId of completedTaskIds) assertCompletedHistoryTask(history, taskId);
+}
+
+async function exerciseProcessInventory(
+  context: E2ESuiteContext,
+  beaconId: string,
+  implantPid: number,
+): Promise<string> {
+  let queued: commonpb.Response | undefined;
+  try {
+    const processes = await context.runBeaconTask(
+      beaconId,
+      async () => {
+        const response = await context.client.interactBeacon(beaconId).ps(false, rpcTimeoutSeconds);
+        queued = response.Response;
+        return response;
+      },
+      sliverScript.sliverpb.Ps.decode,
+      "beacon basic process list",
+    );
+    assertResponseOk(processes.queued.Response, "beacon basic process-list queue");
+    assertResponseOk(processes.response.Response, "beacon basic process-list response");
+    assert.ok(
+      processes.response.Processes.some((candidate) => candidate.Pid === implantPid),
+      "beacon basic process list must contain the implant PID",
+    );
+    return processes.task.ID;
+  } catch (error) {
+    // Even a basic process list can exceed the task-content channel budget on
+    // a busy host. Verify that exact boundary failure and the completed task;
+    // unrelated transport, decoding, identity, or assertion errors still fail.
+    if (!(error instanceof ClientError)
+      || error.path !== "/rpcpb.SliverRPC/GetBeaconTaskContent"
+      || error.code !== Status.RESOURCE_EXHAUSTED) {
+      throw error;
+    }
+    const sizes = /^Received message larger than max \(([0-9]+) vs ([0-9]+)\)$/u.exec(error.details);
+    assert.ok(sizes, "oversized process inventory must report the exact receive-limit error");
+    const receivedBytes = BigInt(sizes[1]);
+    const limitBytes = BigInt(sizes[2]);
+    assert.equal(
+      limitBytes,
+      BigInt(sliverScript.RPC_MESSAGE_BUDGETS["task-content"].maxReceiveBytes),
+      "process inventory must be rejected by the configured task-content receive limit",
+    );
+    assert.ok(receivedBytes > limitBytes, "rejected process inventory must exceed the receive limit");
+    assert.ok(queued, "oversized process inventory queue metadata");
+    assert.equal(queued.Err, "", "oversized process inventory queue error");
+    assert.equal(queued.Async, true, "oversized process inventory async state");
+    assert.equal(queued.BeaconID, beaconId, "oversized process inventory queued beacon ID");
+    assert.ok(queued.TaskID, "oversized process inventory queued task ID");
+    const taskId = queued.TaskID;
+    const history = await context.client.getBeaconTasks(beaconId, rpcTimeoutSeconds);
+    assertCompletedHistoryTask(history, taskId);
+    const task = history.Tasks.find((candidate) => candidate.ID === taskId)!;
+    assert.equal(task.BeaconID, beaconId, "oversized process inventory task beacon ID");
+    assert.equal(task.Description, "PsReq", "oversized process inventory task request type");
+    assert.ok(BigInt(task.SentAt) > 0n, "oversized process inventory task sent timestamp");
+    assert.ok(BigInt(task.CompletedAt) > 0n, "oversized process inventory task completion timestamp");
+    console.log(`[beacon] completed process inventory correctly rejected at ${receivedBytes} bytes by the ${limitBytes}-byte task-content limit`);
+    return task.ID;
+  }
 }
 
 async function exerciseEnvironment(

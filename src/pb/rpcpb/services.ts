@@ -48,8 +48,26 @@ import {
   Beacons,
   BeaconTask,
   BeaconTasks,
+  BuildArtifactResponse,
   Builder,
   Builders,
+  BuilderStatusReport,
+  BuilderStepRef,
+  BuilderStepRequest,
+  BuilderStepResult,
+  BuildPlan,
+  BuildProfileDocument,
+  BuildProfileExecuteRequest,
+  BuildProfileImportRequest,
+  BuildProfileList,
+  BuildProfileRef,
+  BuildRecord,
+  BuildRecordRef,
+  BuildRequest,
+  BuildSpec,
+  BuildSpecList,
+  BuildSpecQuery,
+  BuildSpecRequest,
   C2ProfileReq,
   Canaries,
   CertificateAuthorityInfo,
@@ -77,9 +95,6 @@ import {
   DllHijackReq,
   DNSListenerReq,
   Event,
-  ExternalGenerateReq,
-  ExternalImplantBinary,
-  ExternalImplantConfig,
   Generate,
   GenerateReq,
   GenerateSpoofMetadataReq,
@@ -90,7 +105,6 @@ import {
   HTTPC2ConfigReq,
   HTTPC2Configs,
   HTTPListenerReq,
-  ImplantBuild,
   ImplantBuilds,
   ImplantProfile,
   ImplantProfiles,
@@ -910,30 +924,6 @@ export const SliverRPCDefinition = {
       responseStream: false,
       options: {},
     },
-    generateExternal: {
-      name: "GenerateExternal",
-      requestType: ExternalGenerateReq as typeof ExternalGenerateReq,
-      requestStream: false,
-      responseType: ExternalImplantConfig as typeof ExternalImplantConfig,
-      responseStream: false,
-      options: {},
-    },
-    generateExternalSaveBuild: {
-      name: "GenerateExternalSaveBuild",
-      requestType: ExternalImplantBinary as typeof ExternalImplantBinary,
-      requestStream: false,
-      responseType: Empty as typeof Empty,
-      responseStream: false,
-      options: {},
-    },
-    generateExternalGetBuildConfig: {
-      name: "GenerateExternalGetBuildConfig",
-      requestType: ImplantBuild as typeof ImplantBuild,
-      requestStream: false,
-      responseType: ExternalImplantConfig as typeof ExternalImplantConfig,
-      responseStream: false,
-      options: {},
-    },
     generateStage: {
       name: "GenerateStage",
       requestType: GenerateStageReq as typeof GenerateStageReq,
@@ -947,6 +937,104 @@ export const SliverRPCDefinition = {
       requestType: ImplantStageReq as typeof ImplantStageReq,
       requestStream: false,
       responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    /** ** Build catalog and neutral build APIs *** */
+    listBuildSpecs: {
+      name: "ListBuildSpecs",
+      requestType: BuildSpecQuery as typeof BuildSpecQuery,
+      requestStream: false,
+      responseType: BuildSpecList as typeof BuildSpecList,
+      responseStream: false,
+      options: {},
+    },
+    getBuildSpec: {
+      name: "GetBuildSpec",
+      requestType: BuildSpecRequest as typeof BuildSpecRequest,
+      requestStream: false,
+      responseType: BuildSpec as typeof BuildSpec,
+      responseStream: false,
+      options: {},
+    },
+    planBuild: {
+      name: "PlanBuild",
+      requestType: BuildRequest as typeof BuildRequest,
+      requestStream: false,
+      responseType: BuildPlan as typeof BuildPlan,
+      responseStream: false,
+      options: {},
+    },
+    executeBuild: {
+      name: "ExecuteBuild",
+      requestType: BuildRequest as typeof BuildRequest,
+      requestStream: false,
+      responseType: BuildRecord as typeof BuildRecord,
+      responseStream: false,
+      options: {},
+    },
+    getBuildRecord: {
+      name: "GetBuildRecord",
+      requestType: BuildRecordRef as typeof BuildRecordRef,
+      requestStream: false,
+      responseType: BuildRecord as typeof BuildRecord,
+      responseStream: false,
+      options: {},
+    },
+    getBuildArtifact: {
+      name: "GetBuildArtifact",
+      requestType: BuildRecordRef as typeof BuildRecordRef,
+      requestStream: false,
+      responseType: BuildArtifactResponse as typeof BuildArtifactResponse,
+      responseStream: false,
+      options: {},
+    },
+    /** ** Server-owned YAML build profiles *** */
+    listBuildProfiles: {
+      name: "ListBuildProfiles",
+      requestType: Empty as typeof Empty,
+      requestStream: false,
+      responseType: BuildProfileList as typeof BuildProfileList,
+      responseStream: false,
+      options: {},
+    },
+    getBuildProfile: {
+      name: "GetBuildProfile",
+      requestType: BuildProfileRef as typeof BuildProfileRef,
+      requestStream: false,
+      responseType: BuildProfileDocument as typeof BuildProfileDocument,
+      responseStream: false,
+      options: {},
+    },
+    validateBuildProfile: {
+      name: "ValidateBuildProfile",
+      requestType: BuildProfileImportRequest as typeof BuildProfileImportRequest,
+      requestStream: false,
+      responseType: BuildProfileDocument as typeof BuildProfileDocument,
+      responseStream: false,
+      options: {},
+    },
+    importBuildProfile: {
+      name: "ImportBuildProfile",
+      requestType: BuildProfileImportRequest as typeof BuildProfileImportRequest,
+      requestStream: false,
+      responseType: BuildProfileDocument as typeof BuildProfileDocument,
+      responseStream: false,
+      options: {},
+    },
+    deleteBuildProfile: {
+      name: "DeleteBuildProfile",
+      requestType: BuildProfileRef as typeof BuildProfileRef,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    executeProfileBuild: {
+      name: "ExecuteProfileBuild",
+      requestType: BuildProfileExecuteRequest as typeof BuildProfileExecuteRequest,
+      requestStream: false,
+      responseType: BuildRecord as typeof BuildRecord,
       responseStream: false,
       options: {},
     },
@@ -984,19 +1072,35 @@ export const SliverRPCDefinition = {
       responseStream: true,
       options: {},
     },
-    builderTrigger: {
-      name: "BuilderTrigger",
-      requestType: Event as typeof Event,
-      requestStream: false,
-      responseType: Empty as typeof Empty,
-      responseStream: false,
-      options: {},
-    },
     builders: {
       name: "Builders",
       requestType: Empty as typeof Empty,
       requestStream: false,
       responseType: Builders as typeof Builders,
+      responseStream: false,
+      options: {},
+    },
+    builderUpdateStatus: {
+      name: "BuilderUpdateStatus",
+      requestType: BuilderStatusReport as typeof BuilderStatusReport,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
+      responseStream: false,
+      options: {},
+    },
+    builderGetStep: {
+      name: "BuilderGetStep",
+      requestType: BuilderStepRef as typeof BuilderStepRef,
+      requestStream: false,
+      responseType: BuilderStepRequest as typeof BuilderStepRequest,
+      responseStream: false,
+      options: {},
+    },
+    builderSubmitStep: {
+      name: "BuilderSubmitStep",
+      requestType: BuilderStepResult as typeof BuilderStepResult,
+      requestStream: false,
+      responseType: Empty as typeof Empty,
       responseStream: false,
       options: {},
     },
@@ -2262,20 +2366,37 @@ export interface SliverRPCServiceImplementation<CallContextExt = {}> {
     request: GenerateSpoofMetadataReq,
     context: CallContext & CallContextExt,
   ): Promise<DeepPartial<Empty>>;
-  generateExternal(
-    request: ExternalGenerateReq,
-    context: CallContext & CallContextExt,
-  ): Promise<DeepPartial<ExternalImplantConfig>>;
-  generateExternalSaveBuild(
-    request: ExternalImplantBinary,
-    context: CallContext & CallContextExt,
-  ): Promise<DeepPartial<Empty>>;
-  generateExternalGetBuildConfig(
-    request: ImplantBuild,
-    context: CallContext & CallContextExt,
-  ): Promise<DeepPartial<ExternalImplantConfig>>;
   generateStage(request: GenerateStageReq, context: CallContext & CallContextExt): Promise<DeepPartial<Generate>>;
   stageImplantBuild(request: ImplantStageReq, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  /** ** Build catalog and neutral build APIs *** */
+  listBuildSpecs(request: BuildSpecQuery, context: CallContext & CallContextExt): Promise<DeepPartial<BuildSpecList>>;
+  getBuildSpec(request: BuildSpecRequest, context: CallContext & CallContextExt): Promise<DeepPartial<BuildSpec>>;
+  planBuild(request: BuildRequest, context: CallContext & CallContextExt): Promise<DeepPartial<BuildPlan>>;
+  executeBuild(request: BuildRequest, context: CallContext & CallContextExt): Promise<DeepPartial<BuildRecord>>;
+  getBuildRecord(request: BuildRecordRef, context: CallContext & CallContextExt): Promise<DeepPartial<BuildRecord>>;
+  getBuildArtifact(
+    request: BuildRecordRef,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<BuildArtifactResponse>>;
+  /** ** Server-owned YAML build profiles *** */
+  listBuildProfiles(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<BuildProfileList>>;
+  getBuildProfile(
+    request: BuildProfileRef,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<BuildProfileDocument>>;
+  validateBuildProfile(
+    request: BuildProfileImportRequest,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<BuildProfileDocument>>;
+  importBuildProfile(
+    request: BuildProfileImportRequest,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<BuildProfileDocument>>;
+  deleteBuildProfile(request: BuildProfileRef, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  executeProfileBuild(
+    request: BuildProfileExecuteRequest,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<BuildRecord>>;
   /** ** HTTP C2 Profiles *** */
   getHTTPC2Profiles(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<HTTPC2Configs>>;
   getHTTPC2ProfileByName(
@@ -2288,8 +2409,13 @@ export interface SliverRPCServiceImplementation<CallContextExt = {}> {
     request: Builder,
     context: CallContext & CallContextExt,
   ): ServerStreamingMethodResult<DeepPartial<Event>>;
-  builderTrigger(request: Event, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
   builders(request: Empty, context: CallContext & CallContextExt): Promise<DeepPartial<Builders>>;
+  builderUpdateStatus(request: BuilderStatusReport, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
+  builderGetStep(
+    request: BuilderStepRef,
+    context: CallContext & CallContextExt,
+  ): Promise<DeepPartial<BuilderStepRequest>>;
+  builderSubmitStep(request: BuilderStepResult, context: CallContext & CallContextExt): Promise<DeepPartial<Empty>>;
   /** ** Certificates *** */
   getCertificateInfo(
     request: CertificatesReq,
@@ -2698,20 +2824,37 @@ export interface SliverRPCClient<CallOptionsExt = {}> {
     request: DeepPartial<GenerateSpoofMetadataReq>,
     options?: CallOptions & CallOptionsExt,
   ): Promise<Empty>;
-  generateExternal(
-    request: DeepPartial<ExternalGenerateReq>,
-    options?: CallOptions & CallOptionsExt,
-  ): Promise<ExternalImplantConfig>;
-  generateExternalSaveBuild(
-    request: DeepPartial<ExternalImplantBinary>,
-    options?: CallOptions & CallOptionsExt,
-  ): Promise<Empty>;
-  generateExternalGetBuildConfig(
-    request: DeepPartial<ImplantBuild>,
-    options?: CallOptions & CallOptionsExt,
-  ): Promise<ExternalImplantConfig>;
   generateStage(request: DeepPartial<GenerateStageReq>, options?: CallOptions & CallOptionsExt): Promise<Generate>;
   stageImplantBuild(request: DeepPartial<ImplantStageReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  /** ** Build catalog and neutral build APIs *** */
+  listBuildSpecs(request: DeepPartial<BuildSpecQuery>, options?: CallOptions & CallOptionsExt): Promise<BuildSpecList>;
+  getBuildSpec(request: DeepPartial<BuildSpecRequest>, options?: CallOptions & CallOptionsExt): Promise<BuildSpec>;
+  planBuild(request: DeepPartial<BuildRequest>, options?: CallOptions & CallOptionsExt): Promise<BuildPlan>;
+  executeBuild(request: DeepPartial<BuildRequest>, options?: CallOptions & CallOptionsExt): Promise<BuildRecord>;
+  getBuildRecord(request: DeepPartial<BuildRecordRef>, options?: CallOptions & CallOptionsExt): Promise<BuildRecord>;
+  getBuildArtifact(
+    request: DeepPartial<BuildRecordRef>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<BuildArtifactResponse>;
+  /** ** Server-owned YAML build profiles *** */
+  listBuildProfiles(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<BuildProfileList>;
+  getBuildProfile(
+    request: DeepPartial<BuildProfileRef>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<BuildProfileDocument>;
+  validateBuildProfile(
+    request: DeepPartial<BuildProfileImportRequest>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<BuildProfileDocument>;
+  importBuildProfile(
+    request: DeepPartial<BuildProfileImportRequest>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<BuildProfileDocument>;
+  deleteBuildProfile(request: DeepPartial<BuildProfileRef>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
+  executeProfileBuild(
+    request: DeepPartial<BuildProfileExecuteRequest>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<BuildRecord>;
   /** ** HTTP C2 Profiles *** */
   getHTTPC2Profiles(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<HTTPC2Configs>;
   getHTTPC2ProfileByName(
@@ -2721,8 +2864,16 @@ export interface SliverRPCClient<CallOptionsExt = {}> {
   saveHTTPC2Profile(request: DeepPartial<HTTPC2ConfigReq>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
   /** ** Builders *** */
   builderRegister(request: DeepPartial<Builder>, options?: CallOptions & CallOptionsExt): AsyncIterable<Event>;
-  builderTrigger(request: DeepPartial<Event>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
   builders(request: DeepPartial<Empty>, options?: CallOptions & CallOptionsExt): Promise<Builders>;
+  builderUpdateStatus(
+    request: DeepPartial<BuilderStatusReport>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<Empty>;
+  builderGetStep(
+    request: DeepPartial<BuilderStepRef>,
+    options?: CallOptions & CallOptionsExt,
+  ): Promise<BuilderStepRequest>;
+  builderSubmitStep(request: DeepPartial<BuilderStepResult>, options?: CallOptions & CallOptionsExt): Promise<Empty>;
   /** ** Certificates *** */
   getCertificateInfo(
     request: DeepPartial<CertificatesReq>,

@@ -68,6 +68,92 @@ cancellation. `InteractiveBeacon.beaconTask` binds the expected beacon ID, and
 the existing `lsTask()` handle also exposes `status()` and `cancel()`. Decoded task
 responses retain the existing 64 KiB limit.
 
+### Builds, cores, transforms, and profiles
+
+The client targets Sliver's build pipeline at commit
+[`5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232`](https://github.com/BishopFox/sliver/commit/5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232).
+Requests use the generated `clientpb` field names. Partial request objects are
+accepted and protobuf defaults are filled automatically; responses retain every
+field, including artifact history, worker selection, migration errors, and
+64-bit integers as decimal strings.
+
+| Methods | Purpose |
+| --- | --- |
+| `listBuildSpecs(query)`, `getBuildSpec(kind, ref)` | Discover cores and transforms, exact versions/digests, capabilities, and provider availability. |
+| `planBuild(request)`, `executeBuild(request)` | Resolve or execute a core with ordered transforms, typed options, provider selection, and per-build inputs. |
+| `getBuildRecord(id)`, `getBuildArtifact(id)` | Retrieve the recorded plan, step results, revisions, and current artifact bytes with metadata. |
+| `listBuildProfiles()`, `getBuildProfile(name)` | Read canonical server-owned YAML profiles, including legacy migration diagnostics. |
+| `validateBuildProfile(yaml)`, `importBuildProfile(yaml)`, `deleteBuildProfile(name)` | Validate without saving, import a revision, or remove a profile. YAML is limited to 1 MiB. |
+| `executeProfileBuild(request)` | Execute a saved profile with supported per-build overrides. |
+| `builders()`, `registerBuilder(request, options)` | Inspect worker capabilities/status or open a worker registration stream. |
+| `updateBuilderStatus(report)`, `getBuilderStep(ref)`, `submitBuilderStep(result)` | Report worker capacity and exchange assigned steps/results. |
+
+```typescript
+import { buildOption, clientpb } from "sliver-script"
+
+const { Specs: cores } = await client.listBuildSpecs({
+  Kind: clientpb.BuildSpecKind.BUILD_SPEC_CORE,
+  Availability: clientpb.BuildSpecAvailability.BUILD_SPEC_AVAILABLE,
+})
+const { Specs: transforms } = await client.listBuildSpecs({
+  Kind: clientpb.BuildSpecKind.BUILD_SPEC_TRANSFORM,
+})
+// Encode option values declared by the chosen spec without hand-writing JSON bytes.
+const option = buildOption("example-option", { enabled: true, count: 0 })
+```
+
+`BuildRequest` exposes `Core`, `CoreOutput`, `CoreOptions`, ordered `Transforms`,
+`Target`, `Mode`, `Format`, `C2`, `IncludeProtocols`, `C2Settings`,
+`BeaconSettings`, `Provider`, and `Inputs`. Spec references identify immutable
+definitions using `Name`, `Version`, and `Digest`. The server resolves and
+validates the selected route; the client does not maintain a separate catalog
+of supported formats or transforms. Per-build input bytes are omitted from
+returned plans. Profile revisions are distinct from immutable spec versions.
+
+`executeBuild()` and `executeProfileBuild()` wait for execution to finish. Check
+the returned record's `State` and `Failure`: a failed build can resolve normally
+with a failed record. There is no early build ID or progress stream. Build
+execution, `generate()`, and `generateStage()` have no local deadline by default;
+other unary methods default to 30 seconds. All accept a final timeout or
+`{ timeoutSeconds, signal }`. Cancellation requests transport cancellation and
+does not guarantee rollback of work already accepted by the server.
+
+Build requests and artifact transfers use a dedicated channel capped at 514 MiB
+per message, allowing upstream's 512 MiB worker artifact plus framing. Catalog,
+record, profile, and worker inventories retain their smaller message budgets.
+`getBuildArtifact()` returns the current artifact revision; compare its metadata
+with a freshly fetched record when checking a downloaded artifact.
+
+`registerBuilder()` returns a single-use async iterable. Supply a fresh random
+32-byte `SessionToken` with immutable spec YAML, references, capabilities, and
+status. Iteration opens the registration; keep it open while handling
+`builder-ready` and `build-step-assigned` events. An assignment event's `Data`
+contains `builderName:assignmentID`. Pass that assignment ID, builder name, and
+token to the step RPCs. Breaking iteration, aborting, or disconnecting closes
+the registration. The client clears its token copy when the stream closes;
+the caller owns the original. Set `hostMetrics: true` and
+`onHostMetricsRegistration: (id) => { ... }` to negotiate metrics reporting
+without using the raw RPC client. Worker executors themselves remain the
+application's responsibility.
+
+This upgrade intentionally changes the convenience API:
+
+- `generate({ Config, Name, SpoofMetadata, RetainWorkspace, BuildRequest })`
+  replaces `generateImplant(config, name)` and the file-only `generate(config)`.
+  It returns the complete `Generate` response, including `WorkspacePath`.
+- `regenerate(name)` returns the complete response and replaces
+  `regenerateImplant(name)` and the old file-only result.
+- YAML profile methods replace `implantProfiles`, `saveImplantProfile`, and
+  `deleteImplantProfile`.
+- Upstream removed `GenerateExternal`, `GenerateExternalSaveBuild`,
+  `GenerateExternalGetBuildConfig`, `BuilderTrigger`, `ImplantConfig.TemplateName`,
+  and `Builder.Templates`; they are absent from the new generated bindings.
+
+`getCompiler`, build inventory/deletion/staging, and the upstream generation
+RPCs remain available. The generated `rpcpb` namespace still exposes any legacy
+RPCs retained by upstream, but new application code should use the build and
+YAML profile methods above.
+
 ### Host metrics and active operators
 
 `getHostMetrics()` returns a snapshot of the server, builders, and crackstations.

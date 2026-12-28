@@ -5187,6 +5187,186 @@ export function crackQueryModeToJSON(object: CrackQueryMode): string {
   }
 }
 
+export enum BuildSpecKind {
+  BUILD_SPEC_UNSPECIFIED = 0,
+  BUILD_SPEC_CORE = 1,
+  BUILD_SPEC_TRANSFORM = 2,
+  UNRECOGNIZED = -1,
+}
+
+export function buildSpecKindFromJSON(object: any): BuildSpecKind {
+  switch (object) {
+    case 0:
+    case "BUILD_SPEC_UNSPECIFIED":
+      return BuildSpecKind.BUILD_SPEC_UNSPECIFIED;
+    case 1:
+    case "BUILD_SPEC_CORE":
+      return BuildSpecKind.BUILD_SPEC_CORE;
+    case 2:
+    case "BUILD_SPEC_TRANSFORM":
+      return BuildSpecKind.BUILD_SPEC_TRANSFORM;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return BuildSpecKind.UNRECOGNIZED;
+  }
+}
+
+export function buildSpecKindToJSON(object: BuildSpecKind): string {
+  switch (object) {
+    case BuildSpecKind.BUILD_SPEC_UNSPECIFIED:
+      return "BUILD_SPEC_UNSPECIFIED";
+    case BuildSpecKind.BUILD_SPEC_CORE:
+      return "BUILD_SPEC_CORE";
+    case BuildSpecKind.BUILD_SPEC_TRANSFORM:
+      return "BUILD_SPEC_TRANSFORM";
+    case BuildSpecKind.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+export enum BuildSpecAvailability {
+  BUILD_SPEC_ALL = 0,
+  BUILD_SPEC_AVAILABLE = 1,
+  BUILD_SPEC_UNAVAILABLE = 2,
+  UNRECOGNIZED = -1,
+}
+
+export function buildSpecAvailabilityFromJSON(object: any): BuildSpecAvailability {
+  switch (object) {
+    case 0:
+    case "BUILD_SPEC_ALL":
+      return BuildSpecAvailability.BUILD_SPEC_ALL;
+    case 1:
+    case "BUILD_SPEC_AVAILABLE":
+      return BuildSpecAvailability.BUILD_SPEC_AVAILABLE;
+    case 2:
+    case "BUILD_SPEC_UNAVAILABLE":
+      return BuildSpecAvailability.BUILD_SPEC_UNAVAILABLE;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return BuildSpecAvailability.UNRECOGNIZED;
+  }
+}
+
+export function buildSpecAvailabilityToJSON(object: BuildSpecAvailability): string {
+  switch (object) {
+    case BuildSpecAvailability.BUILD_SPEC_ALL:
+      return "BUILD_SPEC_ALL";
+    case BuildSpecAvailability.BUILD_SPEC_AVAILABLE:
+      return "BUILD_SPEC_AVAILABLE";
+    case BuildSpecAvailability.BUILD_SPEC_UNAVAILABLE:
+      return "BUILD_SPEC_UNAVAILABLE";
+    case BuildSpecAvailability.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+export enum BuildStepState {
+  BUILD_STEP_PENDING = 0,
+  BUILD_STEP_RUNNING = 1,
+  BUILD_STEP_SUCCEEDED = 2,
+  BUILD_STEP_FAILED = 3,
+  BUILD_STEP_CANCELLED = 4,
+  UNRECOGNIZED = -1,
+}
+
+export function buildStepStateFromJSON(object: any): BuildStepState {
+  switch (object) {
+    case 0:
+    case "BUILD_STEP_PENDING":
+      return BuildStepState.BUILD_STEP_PENDING;
+    case 1:
+    case "BUILD_STEP_RUNNING":
+      return BuildStepState.BUILD_STEP_RUNNING;
+    case 2:
+    case "BUILD_STEP_SUCCEEDED":
+      return BuildStepState.BUILD_STEP_SUCCEEDED;
+    case 3:
+    case "BUILD_STEP_FAILED":
+      return BuildStepState.BUILD_STEP_FAILED;
+    case 4:
+    case "BUILD_STEP_CANCELLED":
+      return BuildStepState.BUILD_STEP_CANCELLED;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return BuildStepState.UNRECOGNIZED;
+  }
+}
+
+export function buildStepStateToJSON(object: BuildStepState): string {
+  switch (object) {
+    case BuildStepState.BUILD_STEP_PENDING:
+      return "BUILD_STEP_PENDING";
+    case BuildStepState.BUILD_STEP_RUNNING:
+      return "BUILD_STEP_RUNNING";
+    case BuildStepState.BUILD_STEP_SUCCEEDED:
+      return "BUILD_STEP_SUCCEEDED";
+    case BuildStepState.BUILD_STEP_FAILED:
+      return "BUILD_STEP_FAILED";
+    case BuildStepState.BUILD_STEP_CANCELLED:
+      return "BUILD_STEP_CANCELLED";
+    case BuildStepState.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+export enum BuildRecordState {
+  BUILD_RECORD_PENDING = 0,
+  BUILD_RECORD_RUNNING = 1,
+  BUILD_RECORD_SUCCEEDED = 2,
+  BUILD_RECORD_FAILED = 3,
+  BUILD_RECORD_CANCELLED = 4,
+  UNRECOGNIZED = -1,
+}
+
+export function buildRecordStateFromJSON(object: any): BuildRecordState {
+  switch (object) {
+    case 0:
+    case "BUILD_RECORD_PENDING":
+      return BuildRecordState.BUILD_RECORD_PENDING;
+    case 1:
+    case "BUILD_RECORD_RUNNING":
+      return BuildRecordState.BUILD_RECORD_RUNNING;
+    case 2:
+    case "BUILD_RECORD_SUCCEEDED":
+      return BuildRecordState.BUILD_RECORD_SUCCEEDED;
+    case 3:
+    case "BUILD_RECORD_FAILED":
+      return BuildRecordState.BUILD_RECORD_FAILED;
+    case 4:
+    case "BUILD_RECORD_CANCELLED":
+      return BuildRecordState.BUILD_RECORD_CANCELLED;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return BuildRecordState.UNRECOGNIZED;
+  }
+}
+
+export function buildRecordStateToJSON(object: BuildRecordState): string {
+  switch (object) {
+    case BuildRecordState.BUILD_RECORD_PENDING:
+      return "BUILD_RECORD_PENDING";
+    case BuildRecordState.BUILD_RECORD_RUNNING:
+      return "BUILD_RECORD_RUNNING";
+    case BuildRecordState.BUILD_RECORD_SUCCEEDED:
+      return "BUILD_RECORD_SUCCEEDED";
+    case BuildRecordState.BUILD_RECORD_FAILED:
+      return "BUILD_RECORD_FAILED";
+    case BuildRecordState.BUILD_RECORD_CANCELLED:
+      return "BUILD_RECORD_CANCELLED";
+    case BuildRecordState.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
 export interface Version {
   Major: number;
   Minor: number;
@@ -5346,7 +5526,6 @@ export interface ImplantConfig {
   Debug: boolean;
   Evasion: boolean;
   ObfuscateSymbols: boolean;
-  TemplateName: string;
   SGNEnabled: boolean;
   GoPackage: string;
   IncludeMTLS: boolean;
@@ -5502,17 +5681,16 @@ export interface ExternalImplantConfig_EncodersEntry {
   value: string;
 }
 
-export interface ExternalImplantBinary {
-  Name: string;
-  ImplantBuildID: string;
-  File?: File | undefined;
-}
-
 /** Configs of previously built implants */
 export interface ImplantBuilds {
   Configs: { [key: string]: ImplantConfig };
   ResourceIDs: { [key: string]: ResourceID };
   staged: { [key: string]: boolean };
+  /**
+   * Exact core spec from each build's immutable record, keyed by build name.
+   * Historical builds without a record have no entry.
+   */
+  CoreSpecs: { [key: string]: BuildSpecRef };
 }
 
 export interface ImplantBuilds_ConfigsEntry {
@@ -5530,6 +5708,11 @@ export interface ImplantBuilds_StagedEntry {
   value: boolean;
 }
 
+export interface ImplantBuilds_CoreSpecsEntry {
+  key: string;
+  value?: BuildSpecRef | undefined;
+}
+
 export interface ImplantStageReq {
   Build: string[];
 }
@@ -5543,7 +5726,7 @@ export interface ImplantBuild {
   Burned: boolean;
   ImplantID: string;
   ImplantConfigID: string;
-  AgeServerPublicKey: string;
+  HybridServerPublicKey: string;
   PeerPublicKey: string;
   PeerPrivateKey: string;
   PeerPublicKeySignature: string;
@@ -5555,6 +5738,13 @@ export interface ImplantBuild {
   MtlsCert: string;
   MtlsKey: string;
   Stage: boolean;
+  KeyExchangeAuthSecret: string;
+  EnvelopeSigningSeed: string;
+  EnvelopePQSigningSeed: string;
+  EnvelopeSigningPublicKey: string;
+  EnvelopeSigningKeyID: string;
+  EnvelopeServerPublicKey: string;
+  EnvelopeSignatureSuite: number;
 }
 
 export interface CompilerTarget {
@@ -5744,6 +5934,14 @@ export interface RenameReq {
 export interface GenerateReq {
   Config?: ImplantConfig | undefined;
   Name: string;
+  /** Optional per-build metadata input. Its bytes are never stored in BuildPlan. */
+  SpoofMetadata?:
+    | SpoofMetadataConfig
+    | undefined;
+  /** Opt out of cleanup of secret-bearing files on the server build host. */
+  RetainWorkspace: boolean;
+  /** Explicit CoreSpec builds use the neutral request instead of ImplantConfig. */
+  BuildRequest?: BuildRequest | undefined;
 }
 
 export interface GenerateStageReq {
@@ -5761,6 +5959,8 @@ export interface Generate {
   File?: File | undefined;
   ImplantName: string;
   ImplantBuildID: string;
+  /** Absolute path on the server build host, not the client. */
+  WorkspacePath: string;
 }
 
 export interface GenerateSpoofMetadataReq {
@@ -6051,12 +6251,6 @@ export interface ShellcodeEncoderMap_EncodersEntry {
   value?: ShellcodeEncoderArchMap | undefined;
 }
 
-export interface ExternalGenerateReq {
-  Config?: ImplantConfig | undefined;
-  BuilderName: string;
-  Name: string;
-}
-
 export interface Builders {
   Builders: Builder[];
 }
@@ -6068,9 +6262,95 @@ export interface Builder {
   GOOS: string;
   /** The builder's Arch */
   GOARCH: string;
-  Templates: string[];
   Targets: CompilerTarget[];
   CrossCompilers: CrossCompiler[];
+  /** Immutable CoreSpec and TransformSpec YAML advertised by this connection. */
+  SpecYAML: string[];
+  /** Exact immutable definitions and the capability tuples this worker supports. */
+  SpecRefs: BuildSpecRef[];
+  Capabilities: BuilderCapability[];
+  /** Inventory snapshot populated by the server from authenticated reports. */
+  Status?:
+    | BuilderStatus
+    | undefined;
+  /** Random per-connection credential. Never include this in Builders responses. */
+  SessionToken: Buffer;
+}
+
+export interface BuilderCapability {
+  Spec?: BuildSpecRef | undefined;
+  Capability?: BuildSpecCapability | undefined;
+}
+
+export interface BuilderToolchainStatus {
+  Driver: string;
+  Target?: BuildTarget | undefined;
+  Requirements: string[];
+  Identity: string;
+  Available: boolean;
+}
+
+export interface BuilderStatus {
+  EffectiveCPUCores: number;
+  AvailableMemoryBytes: string;
+  /** Server observation time, not a client clock. */
+  ReportedUnix: string;
+  Online: boolean;
+  /** Online, fresh, and schedulable. */
+  Available: boolean;
+  ReservedMemoryBytes: string;
+  Toolchains: BuilderToolchainStatus[];
+}
+
+export interface BuilderStatusReport {
+  Name: string;
+  SessionToken: Buffer;
+  EffectiveCPUCores: number;
+  AvailableMemoryBytes: string;
+  Toolchains: BuilderToolchainStatus[];
+}
+
+/**
+ * BuilderStepRef identifies an assignment and authenticates its assigned
+ * worker. The assignment ID is unpredictable; the session token is secret.
+ */
+export interface BuilderStepRef {
+  BuilderName: string;
+  SessionToken: Buffer;
+  AssignmentID: string;
+}
+
+export interface BuildArtifactPayload {
+  Type?: BuildArtifactType | undefined;
+  FileName: string;
+  Data: Buffer;
+  SHA256: string;
+}
+
+export interface BuilderStepRequest {
+  AssignmentID: string;
+  BuildID: string;
+  Step?: BuildPlanStep | undefined;
+  Request?: BuildRequest | undefined;
+  Input?: BuildArtifactPayload | undefined;
+  SliverConfig?: ExternalImplantConfig | undefined;
+  Inputs: BuildInput[];
+  /**
+   * Opaque per-build material for an installed non-Sliver core. The server
+   * sends it only to the authenticated assigned worker; it is never recorded.
+   */
+  CoreMaterial: Buffer;
+}
+
+export interface BuilderStepResult {
+  BuilderName: string;
+  SessionToken: Buffer;
+  AssignmentID: string;
+  Spec?: BuildSpecRef | undefined;
+  Target?: BuildTarget | undefined;
+  Output?: BuildArtifactPayload | undefined;
+  ToolchainIdentity: string;
+  Failure?: BuildFailure | undefined;
 }
 
 /** [ HTTP C2 ] ---------------------------------------- */
@@ -6899,6 +7179,298 @@ export interface CrackBenchmarkSnapshot_BenchmarksEntry {
 
 export interface CrackBenchmarkSnapshots {
   Snapshots: CrackBenchmarkSnapshot[];
+}
+
+export interface BuildTarget {
+  GOOS: string;
+  GOARCH: string;
+}
+
+/** A spec reference is exact when all three identity fields are present. */
+export interface BuildSpecRef {
+  Name: string;
+  Version: string;
+  Digest: string;
+}
+
+export interface BuildArtifactType {
+  Kind: string;
+  Container: string;
+  GOOS: string;
+  GOARCH: string;
+  GoBuildMode: string;
+  EntrySymbols: string[];
+}
+
+export interface BuildSpecCapability {
+  Targets: BuildTarget[];
+  Mode: string;
+  Protocols: string[];
+  Input?: BuildArtifactType | undefined;
+  Output?: BuildArtifactType | undefined;
+  OperatorFormats: string[];
+  ToolchainDriver: string;
+  ToolchainRequirements: string[];
+  EstimatedPeakMemoryBytes: string;
+  RequiresEntrySymbol: boolean;
+}
+
+export interface BuildSpecOrigin {
+  Source: string;
+  Provider: string;
+  LastSeenUnix: string;
+}
+
+export interface BuildSpecProvider {
+  Name: string;
+  Online: boolean;
+  LastSeenUnix: string;
+}
+
+export interface BuildSpec {
+  Kind: BuildSpecKind;
+  Ref?: BuildSpecRef | undefined;
+  ExecutorID: string;
+  RuntimeProtocol: string;
+  CommandSource: string;
+  RuntimeCommands: string[];
+  Capabilities: BuildSpecCapability[];
+  Origins: BuildSpecOrigin[];
+  Providers: BuildSpecProvider[];
+  Available: boolean;
+  YAML: Buffer;
+}
+
+export interface BuildSpecQuery {
+  Kind: BuildSpecKind;
+  Name: string;
+  TargetGOOS: string;
+  TargetGOARCH: string;
+  Availability: BuildSpecAvailability;
+}
+
+export interface BuildSpecRequest {
+  Kind: BuildSpecKind;
+  Ref?: BuildSpecRef | undefined;
+}
+
+export interface BuildSpecList {
+  Specs: BuildSpec[];
+}
+
+/**
+ * ValueJSON contains one JSON value. The referenced spec defines its type;
+ * an option can also be a typed per-build input or secret reference.
+ */
+export interface BuildOption {
+  Name: string;
+  ValueJSON: Buffer;
+}
+
+export interface BuildEndpoint {
+  Protocol: string;
+  Address: string;
+}
+
+export interface BuildTransformRequest {
+  Spec?: BuildSpecRef | undefined;
+  Options: BuildOption[];
+}
+
+export interface BuildProviderPolicy {
+  /** automatic or pinned */
+  Mode: string;
+  Builder: string;
+}
+
+/** Per-build material is carried to the executor and omitted from the plan. */
+export interface BuildInput {
+  /** secret, input-artifact, or metadata-config */
+  Kind: string;
+  Name: string;
+  Data: Buffer;
+}
+
+/**
+ * The neutral request contains references and typed options, never executor
+ * commands or source bundles. Inputs carry ephemeral per-build material;
+ * normalized BuildPlan requests omit that material.
+ */
+export interface BuildRequest {
+  Name: string;
+  Target?:
+    | BuildTarget
+    | undefined;
+  /** session or beacon */
+  Mode: string;
+  C2: BuildEndpoint[];
+  IncludeProtocols: string[];
+  Format: string;
+  Core?: BuildSpecRef | undefined;
+  CoreOutput?: BuildArtifactType | undefined;
+  CoreOptions: BuildOption[];
+  Transforms: BuildTransformRequest[];
+  Provider?: BuildProviderPolicy | undefined;
+  Inputs: BuildInput[];
+  C2Settings?: BuildC2Settings | undefined;
+  BeaconSettings?: BuildBeaconSettings | undefined;
+}
+
+export interface BuildC2Settings {
+  /** sequential, random, random-domain */
+  ConnectionStrategy: string;
+  ReconnectSeconds: string;
+  PollTimeoutSeconds: string;
+  MaxConnectionErrors: number;
+  HTTPC2Profile: string;
+  WireguardKeyExchangePort: number;
+  WireguardTCPCommsPort: number;
+}
+
+export interface BuildBeaconSettings {
+  IntervalSeconds: string;
+  JitterSeconds: string;
+}
+
+/**
+ * BuildProfileDocument is a canonical server-owned YAML profile. Its final
+ * artifact type is resolved from the full ordered pipeline, not a legacy
+ * ImplantConfig format flag.
+ */
+export interface BuildProfileDocument {
+  Name: string;
+  Revision: string;
+  YAML: string;
+  FinalArtifact?: BuildArtifactType | undefined;
+  Migrated: boolean;
+  /** Legacy definition cannot be represented faithfully. */
+  MigrationError: string;
+}
+
+export interface BuildProfileRef {
+  Name: string;
+}
+
+export interface BuildProfileList {
+  Profiles: BuildProfileDocument[];
+}
+
+export interface BuildProfileImportRequest {
+  YAML: string;
+}
+
+/**
+ * Only these per-build values may override a saved profile. Each override is
+ * checked by the planner again before any build work starts.
+ */
+export interface BuildProfileExecuteRequest {
+  Name: string;
+  BuildName: string;
+  Provider?: BuildProviderPolicy | undefined;
+  Inputs: BuildInput[];
+  ShellcodeEncoder: string;
+}
+
+export interface BuildPlanStep {
+  ID: string;
+  /** core or transform */
+  Kind: string;
+  Spec?: BuildSpecRef | undefined;
+  Provider: string;
+  Toolchain: string;
+  Input?: BuildArtifactType | undefined;
+  Output?: BuildArtifactType | undefined;
+  ToolchainRequirements: string[];
+  ToolchainIdentity: string;
+  Options: BuildOption[];
+}
+
+export interface BuildPlan {
+  Request?: BuildRequest | undefined;
+  Steps: BuildPlanStep[];
+  FinalArtifact?: BuildArtifactType | undefined;
+  PlanSHA256: string;
+}
+
+export interface BuildFailure {
+  Code: string;
+  Message: string;
+  StepID: string;
+}
+
+export interface BuildArtifactMetadata {
+  Type?: BuildArtifactType | undefined;
+  FileName: string;
+  SizeBytes: string;
+  SHA256: string;
+}
+
+export interface BuildArtifactRevision {
+  Number: number;
+  UpdatedUnix: string;
+  Artifact?: BuildArtifactMetadata | undefined;
+}
+
+export interface BuildStepCandidate {
+  Name: string;
+  ReportedUnix: string;
+  AvailableMemoryBytes: string;
+  ReservedMemoryBytes: string;
+  RoundedAvailableMB: string;
+  EffectiveCPUCores: number;
+  ToolchainIdentity: string;
+}
+
+/**
+ * The server records the status report and scheduling decision used for an
+ * assigned step. Values are captured at selection, not recomputed later.
+ */
+export interface BuildStepSelection {
+  Builder: string;
+  ReportedUnix: string;
+  AvailableMemoryBytes: string;
+  ReservedMemoryBytes: string;
+  RoundedAvailableMB: string;
+  EffectiveCPUCores: number;
+  RequiredPeakMemoryBytes: string;
+  Decision: string;
+  Candidates: BuildStepCandidate[];
+}
+
+export interface BuildStepProgress {
+  StepID: string;
+  State: BuildStepState;
+  Message: string;
+  StartedUnix: string;
+  FinishedUnix: string;
+  Artifact?: BuildArtifactMetadata | undefined;
+  Failure?: BuildFailure | undefined;
+  ProgressPercent: number;
+  ToolchainIdentity: string;
+  Selection?: BuildStepSelection | undefined;
+}
+
+export interface BuildRecord {
+  ID: string;
+  State: BuildRecordState;
+  Plan?: BuildPlan | undefined;
+  Steps: BuildStepProgress[];
+  FinalArtifact?: BuildArtifactMetadata | undefined;
+  Failure?: BuildFailure | undefined;
+  CreatedUnix: string;
+  FinishedUnix: string;
+  UpdatedUnix: string;
+  FinalRevision: number;
+  FinalHistory: BuildArtifactRevision[];
+}
+
+export interface BuildRecordRef {
+  ID: string;
+}
+
+export interface BuildArtifactResponse {
+  File?: File | undefined;
+  Metadata?: BuildArtifactMetadata | undefined;
 }
 
 function createBaseVersion(): Version {
@@ -9089,7 +9661,6 @@ function createBaseImplantConfig(): ImplantConfig {
     Debug: false,
     Evasion: false,
     ObfuscateSymbols: false,
-    TemplateName: "",
     SGNEnabled: false,
     GoPackage: "",
     IncludeMTLS: false,
@@ -9166,9 +9737,6 @@ export const ImplantConfig: MessageFns<ImplantConfig> = {
     }
     if (message.ObfuscateSymbols !== false) {
       writer.uint32(96).bool(message.ObfuscateSymbols);
-    }
-    if (message.TemplateName !== "") {
-      writer.uint32(106).string(message.TemplateName);
     }
     if (message.SGNEnabled !== false) {
       writer.uint32(112).bool(message.SGNEnabled);
@@ -9389,14 +9957,6 @@ export const ImplantConfig: MessageFns<ImplantConfig> = {
             }
 
             message.ObfuscateSymbols = reader.bool();
-            continue;
-          }
-          case 13: {
-            if (tag !== 106) {
-              break;
-            }
-
-            message.TemplateName = reader.string();
             continue;
           }
           case 14: {
@@ -9738,7 +10298,6 @@ export const ImplantConfig: MessageFns<ImplantConfig> = {
       Debug: isSet(object.Debug) ? globalThis.Boolean(object.Debug) : false,
       Evasion: isSet(object.Evasion) ? globalThis.Boolean(object.Evasion) : false,
       ObfuscateSymbols: isSet(object.ObfuscateSymbols) ? globalThis.Boolean(object.ObfuscateSymbols) : false,
-      TemplateName: isSet(object.TemplateName) ? globalThis.String(object.TemplateName) : "",
       SGNEnabled: isSet(object.SGNEnabled) ? globalThis.Boolean(object.SGNEnabled) : false,
       GoPackage: isSet(object.GoPackage) ? globalThis.String(object.GoPackage) : "",
       IncludeMTLS: isSet(object.IncludeMTLS) ? globalThis.Boolean(object.IncludeMTLS) : false,
@@ -9823,9 +10382,6 @@ export const ImplantConfig: MessageFns<ImplantConfig> = {
     }
     if (message.ObfuscateSymbols !== false) {
       obj.ObfuscateSymbols = message.ObfuscateSymbols;
-    }
-    if (message.TemplateName !== "") {
-      obj.TemplateName = message.TemplateName;
     }
     if (message.SGNEnabled !== false) {
       obj.SGNEnabled = message.SGNEnabled;
@@ -9963,7 +10519,6 @@ export const ImplantConfig: MessageFns<ImplantConfig> = {
     message.Debug = object.Debug ?? false;
     message.Evasion = object.Evasion ?? false;
     message.ObfuscateSymbols = object.ObfuscateSymbols ?? false;
-    message.TemplateName = object.TemplateName ?? "";
     message.SGNEnabled = object.SGNEnabled ?? false;
     message.GoPackage = object.GoPackage ?? "";
     message.IncludeMTLS = object.IncludeMTLS ?? false;
@@ -11746,109 +12301,8 @@ export const ExternalImplantConfig_EncodersEntry: MessageFns<ExternalImplantConf
   },
 };
 
-function createBaseExternalImplantBinary(): ExternalImplantBinary {
-  return { Name: "", ImplantBuildID: "", File: undefined };
-}
-
-export const ExternalImplantBinary: MessageFns<ExternalImplantBinary> = {
-  encode(message: ExternalImplantBinary, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.Name !== "") {
-      writer.uint32(10).string(message.Name);
-    }
-    if (message.ImplantBuildID !== "") {
-      writer.uint32(18).string(message.ImplantBuildID);
-    }
-    if (message.File !== undefined) {
-      File.encode(message.File, writer.uint32(26).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ExternalImplantBinary {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseExternalImplantBinary();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.Name = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.ImplantBuildID = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 26) {
-              break;
-            }
-
-            message.File = File.decode(reader, reader.uint32());
-            continue;
-          }
-        }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
-        }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
-
-  fromJSON(object: any): ExternalImplantBinary {
-    return {
-      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
-      ImplantBuildID: isSet(object.ImplantBuildID) ? globalThis.String(object.ImplantBuildID) : "",
-      File: isSet(object.File) ? File.fromJSON(object.File) : undefined,
-    };
-  },
-
-  toJSON(message: ExternalImplantBinary): unknown {
-    const obj: any = {};
-    if (message.Name !== "") {
-      obj.Name = message.Name;
-    }
-    if (message.ImplantBuildID !== "") {
-      obj.ImplantBuildID = message.ImplantBuildID;
-    }
-    if (message.File !== undefined) {
-      obj.File = File.toJSON(message.File);
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<ExternalImplantBinary>): ExternalImplantBinary {
-    return ExternalImplantBinary.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<ExternalImplantBinary>): ExternalImplantBinary {
-    const message = createBaseExternalImplantBinary();
-    message.Name = object.Name ?? "";
-    message.ImplantBuildID = object.ImplantBuildID ?? "";
-    message.File = (object.File !== undefined && object.File !== null) ? File.fromPartial(object.File) : undefined;
-    return message;
-  },
-};
-
 function createBaseImplantBuilds(): ImplantBuilds {
-  return { Configs: {}, ResourceIDs: {}, staged: {} };
+  return { Configs: {}, ResourceIDs: {}, staged: {}, CoreSpecs: {} };
 }
 
 export const ImplantBuilds: MessageFns<ImplantBuilds> = {
@@ -11861,6 +12315,9 @@ export const ImplantBuilds: MessageFns<ImplantBuilds> = {
     });
     globalThis.Object.entries(message.staged).forEach(([key, value]: [string, boolean]) => {
       ImplantBuilds_StagedEntry.encode({ key: key as any, value }, writer.uint32(26).fork()).join();
+    });
+    globalThis.Object.entries(message.CoreSpecs).forEach(([key, value]: [string, BuildSpecRef]) => {
+      ImplantBuilds_CoreSpecsEntry.encode({ key: key as any, value }, writer.uint32(34).fork()).join();
     });
     return writer;
   },
@@ -11908,6 +12365,17 @@ export const ImplantBuilds: MessageFns<ImplantBuilds> = {
             const entry3 = ImplantBuilds_StagedEntry.decode(reader, reader.uint32());
             if (entry3.value !== undefined) {
               message.staged[entry3.key] = entry3.value;
+            }
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            const entry4 = ImplantBuilds_CoreSpecsEntry.decode(reader, reader.uint32());
+            if (entry4.value !== undefined) {
+              message.CoreSpecs[entry4.key] = entry4.value;
             }
             continue;
           }
@@ -11967,6 +12435,20 @@ export const ImplantBuilds: MessageFns<ImplantBuilds> = {
           {},
         )
         : {},
+      CoreSpecs: isObject(object.CoreSpecs)
+        ? (globalThis.Object.entries(object.CoreSpecs) as [string, any][]).reduce(
+          (acc: { [key: string]: BuildSpecRef }, [key, value]: [string, any]) => {
+            globalThis.Object.defineProperty(acc, key, {
+              value: BuildSpecRef.fromJSON(value),
+              enumerable: true,
+              configurable: true,
+              writable: true,
+            });
+            return acc;
+          },
+          {},
+        )
+        : {},
     };
   },
 
@@ -11996,6 +12478,15 @@ export const ImplantBuilds: MessageFns<ImplantBuilds> = {
         obj.staged = {};
         entries.forEach(([k, v]) => {
           obj.staged[k] = v;
+        });
+      }
+    }
+    if (message.CoreSpecs) {
+      const entries = globalThis.Object.entries(message.CoreSpecs) as [string, BuildSpecRef][];
+      if (entries.length > 0) {
+        obj.CoreSpecs = {};
+        entries.forEach(([k, v]) => {
+          obj.CoreSpecs[k] = BuildSpecRef.toJSON(v);
         });
       }
     }
@@ -12029,6 +12520,15 @@ export const ImplantBuilds: MessageFns<ImplantBuilds> = {
       (acc: { [key: string]: boolean }, [key, value]: [string, boolean]) => {
         if (value !== undefined) {
           acc[key] = globalThis.Boolean(value);
+        }
+        return acc;
+      },
+      {},
+    );
+    message.CoreSpecs = (globalThis.Object.entries(object.CoreSpecs ?? {}) as [string, BuildSpecRef][]).reduce(
+      (acc: { [key: string]: BuildSpecRef }, [key, value]: [string, BuildSpecRef]) => {
+        if (value !== undefined) {
+          acc[key] = BuildSpecRef.fromPartial(value);
         }
         return acc;
       },
@@ -12297,6 +12797,93 @@ export const ImplantBuilds_StagedEntry: MessageFns<ImplantBuilds_StagedEntry> = 
   },
 };
 
+function createBaseImplantBuilds_CoreSpecsEntry(): ImplantBuilds_CoreSpecsEntry {
+  return { key: "", value: undefined };
+}
+
+export const ImplantBuilds_CoreSpecsEntry: MessageFns<ImplantBuilds_CoreSpecsEntry> = {
+  encode(message: ImplantBuilds_CoreSpecsEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== undefined) {
+      BuildSpecRef.encode(message.value, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ImplantBuilds_CoreSpecsEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseImplantBuilds_CoreSpecsEntry();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.key = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.value = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): ImplantBuilds_CoreSpecsEntry {
+    return {
+      key: isSet(object.key) ? globalThis.String(object.key) : "",
+      value: isSet(object.value) ? BuildSpecRef.fromJSON(object.value) : undefined,
+    };
+  },
+
+  toJSON(message: ImplantBuilds_CoreSpecsEntry): unknown {
+    const obj: any = {};
+    if (message.key !== "") {
+      obj.key = message.key;
+    }
+    if (message.value !== undefined) {
+      obj.value = BuildSpecRef.toJSON(message.value);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<ImplantBuilds_CoreSpecsEntry>): ImplantBuilds_CoreSpecsEntry {
+    return ImplantBuilds_CoreSpecsEntry.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<ImplantBuilds_CoreSpecsEntry>): ImplantBuilds_CoreSpecsEntry {
+    const message = createBaseImplantBuilds_CoreSpecsEntry();
+    message.key = object.key ?? "";
+    message.value = (object.value !== undefined && object.value !== null)
+      ? BuildSpecRef.fromPartial(object.value)
+      : undefined;
+    return message;
+  },
+};
+
 function createBaseImplantStageReq(): ImplantStageReq {
   return { Build: [] };
 }
@@ -12374,7 +12961,7 @@ function createBaseImplantBuild(): ImplantBuild {
     Burned: false,
     ImplantID: "0",
     ImplantConfigID: "",
-    AgeServerPublicKey: "",
+    HybridServerPublicKey: "",
     PeerPublicKey: "",
     PeerPrivateKey: "",
     PeerPublicKeySignature: "",
@@ -12386,6 +12973,13 @@ function createBaseImplantBuild(): ImplantBuild {
     MtlsCert: "",
     MtlsKey: "",
     Stage: false,
+    KeyExchangeAuthSecret: "",
+    EnvelopeSigningSeed: "",
+    EnvelopePQSigningSeed: "",
+    EnvelopeSigningPublicKey: "",
+    EnvelopeSigningKeyID: "",
+    EnvelopeServerPublicKey: "",
+    EnvelopeSignatureSuite: 0,
   };
 }
 
@@ -12415,8 +13009,8 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
     if (message.ImplantConfigID !== "") {
       writer.uint32(66).string(message.ImplantConfigID);
     }
-    if (message.AgeServerPublicKey !== "") {
-      writer.uint32(74).string(message.AgeServerPublicKey);
+    if (message.HybridServerPublicKey !== "") {
+      writer.uint32(74).string(message.HybridServerPublicKey);
     }
     if (message.PeerPublicKey !== "") {
       writer.uint32(82).string(message.PeerPublicKey);
@@ -12450,6 +13044,27 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
     }
     if (message.Stage !== false) {
       writer.uint32(160).bool(message.Stage);
+    }
+    if (message.KeyExchangeAuthSecret !== "") {
+      writer.uint32(170).string(message.KeyExchangeAuthSecret);
+    }
+    if (message.EnvelopeSigningSeed !== "") {
+      writer.uint32(178).string(message.EnvelopeSigningSeed);
+    }
+    if (message.EnvelopePQSigningSeed !== "") {
+      writer.uint32(186).string(message.EnvelopePQSigningSeed);
+    }
+    if (message.EnvelopeSigningPublicKey !== "") {
+      writer.uint32(194).string(message.EnvelopeSigningPublicKey);
+    }
+    if (message.EnvelopeSigningKeyID !== "") {
+      writer.uint32(202).string(message.EnvelopeSigningKeyID);
+    }
+    if (message.EnvelopeServerPublicKey !== "") {
+      writer.uint32(210).string(message.EnvelopeServerPublicKey);
+    }
+    if (message.EnvelopeSignatureSuite !== 0) {
+      writer.uint32(216).uint32(message.EnvelopeSignatureSuite);
     }
     return writer;
   },
@@ -12536,7 +13151,7 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
               break;
             }
 
-            message.AgeServerPublicKey = reader.string();
+            message.HybridServerPublicKey = reader.string();
             continue;
           }
           case 10: {
@@ -12627,6 +13242,62 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
             message.Stage = reader.bool();
             continue;
           }
+          case 21: {
+            if (tag !== 170) {
+              break;
+            }
+
+            message.KeyExchangeAuthSecret = reader.string();
+            continue;
+          }
+          case 22: {
+            if (tag !== 178) {
+              break;
+            }
+
+            message.EnvelopeSigningSeed = reader.string();
+            continue;
+          }
+          case 23: {
+            if (tag !== 186) {
+              break;
+            }
+
+            message.EnvelopePQSigningSeed = reader.string();
+            continue;
+          }
+          case 24: {
+            if (tag !== 194) {
+              break;
+            }
+
+            message.EnvelopeSigningPublicKey = reader.string();
+            continue;
+          }
+          case 25: {
+            if (tag !== 202) {
+              break;
+            }
+
+            message.EnvelopeSigningKeyID = reader.string();
+            continue;
+          }
+          case 26: {
+            if (tag !== 210) {
+              break;
+            }
+
+            message.EnvelopeServerPublicKey = reader.string();
+            continue;
+          }
+          case 27: {
+            if (tag !== 216) {
+              break;
+            }
+
+            message.EnvelopeSignatureSuite = reader.uint32();
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -12649,7 +13320,7 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
       Burned: isSet(object.Burned) ? globalThis.Boolean(object.Burned) : false,
       ImplantID: isSet(object.ImplantID) ? globalThis.String(object.ImplantID) : "0",
       ImplantConfigID: isSet(object.ImplantConfigID) ? globalThis.String(object.ImplantConfigID) : "",
-      AgeServerPublicKey: isSet(object.AgeServerPublicKey) ? globalThis.String(object.AgeServerPublicKey) : "",
+      HybridServerPublicKey: isSet(object.HybridServerPublicKey) ? globalThis.String(object.HybridServerPublicKey) : "",
       PeerPublicKey: isSet(object.PeerPublicKey) ? globalThis.String(object.PeerPublicKey) : "",
       PeerPrivateKey: isSet(object.PeerPrivateKey) ? globalThis.String(object.PeerPrivateKey) : "",
       PeerPublicKeySignature: isSet(object.PeerPublicKeySignature)
@@ -12665,6 +13336,19 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
       MtlsCert: isSet(object.MtlsCert) ? globalThis.String(object.MtlsCert) : "",
       MtlsKey: isSet(object.MtlsKey) ? globalThis.String(object.MtlsKey) : "",
       Stage: isSet(object.Stage) ? globalThis.Boolean(object.Stage) : false,
+      KeyExchangeAuthSecret: isSet(object.KeyExchangeAuthSecret) ? globalThis.String(object.KeyExchangeAuthSecret) : "",
+      EnvelopeSigningSeed: isSet(object.EnvelopeSigningSeed) ? globalThis.String(object.EnvelopeSigningSeed) : "",
+      EnvelopePQSigningSeed: isSet(object.EnvelopePQSigningSeed) ? globalThis.String(object.EnvelopePQSigningSeed) : "",
+      EnvelopeSigningPublicKey: isSet(object.EnvelopeSigningPublicKey)
+        ? globalThis.String(object.EnvelopeSigningPublicKey)
+        : "",
+      EnvelopeSigningKeyID: isSet(object.EnvelopeSigningKeyID) ? globalThis.String(object.EnvelopeSigningKeyID) : "",
+      EnvelopeServerPublicKey: isSet(object.EnvelopeServerPublicKey)
+        ? globalThis.String(object.EnvelopeServerPublicKey)
+        : "",
+      EnvelopeSignatureSuite: isSet(object.EnvelopeSignatureSuite)
+        ? globalThis.Number(object.EnvelopeSignatureSuite)
+        : 0,
     };
   },
 
@@ -12694,8 +13378,8 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
     if (message.ImplantConfigID !== "") {
       obj.ImplantConfigID = message.ImplantConfigID;
     }
-    if (message.AgeServerPublicKey !== "") {
-      obj.AgeServerPublicKey = message.AgeServerPublicKey;
+    if (message.HybridServerPublicKey !== "") {
+      obj.HybridServerPublicKey = message.HybridServerPublicKey;
     }
     if (message.PeerPublicKey !== "") {
       obj.PeerPublicKey = message.PeerPublicKey;
@@ -12730,6 +13414,27 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
     if (message.Stage !== false) {
       obj.Stage = message.Stage;
     }
+    if (message.KeyExchangeAuthSecret !== "") {
+      obj.KeyExchangeAuthSecret = message.KeyExchangeAuthSecret;
+    }
+    if (message.EnvelopeSigningSeed !== "") {
+      obj.EnvelopeSigningSeed = message.EnvelopeSigningSeed;
+    }
+    if (message.EnvelopePQSigningSeed !== "") {
+      obj.EnvelopePQSigningSeed = message.EnvelopePQSigningSeed;
+    }
+    if (message.EnvelopeSigningPublicKey !== "") {
+      obj.EnvelopeSigningPublicKey = message.EnvelopeSigningPublicKey;
+    }
+    if (message.EnvelopeSigningKeyID !== "") {
+      obj.EnvelopeSigningKeyID = message.EnvelopeSigningKeyID;
+    }
+    if (message.EnvelopeServerPublicKey !== "") {
+      obj.EnvelopeServerPublicKey = message.EnvelopeServerPublicKey;
+    }
+    if (message.EnvelopeSignatureSuite !== 0) {
+      obj.EnvelopeSignatureSuite = Math.round(message.EnvelopeSignatureSuite);
+    }
     return obj;
   },
 
@@ -12746,7 +13451,7 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
     message.Burned = object.Burned ?? false;
     message.ImplantID = object.ImplantID ?? "0";
     message.ImplantConfigID = object.ImplantConfigID ?? "";
-    message.AgeServerPublicKey = object.AgeServerPublicKey ?? "";
+    message.HybridServerPublicKey = object.HybridServerPublicKey ?? "";
     message.PeerPublicKey = object.PeerPublicKey ?? "";
     message.PeerPrivateKey = object.PeerPrivateKey ?? "";
     message.PeerPublicKeySignature = object.PeerPublicKeySignature ?? "";
@@ -12758,6 +13463,13 @@ export const ImplantBuild: MessageFns<ImplantBuild> = {
     message.MtlsCert = object.MtlsCert ?? "";
     message.MtlsKey = object.MtlsKey ?? "";
     message.Stage = object.Stage ?? false;
+    message.KeyExchangeAuthSecret = object.KeyExchangeAuthSecret ?? "";
+    message.EnvelopeSigningSeed = object.EnvelopeSigningSeed ?? "";
+    message.EnvelopePQSigningSeed = object.EnvelopePQSigningSeed ?? "";
+    message.EnvelopeSigningPublicKey = object.EnvelopeSigningPublicKey ?? "";
+    message.EnvelopeSigningKeyID = object.EnvelopeSigningKeyID ?? "";
+    message.EnvelopeServerPublicKey = object.EnvelopeServerPublicKey ?? "";
+    message.EnvelopeSignatureSuite = object.EnvelopeSignatureSuite ?? 0;
     return message;
   },
 };
@@ -15675,7 +16387,7 @@ export const RenameReq: MessageFns<RenameReq> = {
 };
 
 function createBaseGenerateReq(): GenerateReq {
-  return { Config: undefined, Name: "" };
+  return { Config: undefined, Name: "", SpoofMetadata: undefined, RetainWorkspace: false, BuildRequest: undefined };
 }
 
 export const GenerateReq: MessageFns<GenerateReq> = {
@@ -15685,6 +16397,15 @@ export const GenerateReq: MessageFns<GenerateReq> = {
     }
     if (message.Name !== "") {
       writer.uint32(18).string(message.Name);
+    }
+    if (message.SpoofMetadata !== undefined) {
+      SpoofMetadataConfig.encode(message.SpoofMetadata, writer.uint32(26).fork()).join();
+    }
+    if (message.RetainWorkspace !== false) {
+      writer.uint32(32).bool(message.RetainWorkspace);
+    }
+    if (message.BuildRequest !== undefined) {
+      BuildRequest.encode(message.BuildRequest, writer.uint32(42).fork()).join();
     }
     return writer;
   },
@@ -15718,6 +16439,30 @@ export const GenerateReq: MessageFns<GenerateReq> = {
             message.Name = reader.string();
             continue;
           }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.SpoofMetadata = SpoofMetadataConfig.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.RetainWorkspace = reader.bool();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.BuildRequest = BuildRequest.decode(reader, reader.uint32());
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -15734,6 +16479,9 @@ export const GenerateReq: MessageFns<GenerateReq> = {
     return {
       Config: isSet(object.Config) ? ImplantConfig.fromJSON(object.Config) : undefined,
       Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      SpoofMetadata: isSet(object.SpoofMetadata) ? SpoofMetadataConfig.fromJSON(object.SpoofMetadata) : undefined,
+      RetainWorkspace: isSet(object.RetainWorkspace) ? globalThis.Boolean(object.RetainWorkspace) : false,
+      BuildRequest: isSet(object.BuildRequest) ? BuildRequest.fromJSON(object.BuildRequest) : undefined,
     };
   },
 
@@ -15744,6 +16492,15 @@ export const GenerateReq: MessageFns<GenerateReq> = {
     }
     if (message.Name !== "") {
       obj.Name = message.Name;
+    }
+    if (message.SpoofMetadata !== undefined) {
+      obj.SpoofMetadata = SpoofMetadataConfig.toJSON(message.SpoofMetadata);
+    }
+    if (message.RetainWorkspace !== false) {
+      obj.RetainWorkspace = message.RetainWorkspace;
+    }
+    if (message.BuildRequest !== undefined) {
+      obj.BuildRequest = BuildRequest.toJSON(message.BuildRequest);
     }
     return obj;
   },
@@ -15757,6 +16514,13 @@ export const GenerateReq: MessageFns<GenerateReq> = {
       ? ImplantConfig.fromPartial(object.Config)
       : undefined;
     message.Name = object.Name ?? "";
+    message.SpoofMetadata = (object.SpoofMetadata !== undefined && object.SpoofMetadata !== null)
+      ? SpoofMetadataConfig.fromPartial(object.SpoofMetadata)
+      : undefined;
+    message.RetainWorkspace = object.RetainWorkspace ?? false;
+    message.BuildRequest = (object.BuildRequest !== undefined && object.BuildRequest !== null)
+      ? BuildRequest.fromPartial(object.BuildRequest)
+      : undefined;
     return message;
   },
 };
@@ -15952,7 +16716,7 @@ export const GenerateStageReq: MessageFns<GenerateStageReq> = {
 };
 
 function createBaseGenerate(): Generate {
-  return { File: undefined, ImplantName: "", ImplantBuildID: "" };
+  return { File: undefined, ImplantName: "", ImplantBuildID: "", WorkspacePath: "" };
 }
 
 export const Generate: MessageFns<Generate> = {
@@ -15965,6 +16729,9 @@ export const Generate: MessageFns<Generate> = {
     }
     if (message.ImplantBuildID !== "") {
       writer.uint32(26).string(message.ImplantBuildID);
+    }
+    if (message.WorkspacePath !== "") {
+      writer.uint32(34).string(message.WorkspacePath);
     }
     return writer;
   },
@@ -16006,6 +16773,14 @@ export const Generate: MessageFns<Generate> = {
             message.ImplantBuildID = reader.string();
             continue;
           }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.WorkspacePath = reader.string();
+            continue;
+          }
         }
         if ((tag & 7) === 4 || tag === 0) {
           break;
@@ -16023,6 +16798,7 @@ export const Generate: MessageFns<Generate> = {
       File: isSet(object.File) ? File.fromJSON(object.File) : undefined,
       ImplantName: isSet(object.ImplantName) ? globalThis.String(object.ImplantName) : "",
       ImplantBuildID: isSet(object.ImplantBuildID) ? globalThis.String(object.ImplantBuildID) : "",
+      WorkspacePath: isSet(object.WorkspacePath) ? globalThis.String(object.WorkspacePath) : "",
     };
   },
 
@@ -16037,6 +16813,9 @@ export const Generate: MessageFns<Generate> = {
     if (message.ImplantBuildID !== "") {
       obj.ImplantBuildID = message.ImplantBuildID;
     }
+    if (message.WorkspacePath !== "") {
+      obj.WorkspacePath = message.WorkspacePath;
+    }
     return obj;
   },
 
@@ -16048,6 +16827,7 @@ export const Generate: MessageFns<Generate> = {
     message.File = (object.File !== undefined && object.File !== null) ? File.fromPartial(object.File) : undefined;
     message.ImplantName = object.ImplantName ?? "";
     message.ImplantBuildID = object.ImplantBuildID ?? "";
+    message.WorkspacePath = object.WorkspacePath ?? "";
     return message;
   },
 };
@@ -20836,109 +21616,6 @@ export const ShellcodeEncoderMap_EncodersEntry: MessageFns<ShellcodeEncoderMap_E
   },
 };
 
-function createBaseExternalGenerateReq(): ExternalGenerateReq {
-  return { Config: undefined, BuilderName: "", Name: "" };
-}
-
-export const ExternalGenerateReq: MessageFns<ExternalGenerateReq> = {
-  encode(message: ExternalGenerateReq, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.Config !== undefined) {
-      ImplantConfig.encode(message.Config, writer.uint32(10).fork()).join();
-    }
-    if (message.BuilderName !== "") {
-      writer.uint32(18).string(message.BuilderName);
-    }
-    if (message.Name !== "") {
-      writer.uint32(26).string(message.Name);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ExternalGenerateReq {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseExternalGenerateReq();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.Config = ImplantConfig.decode(reader, reader.uint32());
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.BuilderName = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 26) {
-              break;
-            }
-
-            message.Name = reader.string();
-            continue;
-          }
-        }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
-        }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
-
-  fromJSON(object: any): ExternalGenerateReq {
-    return {
-      Config: isSet(object.Config) ? ImplantConfig.fromJSON(object.Config) : undefined,
-      BuilderName: isSet(object.BuilderName) ? globalThis.String(object.BuilderName) : "",
-      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
-    };
-  },
-
-  toJSON(message: ExternalGenerateReq): unknown {
-    const obj: any = {};
-    if (message.Config !== undefined) {
-      obj.Config = ImplantConfig.toJSON(message.Config);
-    }
-    if (message.BuilderName !== "") {
-      obj.BuilderName = message.BuilderName;
-    }
-    if (message.Name !== "") {
-      obj.Name = message.Name;
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<ExternalGenerateReq>): ExternalGenerateReq {
-    return ExternalGenerateReq.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<ExternalGenerateReq>): ExternalGenerateReq {
-    const message = createBaseExternalGenerateReq();
-    message.Config = (object.Config !== undefined && object.Config !== null)
-      ? ImplantConfig.fromPartial(object.Config)
-      : undefined;
-    message.BuilderName = object.BuilderName ?? "";
-    message.Name = object.Name ?? "";
-    return message;
-  },
-};
-
 function createBaseBuilders(): Builders {
   return { Builders: [] };
 }
@@ -21009,7 +21686,19 @@ export const Builders: MessageFns<Builders> = {
 };
 
 function createBaseBuilder(): Builder {
-  return { Name: "", OperatorName: "", GOOS: "", GOARCH: "", Templates: [], Targets: [], CrossCompilers: [] };
+  return {
+    Name: "",
+    OperatorName: "",
+    GOOS: "",
+    GOARCH: "",
+    Targets: [],
+    CrossCompilers: [],
+    SpecYAML: [],
+    SpecRefs: [],
+    Capabilities: [],
+    Status: undefined,
+    SessionToken: Buffer.alloc(0),
+  };
 }
 
 export const Builder: MessageFns<Builder> = {
@@ -21026,14 +21715,26 @@ export const Builder: MessageFns<Builder> = {
     if (message.GOARCH !== "") {
       writer.uint32(34).string(message.GOARCH);
     }
-    for (const v of message.Templates) {
-      writer.uint32(42).string(v!);
-    }
     for (const v of message.Targets) {
       CompilerTarget.encode(v!, writer.uint32(50).fork()).join();
     }
     for (const v of message.CrossCompilers) {
       CrossCompiler.encode(v!, writer.uint32(58).fork()).join();
+    }
+    for (const v of message.SpecYAML) {
+      writer.uint32(66).string(v!);
+    }
+    for (const v of message.SpecRefs) {
+      BuildSpecRef.encode(v!, writer.uint32(74).fork()).join();
+    }
+    for (const v of message.Capabilities) {
+      BuilderCapability.encode(v!, writer.uint32(82).fork()).join();
+    }
+    if (message.Status !== undefined) {
+      BuilderStatus.encode(message.Status, writer.uint32(90).fork()).join();
+    }
+    if (message.SessionToken.length !== 0) {
+      writer.uint32(98).bytes(message.SessionToken);
     }
     return writer;
   },
@@ -21083,14 +21784,6 @@ export const Builder: MessageFns<Builder> = {
             message.GOARCH = reader.string();
             continue;
           }
-          case 5: {
-            if (tag !== 42) {
-              break;
-            }
-
-            message.Templates.push(reader.string());
-            continue;
-          }
           case 6: {
             if (tag !== 50) {
               break;
@@ -21105,6 +21798,46 @@ export const Builder: MessageFns<Builder> = {
             }
 
             message.CrossCompilers.push(CrossCompiler.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.SpecYAML.push(reader.string());
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.SpecRefs.push(BuildSpecRef.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 10: {
+            if (tag !== 82) {
+              break;
+            }
+
+            message.Capabilities.push(BuilderCapability.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 11: {
+            if (tag !== 90) {
+              break;
+            }
+
+            message.Status = BuilderStatus.decode(reader, reader.uint32());
+            continue;
+          }
+          case 12: {
+            if (tag !== 98) {
+              break;
+            }
+
+            message.SessionToken = Buffer.from(reader.bytes());
             continue;
           }
         }
@@ -21125,15 +21858,21 @@ export const Builder: MessageFns<Builder> = {
       OperatorName: isSet(object.OperatorName) ? globalThis.String(object.OperatorName) : "",
       GOOS: isSet(object.GOOS) ? globalThis.String(object.GOOS) : "",
       GOARCH: isSet(object.GOARCH) ? globalThis.String(object.GOARCH) : "",
-      Templates: globalThis.Array.isArray(object?.Templates)
-        ? object.Templates.map((e: any) => globalThis.String(e))
-        : [],
       Targets: globalThis.Array.isArray(object?.Targets)
         ? object.Targets.map((e: any) => CompilerTarget.fromJSON(e))
         : [],
       CrossCompilers: globalThis.Array.isArray(object?.CrossCompilers)
         ? object.CrossCompilers.map((e: any) => CrossCompiler.fromJSON(e))
         : [],
+      SpecYAML: globalThis.Array.isArray(object?.SpecYAML) ? object.SpecYAML.map((e: any) => globalThis.String(e)) : [],
+      SpecRefs: globalThis.Array.isArray(object?.SpecRefs)
+        ? object.SpecRefs.map((e: any) => BuildSpecRef.fromJSON(e))
+        : [],
+      Capabilities: globalThis.Array.isArray(object?.Capabilities)
+        ? object.Capabilities.map((e: any) => BuilderCapability.fromJSON(e))
+        : [],
+      Status: isSet(object.Status) ? BuilderStatus.fromJSON(object.Status) : undefined,
+      SessionToken: isSet(object.SessionToken) ? Buffer.from(bytesFromBase64(object.SessionToken)) : Buffer.alloc(0),
     };
   },
 
@@ -21151,14 +21890,26 @@ export const Builder: MessageFns<Builder> = {
     if (message.GOARCH !== "") {
       obj.GOARCH = message.GOARCH;
     }
-    if (message.Templates?.length) {
-      obj.Templates = message.Templates;
-    }
     if (message.Targets?.length) {
       obj.Targets = message.Targets.map((e) => CompilerTarget.toJSON(e));
     }
     if (message.CrossCompilers?.length) {
       obj.CrossCompilers = message.CrossCompilers.map((e) => CrossCompiler.toJSON(e));
+    }
+    if (message.SpecYAML?.length) {
+      obj.SpecYAML = message.SpecYAML;
+    }
+    if (message.SpecRefs?.length) {
+      obj.SpecRefs = message.SpecRefs.map((e) => BuildSpecRef.toJSON(e));
+    }
+    if (message.Capabilities?.length) {
+      obj.Capabilities = message.Capabilities.map((e) => BuilderCapability.toJSON(e));
+    }
+    if (message.Status !== undefined) {
+      obj.Status = BuilderStatus.toJSON(message.Status);
+    }
+    if (message.SessionToken.length !== 0) {
+      obj.SessionToken = base64FromBytes(message.SessionToken);
     }
     return obj;
   },
@@ -21172,9 +21923,1167 @@ export const Builder: MessageFns<Builder> = {
     message.OperatorName = object.OperatorName ?? "";
     message.GOOS = object.GOOS ?? "";
     message.GOARCH = object.GOARCH ?? "";
-    message.Templates = object.Templates?.map((e) => e) || [];
     message.Targets = object.Targets?.map((e) => CompilerTarget.fromPartial(e)) || [];
     message.CrossCompilers = object.CrossCompilers?.map((e) => CrossCompiler.fromPartial(e)) || [];
+    message.SpecYAML = object.SpecYAML?.map((e) => e) || [];
+    message.SpecRefs = object.SpecRefs?.map((e) => BuildSpecRef.fromPartial(e)) || [];
+    message.Capabilities = object.Capabilities?.map((e) => BuilderCapability.fromPartial(e)) || [];
+    message.Status = (object.Status !== undefined && object.Status !== null)
+      ? BuilderStatus.fromPartial(object.Status)
+      : undefined;
+    message.SessionToken = object.SessionToken ?? Buffer.alloc(0);
+    return message;
+  },
+};
+
+function createBaseBuilderCapability(): BuilderCapability {
+  return { Spec: undefined, Capability: undefined };
+}
+
+export const BuilderCapability: MessageFns<BuilderCapability> = {
+  encode(message: BuilderCapability, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Spec !== undefined) {
+      BuildSpecRef.encode(message.Spec, writer.uint32(10).fork()).join();
+    }
+    if (message.Capability !== undefined) {
+      BuildSpecCapability.encode(message.Capability, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuilderCapability {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuilderCapability();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Spec = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Capability = BuildSpecCapability.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuilderCapability {
+    return {
+      Spec: isSet(object.Spec) ? BuildSpecRef.fromJSON(object.Spec) : undefined,
+      Capability: isSet(object.Capability) ? BuildSpecCapability.fromJSON(object.Capability) : undefined,
+    };
+  },
+
+  toJSON(message: BuilderCapability): unknown {
+    const obj: any = {};
+    if (message.Spec !== undefined) {
+      obj.Spec = BuildSpecRef.toJSON(message.Spec);
+    }
+    if (message.Capability !== undefined) {
+      obj.Capability = BuildSpecCapability.toJSON(message.Capability);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuilderCapability>): BuilderCapability {
+    return BuilderCapability.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuilderCapability>): BuilderCapability {
+    const message = createBaseBuilderCapability();
+    message.Spec = (object.Spec !== undefined && object.Spec !== null)
+      ? BuildSpecRef.fromPartial(object.Spec)
+      : undefined;
+    message.Capability = (object.Capability !== undefined && object.Capability !== null)
+      ? BuildSpecCapability.fromPartial(object.Capability)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseBuilderToolchainStatus(): BuilderToolchainStatus {
+  return { Driver: "", Target: undefined, Requirements: [], Identity: "", Available: false };
+}
+
+export const BuilderToolchainStatus: MessageFns<BuilderToolchainStatus> = {
+  encode(message: BuilderToolchainStatus, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Driver !== "") {
+      writer.uint32(10).string(message.Driver);
+    }
+    if (message.Target !== undefined) {
+      BuildTarget.encode(message.Target, writer.uint32(18).fork()).join();
+    }
+    for (const v of message.Requirements) {
+      writer.uint32(26).string(v!);
+    }
+    if (message.Identity !== "") {
+      writer.uint32(34).string(message.Identity);
+    }
+    if (message.Available !== false) {
+      writer.uint32(40).bool(message.Available);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuilderToolchainStatus {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuilderToolchainStatus();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Driver = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Target = BuildTarget.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Requirements.push(reader.string());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.Identity = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.Available = reader.bool();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuilderToolchainStatus {
+    return {
+      Driver: isSet(object.Driver) ? globalThis.String(object.Driver) : "",
+      Target: isSet(object.Target) ? BuildTarget.fromJSON(object.Target) : undefined,
+      Requirements: globalThis.Array.isArray(object?.Requirements)
+        ? object.Requirements.map((e: any) => globalThis.String(e))
+        : [],
+      Identity: isSet(object.Identity) ? globalThis.String(object.Identity) : "",
+      Available: isSet(object.Available) ? globalThis.Boolean(object.Available) : false,
+    };
+  },
+
+  toJSON(message: BuilderToolchainStatus): unknown {
+    const obj: any = {};
+    if (message.Driver !== "") {
+      obj.Driver = message.Driver;
+    }
+    if (message.Target !== undefined) {
+      obj.Target = BuildTarget.toJSON(message.Target);
+    }
+    if (message.Requirements?.length) {
+      obj.Requirements = message.Requirements;
+    }
+    if (message.Identity !== "") {
+      obj.Identity = message.Identity;
+    }
+    if (message.Available !== false) {
+      obj.Available = message.Available;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuilderToolchainStatus>): BuilderToolchainStatus {
+    return BuilderToolchainStatus.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuilderToolchainStatus>): BuilderToolchainStatus {
+    const message = createBaseBuilderToolchainStatus();
+    message.Driver = object.Driver ?? "";
+    message.Target = (object.Target !== undefined && object.Target !== null)
+      ? BuildTarget.fromPartial(object.Target)
+      : undefined;
+    message.Requirements = object.Requirements?.map((e) => e) || [];
+    message.Identity = object.Identity ?? "";
+    message.Available = object.Available ?? false;
+    return message;
+  },
+};
+
+function createBaseBuilderStatus(): BuilderStatus {
+  return {
+    EffectiveCPUCores: 0,
+    AvailableMemoryBytes: "0",
+    ReportedUnix: "0",
+    Online: false,
+    Available: false,
+    ReservedMemoryBytes: "0",
+    Toolchains: [],
+  };
+}
+
+export const BuilderStatus: MessageFns<BuilderStatus> = {
+  encode(message: BuilderStatus, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.EffectiveCPUCores !== 0) {
+      writer.uint32(8).uint32(message.EffectiveCPUCores);
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      writer.uint32(16).uint64(message.AvailableMemoryBytes);
+    }
+    if (message.ReportedUnix !== "0") {
+      writer.uint32(24).int64(message.ReportedUnix);
+    }
+    if (message.Online !== false) {
+      writer.uint32(32).bool(message.Online);
+    }
+    if (message.Available !== false) {
+      writer.uint32(40).bool(message.Available);
+    }
+    if (message.ReservedMemoryBytes !== "0") {
+      writer.uint32(48).uint64(message.ReservedMemoryBytes);
+    }
+    for (const v of message.Toolchains) {
+      BuilderToolchainStatus.encode(v!, writer.uint32(58).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuilderStatus {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuilderStatus();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.EffectiveCPUCores = reader.uint32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.AvailableMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.ReportedUnix = reader.int64().toString();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.Online = reader.bool();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.Available = reader.bool();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.ReservedMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.Toolchains.push(BuilderToolchainStatus.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuilderStatus {
+    return {
+      EffectiveCPUCores: isSet(object.EffectiveCPUCores) ? globalThis.Number(object.EffectiveCPUCores) : 0,
+      AvailableMemoryBytes: isSet(object.AvailableMemoryBytes) ? globalThis.String(object.AvailableMemoryBytes) : "0",
+      ReportedUnix: isSet(object.ReportedUnix) ? globalThis.String(object.ReportedUnix) : "0",
+      Online: isSet(object.Online) ? globalThis.Boolean(object.Online) : false,
+      Available: isSet(object.Available) ? globalThis.Boolean(object.Available) : false,
+      ReservedMemoryBytes: isSet(object.ReservedMemoryBytes) ? globalThis.String(object.ReservedMemoryBytes) : "0",
+      Toolchains: globalThis.Array.isArray(object?.Toolchains)
+        ? object.Toolchains.map((e: any) => BuilderToolchainStatus.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: BuilderStatus): unknown {
+    const obj: any = {};
+    if (message.EffectiveCPUCores !== 0) {
+      obj.EffectiveCPUCores = Math.round(message.EffectiveCPUCores);
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      obj.AvailableMemoryBytes = message.AvailableMemoryBytes;
+    }
+    if (message.ReportedUnix !== "0") {
+      obj.ReportedUnix = message.ReportedUnix;
+    }
+    if (message.Online !== false) {
+      obj.Online = message.Online;
+    }
+    if (message.Available !== false) {
+      obj.Available = message.Available;
+    }
+    if (message.ReservedMemoryBytes !== "0") {
+      obj.ReservedMemoryBytes = message.ReservedMemoryBytes;
+    }
+    if (message.Toolchains?.length) {
+      obj.Toolchains = message.Toolchains.map((e) => BuilderToolchainStatus.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuilderStatus>): BuilderStatus {
+    return BuilderStatus.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuilderStatus>): BuilderStatus {
+    const message = createBaseBuilderStatus();
+    message.EffectiveCPUCores = object.EffectiveCPUCores ?? 0;
+    message.AvailableMemoryBytes = object.AvailableMemoryBytes ?? "0";
+    message.ReportedUnix = object.ReportedUnix ?? "0";
+    message.Online = object.Online ?? false;
+    message.Available = object.Available ?? false;
+    message.ReservedMemoryBytes = object.ReservedMemoryBytes ?? "0";
+    message.Toolchains = object.Toolchains?.map((e) => BuilderToolchainStatus.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuilderStatusReport(): BuilderStatusReport {
+  return { Name: "", SessionToken: Buffer.alloc(0), EffectiveCPUCores: 0, AvailableMemoryBytes: "0", Toolchains: [] };
+}
+
+export const BuilderStatusReport: MessageFns<BuilderStatusReport> = {
+  encode(message: BuilderStatusReport, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.SessionToken.length !== 0) {
+      writer.uint32(18).bytes(message.SessionToken);
+    }
+    if (message.EffectiveCPUCores !== 0) {
+      writer.uint32(24).uint32(message.EffectiveCPUCores);
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      writer.uint32(32).uint64(message.AvailableMemoryBytes);
+    }
+    for (const v of message.Toolchains) {
+      BuilderToolchainStatus.encode(v!, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuilderStatusReport {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuilderStatusReport();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.SessionToken = Buffer.from(reader.bytes());
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.EffectiveCPUCores = reader.uint32();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.AvailableMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.Toolchains.push(BuilderToolchainStatus.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuilderStatusReport {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      SessionToken: isSet(object.SessionToken) ? Buffer.from(bytesFromBase64(object.SessionToken)) : Buffer.alloc(0),
+      EffectiveCPUCores: isSet(object.EffectiveCPUCores) ? globalThis.Number(object.EffectiveCPUCores) : 0,
+      AvailableMemoryBytes: isSet(object.AvailableMemoryBytes) ? globalThis.String(object.AvailableMemoryBytes) : "0",
+      Toolchains: globalThis.Array.isArray(object?.Toolchains)
+        ? object.Toolchains.map((e: any) => BuilderToolchainStatus.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: BuilderStatusReport): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.SessionToken.length !== 0) {
+      obj.SessionToken = base64FromBytes(message.SessionToken);
+    }
+    if (message.EffectiveCPUCores !== 0) {
+      obj.EffectiveCPUCores = Math.round(message.EffectiveCPUCores);
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      obj.AvailableMemoryBytes = message.AvailableMemoryBytes;
+    }
+    if (message.Toolchains?.length) {
+      obj.Toolchains = message.Toolchains.map((e) => BuilderToolchainStatus.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuilderStatusReport>): BuilderStatusReport {
+    return BuilderStatusReport.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuilderStatusReport>): BuilderStatusReport {
+    const message = createBaseBuilderStatusReport();
+    message.Name = object.Name ?? "";
+    message.SessionToken = object.SessionToken ?? Buffer.alloc(0);
+    message.EffectiveCPUCores = object.EffectiveCPUCores ?? 0;
+    message.AvailableMemoryBytes = object.AvailableMemoryBytes ?? "0";
+    message.Toolchains = object.Toolchains?.map((e) => BuilderToolchainStatus.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuilderStepRef(): BuilderStepRef {
+  return { BuilderName: "", SessionToken: Buffer.alloc(0), AssignmentID: "" };
+}
+
+export const BuilderStepRef: MessageFns<BuilderStepRef> = {
+  encode(message: BuilderStepRef, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.BuilderName !== "") {
+      writer.uint32(10).string(message.BuilderName);
+    }
+    if (message.SessionToken.length !== 0) {
+      writer.uint32(18).bytes(message.SessionToken);
+    }
+    if (message.AssignmentID !== "") {
+      writer.uint32(26).string(message.AssignmentID);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuilderStepRef {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuilderStepRef();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.BuilderName = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.SessionToken = Buffer.from(reader.bytes());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.AssignmentID = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuilderStepRef {
+    return {
+      BuilderName: isSet(object.BuilderName) ? globalThis.String(object.BuilderName) : "",
+      SessionToken: isSet(object.SessionToken) ? Buffer.from(bytesFromBase64(object.SessionToken)) : Buffer.alloc(0),
+      AssignmentID: isSet(object.AssignmentID) ? globalThis.String(object.AssignmentID) : "",
+    };
+  },
+
+  toJSON(message: BuilderStepRef): unknown {
+    const obj: any = {};
+    if (message.BuilderName !== "") {
+      obj.BuilderName = message.BuilderName;
+    }
+    if (message.SessionToken.length !== 0) {
+      obj.SessionToken = base64FromBytes(message.SessionToken);
+    }
+    if (message.AssignmentID !== "") {
+      obj.AssignmentID = message.AssignmentID;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuilderStepRef>): BuilderStepRef {
+    return BuilderStepRef.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuilderStepRef>): BuilderStepRef {
+    const message = createBaseBuilderStepRef();
+    message.BuilderName = object.BuilderName ?? "";
+    message.SessionToken = object.SessionToken ?? Buffer.alloc(0);
+    message.AssignmentID = object.AssignmentID ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildArtifactPayload(): BuildArtifactPayload {
+  return { Type: undefined, FileName: "", Data: Buffer.alloc(0), SHA256: "" };
+}
+
+export const BuildArtifactPayload: MessageFns<BuildArtifactPayload> = {
+  encode(message: BuildArtifactPayload, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Type !== undefined) {
+      BuildArtifactType.encode(message.Type, writer.uint32(10).fork()).join();
+    }
+    if (message.FileName !== "") {
+      writer.uint32(18).string(message.FileName);
+    }
+    if (message.Data.length !== 0) {
+      writer.uint32(26).bytes(message.Data);
+    }
+    if (message.SHA256 !== "") {
+      writer.uint32(34).string(message.SHA256);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildArtifactPayload {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildArtifactPayload();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Type = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.FileName = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Data = Buffer.from(reader.bytes());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.SHA256 = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildArtifactPayload {
+    return {
+      Type: isSet(object.Type) ? BuildArtifactType.fromJSON(object.Type) : undefined,
+      FileName: isSet(object.FileName) ? globalThis.String(object.FileName) : "",
+      Data: isSet(object.Data) ? Buffer.from(bytesFromBase64(object.Data)) : Buffer.alloc(0),
+      SHA256: isSet(object.SHA256) ? globalThis.String(object.SHA256) : "",
+    };
+  },
+
+  toJSON(message: BuildArtifactPayload): unknown {
+    const obj: any = {};
+    if (message.Type !== undefined) {
+      obj.Type = BuildArtifactType.toJSON(message.Type);
+    }
+    if (message.FileName !== "") {
+      obj.FileName = message.FileName;
+    }
+    if (message.Data.length !== 0) {
+      obj.Data = base64FromBytes(message.Data);
+    }
+    if (message.SHA256 !== "") {
+      obj.SHA256 = message.SHA256;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildArtifactPayload>): BuildArtifactPayload {
+    return BuildArtifactPayload.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildArtifactPayload>): BuildArtifactPayload {
+    const message = createBaseBuildArtifactPayload();
+    message.Type = (object.Type !== undefined && object.Type !== null)
+      ? BuildArtifactType.fromPartial(object.Type)
+      : undefined;
+    message.FileName = object.FileName ?? "";
+    message.Data = object.Data ?? Buffer.alloc(0);
+    message.SHA256 = object.SHA256 ?? "";
+    return message;
+  },
+};
+
+function createBaseBuilderStepRequest(): BuilderStepRequest {
+  return {
+    AssignmentID: "",
+    BuildID: "",
+    Step: undefined,
+    Request: undefined,
+    Input: undefined,
+    SliverConfig: undefined,
+    Inputs: [],
+    CoreMaterial: Buffer.alloc(0),
+  };
+}
+
+export const BuilderStepRequest: MessageFns<BuilderStepRequest> = {
+  encode(message: BuilderStepRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.AssignmentID !== "") {
+      writer.uint32(10).string(message.AssignmentID);
+    }
+    if (message.BuildID !== "") {
+      writer.uint32(18).string(message.BuildID);
+    }
+    if (message.Step !== undefined) {
+      BuildPlanStep.encode(message.Step, writer.uint32(26).fork()).join();
+    }
+    if (message.Request !== undefined) {
+      BuildRequest.encode(message.Request, writer.uint32(34).fork()).join();
+    }
+    if (message.Input !== undefined) {
+      BuildArtifactPayload.encode(message.Input, writer.uint32(42).fork()).join();
+    }
+    if (message.SliverConfig !== undefined) {
+      ExternalImplantConfig.encode(message.SliverConfig, writer.uint32(50).fork()).join();
+    }
+    for (const v of message.Inputs) {
+      BuildInput.encode(v!, writer.uint32(58).fork()).join();
+    }
+    if (message.CoreMaterial.length !== 0) {
+      writer.uint32(66).bytes(message.CoreMaterial);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuilderStepRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuilderStepRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.AssignmentID = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.BuildID = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Step = BuildPlanStep.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.Request = BuildRequest.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.Input = BuildArtifactPayload.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.SliverConfig = ExternalImplantConfig.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.Inputs.push(BuildInput.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.CoreMaterial = Buffer.from(reader.bytes());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuilderStepRequest {
+    return {
+      AssignmentID: isSet(object.AssignmentID) ? globalThis.String(object.AssignmentID) : "",
+      BuildID: isSet(object.BuildID) ? globalThis.String(object.BuildID) : "",
+      Step: isSet(object.Step) ? BuildPlanStep.fromJSON(object.Step) : undefined,
+      Request: isSet(object.Request) ? BuildRequest.fromJSON(object.Request) : undefined,
+      Input: isSet(object.Input) ? BuildArtifactPayload.fromJSON(object.Input) : undefined,
+      SliverConfig: isSet(object.SliverConfig) ? ExternalImplantConfig.fromJSON(object.SliverConfig) : undefined,
+      Inputs: globalThis.Array.isArray(object?.Inputs) ? object.Inputs.map((e: any) => BuildInput.fromJSON(e)) : [],
+      CoreMaterial: isSet(object.CoreMaterial) ? Buffer.from(bytesFromBase64(object.CoreMaterial)) : Buffer.alloc(0),
+    };
+  },
+
+  toJSON(message: BuilderStepRequest): unknown {
+    const obj: any = {};
+    if (message.AssignmentID !== "") {
+      obj.AssignmentID = message.AssignmentID;
+    }
+    if (message.BuildID !== "") {
+      obj.BuildID = message.BuildID;
+    }
+    if (message.Step !== undefined) {
+      obj.Step = BuildPlanStep.toJSON(message.Step);
+    }
+    if (message.Request !== undefined) {
+      obj.Request = BuildRequest.toJSON(message.Request);
+    }
+    if (message.Input !== undefined) {
+      obj.Input = BuildArtifactPayload.toJSON(message.Input);
+    }
+    if (message.SliverConfig !== undefined) {
+      obj.SliverConfig = ExternalImplantConfig.toJSON(message.SliverConfig);
+    }
+    if (message.Inputs?.length) {
+      obj.Inputs = message.Inputs.map((e) => BuildInput.toJSON(e));
+    }
+    if (message.CoreMaterial.length !== 0) {
+      obj.CoreMaterial = base64FromBytes(message.CoreMaterial);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuilderStepRequest>): BuilderStepRequest {
+    return BuilderStepRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuilderStepRequest>): BuilderStepRequest {
+    const message = createBaseBuilderStepRequest();
+    message.AssignmentID = object.AssignmentID ?? "";
+    message.BuildID = object.BuildID ?? "";
+    message.Step = (object.Step !== undefined && object.Step !== null)
+      ? BuildPlanStep.fromPartial(object.Step)
+      : undefined;
+    message.Request = (object.Request !== undefined && object.Request !== null)
+      ? BuildRequest.fromPartial(object.Request)
+      : undefined;
+    message.Input = (object.Input !== undefined && object.Input !== null)
+      ? BuildArtifactPayload.fromPartial(object.Input)
+      : undefined;
+    message.SliverConfig = (object.SliverConfig !== undefined && object.SliverConfig !== null)
+      ? ExternalImplantConfig.fromPartial(object.SliverConfig)
+      : undefined;
+    message.Inputs = object.Inputs?.map((e) => BuildInput.fromPartial(e)) || [];
+    message.CoreMaterial = object.CoreMaterial ?? Buffer.alloc(0);
+    return message;
+  },
+};
+
+function createBaseBuilderStepResult(): BuilderStepResult {
+  return {
+    BuilderName: "",
+    SessionToken: Buffer.alloc(0),
+    AssignmentID: "",
+    Spec: undefined,
+    Target: undefined,
+    Output: undefined,
+    ToolchainIdentity: "",
+    Failure: undefined,
+  };
+}
+
+export const BuilderStepResult: MessageFns<BuilderStepResult> = {
+  encode(message: BuilderStepResult, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.BuilderName !== "") {
+      writer.uint32(10).string(message.BuilderName);
+    }
+    if (message.SessionToken.length !== 0) {
+      writer.uint32(18).bytes(message.SessionToken);
+    }
+    if (message.AssignmentID !== "") {
+      writer.uint32(26).string(message.AssignmentID);
+    }
+    if (message.Spec !== undefined) {
+      BuildSpecRef.encode(message.Spec, writer.uint32(34).fork()).join();
+    }
+    if (message.Target !== undefined) {
+      BuildTarget.encode(message.Target, writer.uint32(42).fork()).join();
+    }
+    if (message.Output !== undefined) {
+      BuildArtifactPayload.encode(message.Output, writer.uint32(50).fork()).join();
+    }
+    if (message.ToolchainIdentity !== "") {
+      writer.uint32(58).string(message.ToolchainIdentity);
+    }
+    if (message.Failure !== undefined) {
+      BuildFailure.encode(message.Failure, writer.uint32(66).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuilderStepResult {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuilderStepResult();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.BuilderName = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.SessionToken = Buffer.from(reader.bytes());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.AssignmentID = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.Spec = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.Target = BuildTarget.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.Output = BuildArtifactPayload.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.ToolchainIdentity = reader.string();
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.Failure = BuildFailure.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuilderStepResult {
+    return {
+      BuilderName: isSet(object.BuilderName) ? globalThis.String(object.BuilderName) : "",
+      SessionToken: isSet(object.SessionToken) ? Buffer.from(bytesFromBase64(object.SessionToken)) : Buffer.alloc(0),
+      AssignmentID: isSet(object.AssignmentID) ? globalThis.String(object.AssignmentID) : "",
+      Spec: isSet(object.Spec) ? BuildSpecRef.fromJSON(object.Spec) : undefined,
+      Target: isSet(object.Target) ? BuildTarget.fromJSON(object.Target) : undefined,
+      Output: isSet(object.Output) ? BuildArtifactPayload.fromJSON(object.Output) : undefined,
+      ToolchainIdentity: isSet(object.ToolchainIdentity) ? globalThis.String(object.ToolchainIdentity) : "",
+      Failure: isSet(object.Failure) ? BuildFailure.fromJSON(object.Failure) : undefined,
+    };
+  },
+
+  toJSON(message: BuilderStepResult): unknown {
+    const obj: any = {};
+    if (message.BuilderName !== "") {
+      obj.BuilderName = message.BuilderName;
+    }
+    if (message.SessionToken.length !== 0) {
+      obj.SessionToken = base64FromBytes(message.SessionToken);
+    }
+    if (message.AssignmentID !== "") {
+      obj.AssignmentID = message.AssignmentID;
+    }
+    if (message.Spec !== undefined) {
+      obj.Spec = BuildSpecRef.toJSON(message.Spec);
+    }
+    if (message.Target !== undefined) {
+      obj.Target = BuildTarget.toJSON(message.Target);
+    }
+    if (message.Output !== undefined) {
+      obj.Output = BuildArtifactPayload.toJSON(message.Output);
+    }
+    if (message.ToolchainIdentity !== "") {
+      obj.ToolchainIdentity = message.ToolchainIdentity;
+    }
+    if (message.Failure !== undefined) {
+      obj.Failure = BuildFailure.toJSON(message.Failure);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuilderStepResult>): BuilderStepResult {
+    return BuilderStepResult.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuilderStepResult>): BuilderStepResult {
+    const message = createBaseBuilderStepResult();
+    message.BuilderName = object.BuilderName ?? "";
+    message.SessionToken = object.SessionToken ?? Buffer.alloc(0);
+    message.AssignmentID = object.AssignmentID ?? "";
+    message.Spec = (object.Spec !== undefined && object.Spec !== null)
+      ? BuildSpecRef.fromPartial(object.Spec)
+      : undefined;
+    message.Target = (object.Target !== undefined && object.Target !== null)
+      ? BuildTarget.fromPartial(object.Target)
+      : undefined;
+    message.Output = (object.Output !== undefined && object.Output !== null)
+      ? BuildArtifactPayload.fromPartial(object.Output)
+      : undefined;
+    message.ToolchainIdentity = object.ToolchainIdentity ?? "";
+    message.Failure = (object.Failure !== undefined && object.Failure !== null)
+      ? BuildFailure.fromPartial(object.Failure)
+      : undefined;
     return message;
   },
 };
@@ -34319,6 +36228,4512 @@ export const CrackBenchmarkSnapshots: MessageFns<CrackBenchmarkSnapshots> = {
   fromPartial(object: DeepPartial<CrackBenchmarkSnapshots>): CrackBenchmarkSnapshots {
     const message = createBaseCrackBenchmarkSnapshots();
     message.Snapshots = object.Snapshots?.map((e) => CrackBenchmarkSnapshot.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuildTarget(): BuildTarget {
+  return { GOOS: "", GOARCH: "" };
+}
+
+export const BuildTarget: MessageFns<BuildTarget> = {
+  encode(message: BuildTarget, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.GOOS !== "") {
+      writer.uint32(10).string(message.GOOS);
+    }
+    if (message.GOARCH !== "") {
+      writer.uint32(18).string(message.GOARCH);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildTarget {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildTarget();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.GOOS = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.GOARCH = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildTarget {
+    return {
+      GOOS: isSet(object.GOOS) ? globalThis.String(object.GOOS) : "",
+      GOARCH: isSet(object.GOARCH) ? globalThis.String(object.GOARCH) : "",
+    };
+  },
+
+  toJSON(message: BuildTarget): unknown {
+    const obj: any = {};
+    if (message.GOOS !== "") {
+      obj.GOOS = message.GOOS;
+    }
+    if (message.GOARCH !== "") {
+      obj.GOARCH = message.GOARCH;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildTarget>): BuildTarget {
+    return BuildTarget.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildTarget>): BuildTarget {
+    const message = createBaseBuildTarget();
+    message.GOOS = object.GOOS ?? "";
+    message.GOARCH = object.GOARCH ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildSpecRef(): BuildSpecRef {
+  return { Name: "", Version: "", Digest: "" };
+}
+
+export const BuildSpecRef: MessageFns<BuildSpecRef> = {
+  encode(message: BuildSpecRef, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.Version !== "") {
+      writer.uint32(18).string(message.Version);
+    }
+    if (message.Digest !== "") {
+      writer.uint32(26).string(message.Digest);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpecRef {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpecRef();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Version = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Digest = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpecRef {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      Version: isSet(object.Version) ? globalThis.String(object.Version) : "",
+      Digest: isSet(object.Digest) ? globalThis.String(object.Digest) : "",
+    };
+  },
+
+  toJSON(message: BuildSpecRef): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.Version !== "") {
+      obj.Version = message.Version;
+    }
+    if (message.Digest !== "") {
+      obj.Digest = message.Digest;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpecRef>): BuildSpecRef {
+    return BuildSpecRef.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpecRef>): BuildSpecRef {
+    const message = createBaseBuildSpecRef();
+    message.Name = object.Name ?? "";
+    message.Version = object.Version ?? "";
+    message.Digest = object.Digest ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildArtifactType(): BuildArtifactType {
+  return { Kind: "", Container: "", GOOS: "", GOARCH: "", GoBuildMode: "", EntrySymbols: [] };
+}
+
+export const BuildArtifactType: MessageFns<BuildArtifactType> = {
+  encode(message: BuildArtifactType, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Kind !== "") {
+      writer.uint32(10).string(message.Kind);
+    }
+    if (message.Container !== "") {
+      writer.uint32(18).string(message.Container);
+    }
+    if (message.GOOS !== "") {
+      writer.uint32(26).string(message.GOOS);
+    }
+    if (message.GOARCH !== "") {
+      writer.uint32(34).string(message.GOARCH);
+    }
+    if (message.GoBuildMode !== "") {
+      writer.uint32(42).string(message.GoBuildMode);
+    }
+    for (const v of message.EntrySymbols) {
+      writer.uint32(50).string(v!);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildArtifactType {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildArtifactType();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Kind = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Container = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.GOOS = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.GOARCH = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.GoBuildMode = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.EntrySymbols.push(reader.string());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildArtifactType {
+    return {
+      Kind: isSet(object.Kind) ? globalThis.String(object.Kind) : "",
+      Container: isSet(object.Container) ? globalThis.String(object.Container) : "",
+      GOOS: isSet(object.GOOS) ? globalThis.String(object.GOOS) : "",
+      GOARCH: isSet(object.GOARCH) ? globalThis.String(object.GOARCH) : "",
+      GoBuildMode: isSet(object.GoBuildMode) ? globalThis.String(object.GoBuildMode) : "",
+      EntrySymbols: globalThis.Array.isArray(object?.EntrySymbols)
+        ? object.EntrySymbols.map((e: any) => globalThis.String(e))
+        : [],
+    };
+  },
+
+  toJSON(message: BuildArtifactType): unknown {
+    const obj: any = {};
+    if (message.Kind !== "") {
+      obj.Kind = message.Kind;
+    }
+    if (message.Container !== "") {
+      obj.Container = message.Container;
+    }
+    if (message.GOOS !== "") {
+      obj.GOOS = message.GOOS;
+    }
+    if (message.GOARCH !== "") {
+      obj.GOARCH = message.GOARCH;
+    }
+    if (message.GoBuildMode !== "") {
+      obj.GoBuildMode = message.GoBuildMode;
+    }
+    if (message.EntrySymbols?.length) {
+      obj.EntrySymbols = message.EntrySymbols;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildArtifactType>): BuildArtifactType {
+    return BuildArtifactType.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildArtifactType>): BuildArtifactType {
+    const message = createBaseBuildArtifactType();
+    message.Kind = object.Kind ?? "";
+    message.Container = object.Container ?? "";
+    message.GOOS = object.GOOS ?? "";
+    message.GOARCH = object.GOARCH ?? "";
+    message.GoBuildMode = object.GoBuildMode ?? "";
+    message.EntrySymbols = object.EntrySymbols?.map((e) => e) || [];
+    return message;
+  },
+};
+
+function createBaseBuildSpecCapability(): BuildSpecCapability {
+  return {
+    Targets: [],
+    Mode: "",
+    Protocols: [],
+    Input: undefined,
+    Output: undefined,
+    OperatorFormats: [],
+    ToolchainDriver: "",
+    ToolchainRequirements: [],
+    EstimatedPeakMemoryBytes: "0",
+    RequiresEntrySymbol: false,
+  };
+}
+
+export const BuildSpecCapability: MessageFns<BuildSpecCapability> = {
+  encode(message: BuildSpecCapability, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.Targets) {
+      BuildTarget.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message.Mode !== "") {
+      writer.uint32(18).string(message.Mode);
+    }
+    for (const v of message.Protocols) {
+      writer.uint32(26).string(v!);
+    }
+    if (message.Input !== undefined) {
+      BuildArtifactType.encode(message.Input, writer.uint32(34).fork()).join();
+    }
+    if (message.Output !== undefined) {
+      BuildArtifactType.encode(message.Output, writer.uint32(42).fork()).join();
+    }
+    for (const v of message.OperatorFormats) {
+      writer.uint32(50).string(v!);
+    }
+    if (message.ToolchainDriver !== "") {
+      writer.uint32(58).string(message.ToolchainDriver);
+    }
+    for (const v of message.ToolchainRequirements) {
+      writer.uint32(66).string(v!);
+    }
+    if (message.EstimatedPeakMemoryBytes !== "0") {
+      writer.uint32(72).uint64(message.EstimatedPeakMemoryBytes);
+    }
+    if (message.RequiresEntrySymbol !== false) {
+      writer.uint32(80).bool(message.RequiresEntrySymbol);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpecCapability {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpecCapability();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Targets.push(BuildTarget.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Mode = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Protocols.push(reader.string());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.Input = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.Output = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.OperatorFormats.push(reader.string());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.ToolchainDriver = reader.string();
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.ToolchainRequirements.push(reader.string());
+            continue;
+          }
+          case 9: {
+            if (tag !== 72) {
+              break;
+            }
+
+            message.EstimatedPeakMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.RequiresEntrySymbol = reader.bool();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpecCapability {
+    return {
+      Targets: globalThis.Array.isArray(object?.Targets) ? object.Targets.map((e: any) => BuildTarget.fromJSON(e)) : [],
+      Mode: isSet(object.Mode) ? globalThis.String(object.Mode) : "",
+      Protocols: globalThis.Array.isArray(object?.Protocols)
+        ? object.Protocols.map((e: any) => globalThis.String(e))
+        : [],
+      Input: isSet(object.Input) ? BuildArtifactType.fromJSON(object.Input) : undefined,
+      Output: isSet(object.Output) ? BuildArtifactType.fromJSON(object.Output) : undefined,
+      OperatorFormats: globalThis.Array.isArray(object?.OperatorFormats)
+        ? object.OperatorFormats.map((e: any) => globalThis.String(e))
+        : [],
+      ToolchainDriver: isSet(object.ToolchainDriver) ? globalThis.String(object.ToolchainDriver) : "",
+      ToolchainRequirements: globalThis.Array.isArray(object?.ToolchainRequirements)
+        ? object.ToolchainRequirements.map((e: any) => globalThis.String(e))
+        : [],
+      EstimatedPeakMemoryBytes: isSet(object.EstimatedPeakMemoryBytes)
+        ? globalThis.String(object.EstimatedPeakMemoryBytes)
+        : "0",
+      RequiresEntrySymbol: isSet(object.RequiresEntrySymbol) ? globalThis.Boolean(object.RequiresEntrySymbol) : false,
+    };
+  },
+
+  toJSON(message: BuildSpecCapability): unknown {
+    const obj: any = {};
+    if (message.Targets?.length) {
+      obj.Targets = message.Targets.map((e) => BuildTarget.toJSON(e));
+    }
+    if (message.Mode !== "") {
+      obj.Mode = message.Mode;
+    }
+    if (message.Protocols?.length) {
+      obj.Protocols = message.Protocols;
+    }
+    if (message.Input !== undefined) {
+      obj.Input = BuildArtifactType.toJSON(message.Input);
+    }
+    if (message.Output !== undefined) {
+      obj.Output = BuildArtifactType.toJSON(message.Output);
+    }
+    if (message.OperatorFormats?.length) {
+      obj.OperatorFormats = message.OperatorFormats;
+    }
+    if (message.ToolchainDriver !== "") {
+      obj.ToolchainDriver = message.ToolchainDriver;
+    }
+    if (message.ToolchainRequirements?.length) {
+      obj.ToolchainRequirements = message.ToolchainRequirements;
+    }
+    if (message.EstimatedPeakMemoryBytes !== "0") {
+      obj.EstimatedPeakMemoryBytes = message.EstimatedPeakMemoryBytes;
+    }
+    if (message.RequiresEntrySymbol !== false) {
+      obj.RequiresEntrySymbol = message.RequiresEntrySymbol;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpecCapability>): BuildSpecCapability {
+    return BuildSpecCapability.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpecCapability>): BuildSpecCapability {
+    const message = createBaseBuildSpecCapability();
+    message.Targets = object.Targets?.map((e) => BuildTarget.fromPartial(e)) || [];
+    message.Mode = object.Mode ?? "";
+    message.Protocols = object.Protocols?.map((e) => e) || [];
+    message.Input = (object.Input !== undefined && object.Input !== null)
+      ? BuildArtifactType.fromPartial(object.Input)
+      : undefined;
+    message.Output = (object.Output !== undefined && object.Output !== null)
+      ? BuildArtifactType.fromPartial(object.Output)
+      : undefined;
+    message.OperatorFormats = object.OperatorFormats?.map((e) => e) || [];
+    message.ToolchainDriver = object.ToolchainDriver ?? "";
+    message.ToolchainRequirements = object.ToolchainRequirements?.map((e) => e) || [];
+    message.EstimatedPeakMemoryBytes = object.EstimatedPeakMemoryBytes ?? "0";
+    message.RequiresEntrySymbol = object.RequiresEntrySymbol ?? false;
+    return message;
+  },
+};
+
+function createBaseBuildSpecOrigin(): BuildSpecOrigin {
+  return { Source: "", Provider: "", LastSeenUnix: "0" };
+}
+
+export const BuildSpecOrigin: MessageFns<BuildSpecOrigin> = {
+  encode(message: BuildSpecOrigin, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Source !== "") {
+      writer.uint32(10).string(message.Source);
+    }
+    if (message.Provider !== "") {
+      writer.uint32(18).string(message.Provider);
+    }
+    if (message.LastSeenUnix !== "0") {
+      writer.uint32(24).int64(message.LastSeenUnix);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpecOrigin {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpecOrigin();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Source = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Provider = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.LastSeenUnix = reader.int64().toString();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpecOrigin {
+    return {
+      Source: isSet(object.Source) ? globalThis.String(object.Source) : "",
+      Provider: isSet(object.Provider) ? globalThis.String(object.Provider) : "",
+      LastSeenUnix: isSet(object.LastSeenUnix) ? globalThis.String(object.LastSeenUnix) : "0",
+    };
+  },
+
+  toJSON(message: BuildSpecOrigin): unknown {
+    const obj: any = {};
+    if (message.Source !== "") {
+      obj.Source = message.Source;
+    }
+    if (message.Provider !== "") {
+      obj.Provider = message.Provider;
+    }
+    if (message.LastSeenUnix !== "0") {
+      obj.LastSeenUnix = message.LastSeenUnix;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpecOrigin>): BuildSpecOrigin {
+    return BuildSpecOrigin.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpecOrigin>): BuildSpecOrigin {
+    const message = createBaseBuildSpecOrigin();
+    message.Source = object.Source ?? "";
+    message.Provider = object.Provider ?? "";
+    message.LastSeenUnix = object.LastSeenUnix ?? "0";
+    return message;
+  },
+};
+
+function createBaseBuildSpecProvider(): BuildSpecProvider {
+  return { Name: "", Online: false, LastSeenUnix: "0" };
+}
+
+export const BuildSpecProvider: MessageFns<BuildSpecProvider> = {
+  encode(message: BuildSpecProvider, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.Online !== false) {
+      writer.uint32(16).bool(message.Online);
+    }
+    if (message.LastSeenUnix !== "0") {
+      writer.uint32(24).int64(message.LastSeenUnix);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpecProvider {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpecProvider();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.Online = reader.bool();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.LastSeenUnix = reader.int64().toString();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpecProvider {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      Online: isSet(object.Online) ? globalThis.Boolean(object.Online) : false,
+      LastSeenUnix: isSet(object.LastSeenUnix) ? globalThis.String(object.LastSeenUnix) : "0",
+    };
+  },
+
+  toJSON(message: BuildSpecProvider): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.Online !== false) {
+      obj.Online = message.Online;
+    }
+    if (message.LastSeenUnix !== "0") {
+      obj.LastSeenUnix = message.LastSeenUnix;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpecProvider>): BuildSpecProvider {
+    return BuildSpecProvider.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpecProvider>): BuildSpecProvider {
+    const message = createBaseBuildSpecProvider();
+    message.Name = object.Name ?? "";
+    message.Online = object.Online ?? false;
+    message.LastSeenUnix = object.LastSeenUnix ?? "0";
+    return message;
+  },
+};
+
+function createBaseBuildSpec(): BuildSpec {
+  return {
+    Kind: 0,
+    Ref: undefined,
+    ExecutorID: "",
+    RuntimeProtocol: "",
+    CommandSource: "",
+    RuntimeCommands: [],
+    Capabilities: [],
+    Origins: [],
+    Providers: [],
+    Available: false,
+    YAML: Buffer.alloc(0),
+  };
+}
+
+export const BuildSpec: MessageFns<BuildSpec> = {
+  encode(message: BuildSpec, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Kind !== 0) {
+      writer.uint32(8).int32(message.Kind);
+    }
+    if (message.Ref !== undefined) {
+      BuildSpecRef.encode(message.Ref, writer.uint32(18).fork()).join();
+    }
+    if (message.ExecutorID !== "") {
+      writer.uint32(26).string(message.ExecutorID);
+    }
+    if (message.RuntimeProtocol !== "") {
+      writer.uint32(34).string(message.RuntimeProtocol);
+    }
+    if (message.CommandSource !== "") {
+      writer.uint32(42).string(message.CommandSource);
+    }
+    for (const v of message.RuntimeCommands) {
+      writer.uint32(50).string(v!);
+    }
+    for (const v of message.Capabilities) {
+      BuildSpecCapability.encode(v!, writer.uint32(58).fork()).join();
+    }
+    for (const v of message.Origins) {
+      BuildSpecOrigin.encode(v!, writer.uint32(66).fork()).join();
+    }
+    for (const v of message.Providers) {
+      BuildSpecProvider.encode(v!, writer.uint32(74).fork()).join();
+    }
+    if (message.Available !== false) {
+      writer.uint32(80).bool(message.Available);
+    }
+    if (message.YAML.length !== 0) {
+      writer.uint32(90).bytes(message.YAML);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpec {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpec();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.Kind = reader.int32() as any;
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Ref = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.ExecutorID = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.RuntimeProtocol = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.CommandSource = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.RuntimeCommands.push(reader.string());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.Capabilities.push(BuildSpecCapability.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.Origins.push(BuildSpecOrigin.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.Providers.push(BuildSpecProvider.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.Available = reader.bool();
+            continue;
+          }
+          case 11: {
+            if (tag !== 90) {
+              break;
+            }
+
+            message.YAML = Buffer.from(reader.bytes());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpec {
+    return {
+      Kind: isSet(object.Kind) ? buildSpecKindFromJSON(object.Kind) : 0,
+      Ref: isSet(object.Ref) ? BuildSpecRef.fromJSON(object.Ref) : undefined,
+      ExecutorID: isSet(object.ExecutorID) ? globalThis.String(object.ExecutorID) : "",
+      RuntimeProtocol: isSet(object.RuntimeProtocol) ? globalThis.String(object.RuntimeProtocol) : "",
+      CommandSource: isSet(object.CommandSource) ? globalThis.String(object.CommandSource) : "",
+      RuntimeCommands: globalThis.Array.isArray(object?.RuntimeCommands)
+        ? object.RuntimeCommands.map((e: any) => globalThis.String(e))
+        : [],
+      Capabilities: globalThis.Array.isArray(object?.Capabilities)
+        ? object.Capabilities.map((e: any) => BuildSpecCapability.fromJSON(e))
+        : [],
+      Origins: globalThis.Array.isArray(object?.Origins)
+        ? object.Origins.map((e: any) => BuildSpecOrigin.fromJSON(e))
+        : [],
+      Providers: globalThis.Array.isArray(object?.Providers)
+        ? object.Providers.map((e: any) => BuildSpecProvider.fromJSON(e))
+        : [],
+      Available: isSet(object.Available) ? globalThis.Boolean(object.Available) : false,
+      YAML: isSet(object.YAML) ? Buffer.from(bytesFromBase64(object.YAML)) : Buffer.alloc(0),
+    };
+  },
+
+  toJSON(message: BuildSpec): unknown {
+    const obj: any = {};
+    if (message.Kind !== 0) {
+      obj.Kind = buildSpecKindToJSON(message.Kind);
+    }
+    if (message.Ref !== undefined) {
+      obj.Ref = BuildSpecRef.toJSON(message.Ref);
+    }
+    if (message.ExecutorID !== "") {
+      obj.ExecutorID = message.ExecutorID;
+    }
+    if (message.RuntimeProtocol !== "") {
+      obj.RuntimeProtocol = message.RuntimeProtocol;
+    }
+    if (message.CommandSource !== "") {
+      obj.CommandSource = message.CommandSource;
+    }
+    if (message.RuntimeCommands?.length) {
+      obj.RuntimeCommands = message.RuntimeCommands;
+    }
+    if (message.Capabilities?.length) {
+      obj.Capabilities = message.Capabilities.map((e) => BuildSpecCapability.toJSON(e));
+    }
+    if (message.Origins?.length) {
+      obj.Origins = message.Origins.map((e) => BuildSpecOrigin.toJSON(e));
+    }
+    if (message.Providers?.length) {
+      obj.Providers = message.Providers.map((e) => BuildSpecProvider.toJSON(e));
+    }
+    if (message.Available !== false) {
+      obj.Available = message.Available;
+    }
+    if (message.YAML.length !== 0) {
+      obj.YAML = base64FromBytes(message.YAML);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpec>): BuildSpec {
+    return BuildSpec.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpec>): BuildSpec {
+    const message = createBaseBuildSpec();
+    message.Kind = object.Kind ?? 0;
+    message.Ref = (object.Ref !== undefined && object.Ref !== null) ? BuildSpecRef.fromPartial(object.Ref) : undefined;
+    message.ExecutorID = object.ExecutorID ?? "";
+    message.RuntimeProtocol = object.RuntimeProtocol ?? "";
+    message.CommandSource = object.CommandSource ?? "";
+    message.RuntimeCommands = object.RuntimeCommands?.map((e) => e) || [];
+    message.Capabilities = object.Capabilities?.map((e) => BuildSpecCapability.fromPartial(e)) || [];
+    message.Origins = object.Origins?.map((e) => BuildSpecOrigin.fromPartial(e)) || [];
+    message.Providers = object.Providers?.map((e) => BuildSpecProvider.fromPartial(e)) || [];
+    message.Available = object.Available ?? false;
+    message.YAML = object.YAML ?? Buffer.alloc(0);
+    return message;
+  },
+};
+
+function createBaseBuildSpecQuery(): BuildSpecQuery {
+  return { Kind: 0, Name: "", TargetGOOS: "", TargetGOARCH: "", Availability: 0 };
+}
+
+export const BuildSpecQuery: MessageFns<BuildSpecQuery> = {
+  encode(message: BuildSpecQuery, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Kind !== 0) {
+      writer.uint32(8).int32(message.Kind);
+    }
+    if (message.Name !== "") {
+      writer.uint32(18).string(message.Name);
+    }
+    if (message.TargetGOOS !== "") {
+      writer.uint32(26).string(message.TargetGOOS);
+    }
+    if (message.TargetGOARCH !== "") {
+      writer.uint32(34).string(message.TargetGOARCH);
+    }
+    if (message.Availability !== 0) {
+      writer.uint32(40).int32(message.Availability);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpecQuery {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpecQuery();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.Kind = reader.int32() as any;
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.TargetGOOS = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.TargetGOARCH = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.Availability = reader.int32() as any;
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpecQuery {
+    return {
+      Kind: isSet(object.Kind) ? buildSpecKindFromJSON(object.Kind) : 0,
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      TargetGOOS: isSet(object.TargetGOOS) ? globalThis.String(object.TargetGOOS) : "",
+      TargetGOARCH: isSet(object.TargetGOARCH) ? globalThis.String(object.TargetGOARCH) : "",
+      Availability: isSet(object.Availability) ? buildSpecAvailabilityFromJSON(object.Availability) : 0,
+    };
+  },
+
+  toJSON(message: BuildSpecQuery): unknown {
+    const obj: any = {};
+    if (message.Kind !== 0) {
+      obj.Kind = buildSpecKindToJSON(message.Kind);
+    }
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.TargetGOOS !== "") {
+      obj.TargetGOOS = message.TargetGOOS;
+    }
+    if (message.TargetGOARCH !== "") {
+      obj.TargetGOARCH = message.TargetGOARCH;
+    }
+    if (message.Availability !== 0) {
+      obj.Availability = buildSpecAvailabilityToJSON(message.Availability);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpecQuery>): BuildSpecQuery {
+    return BuildSpecQuery.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpecQuery>): BuildSpecQuery {
+    const message = createBaseBuildSpecQuery();
+    message.Kind = object.Kind ?? 0;
+    message.Name = object.Name ?? "";
+    message.TargetGOOS = object.TargetGOOS ?? "";
+    message.TargetGOARCH = object.TargetGOARCH ?? "";
+    message.Availability = object.Availability ?? 0;
+    return message;
+  },
+};
+
+function createBaseBuildSpecRequest(): BuildSpecRequest {
+  return { Kind: 0, Ref: undefined };
+}
+
+export const BuildSpecRequest: MessageFns<BuildSpecRequest> = {
+  encode(message: BuildSpecRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Kind !== 0) {
+      writer.uint32(8).int32(message.Kind);
+    }
+    if (message.Ref !== undefined) {
+      BuildSpecRef.encode(message.Ref, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpecRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpecRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.Kind = reader.int32() as any;
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Ref = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpecRequest {
+    return {
+      Kind: isSet(object.Kind) ? buildSpecKindFromJSON(object.Kind) : 0,
+      Ref: isSet(object.Ref) ? BuildSpecRef.fromJSON(object.Ref) : undefined,
+    };
+  },
+
+  toJSON(message: BuildSpecRequest): unknown {
+    const obj: any = {};
+    if (message.Kind !== 0) {
+      obj.Kind = buildSpecKindToJSON(message.Kind);
+    }
+    if (message.Ref !== undefined) {
+      obj.Ref = BuildSpecRef.toJSON(message.Ref);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpecRequest>): BuildSpecRequest {
+    return BuildSpecRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpecRequest>): BuildSpecRequest {
+    const message = createBaseBuildSpecRequest();
+    message.Kind = object.Kind ?? 0;
+    message.Ref = (object.Ref !== undefined && object.Ref !== null) ? BuildSpecRef.fromPartial(object.Ref) : undefined;
+    return message;
+  },
+};
+
+function createBaseBuildSpecList(): BuildSpecList {
+  return { Specs: [] };
+}
+
+export const BuildSpecList: MessageFns<BuildSpecList> = {
+  encode(message: BuildSpecList, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.Specs) {
+      BuildSpec.encode(v!, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildSpecList {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildSpecList();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Specs.push(BuildSpec.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildSpecList {
+    return {
+      Specs: globalThis.Array.isArray(object?.Specs) ? object.Specs.map((e: any) => BuildSpec.fromJSON(e)) : [],
+    };
+  },
+
+  toJSON(message: BuildSpecList): unknown {
+    const obj: any = {};
+    if (message.Specs?.length) {
+      obj.Specs = message.Specs.map((e) => BuildSpec.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildSpecList>): BuildSpecList {
+    return BuildSpecList.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildSpecList>): BuildSpecList {
+    const message = createBaseBuildSpecList();
+    message.Specs = object.Specs?.map((e) => BuildSpec.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuildOption(): BuildOption {
+  return { Name: "", ValueJSON: Buffer.alloc(0) };
+}
+
+export const BuildOption: MessageFns<BuildOption> = {
+  encode(message: BuildOption, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.ValueJSON.length !== 0) {
+      writer.uint32(18).bytes(message.ValueJSON);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildOption {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildOption();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.ValueJSON = Buffer.from(reader.bytes());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildOption {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      ValueJSON: isSet(object.ValueJSON) ? Buffer.from(bytesFromBase64(object.ValueJSON)) : Buffer.alloc(0),
+    };
+  },
+
+  toJSON(message: BuildOption): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.ValueJSON.length !== 0) {
+      obj.ValueJSON = base64FromBytes(message.ValueJSON);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildOption>): BuildOption {
+    return BuildOption.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildOption>): BuildOption {
+    const message = createBaseBuildOption();
+    message.Name = object.Name ?? "";
+    message.ValueJSON = object.ValueJSON ?? Buffer.alloc(0);
+    return message;
+  },
+};
+
+function createBaseBuildEndpoint(): BuildEndpoint {
+  return { Protocol: "", Address: "" };
+}
+
+export const BuildEndpoint: MessageFns<BuildEndpoint> = {
+  encode(message: BuildEndpoint, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Protocol !== "") {
+      writer.uint32(10).string(message.Protocol);
+    }
+    if (message.Address !== "") {
+      writer.uint32(18).string(message.Address);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildEndpoint {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildEndpoint();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Protocol = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Address = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildEndpoint {
+    return {
+      Protocol: isSet(object.Protocol) ? globalThis.String(object.Protocol) : "",
+      Address: isSet(object.Address) ? globalThis.String(object.Address) : "",
+    };
+  },
+
+  toJSON(message: BuildEndpoint): unknown {
+    const obj: any = {};
+    if (message.Protocol !== "") {
+      obj.Protocol = message.Protocol;
+    }
+    if (message.Address !== "") {
+      obj.Address = message.Address;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildEndpoint>): BuildEndpoint {
+    return BuildEndpoint.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildEndpoint>): BuildEndpoint {
+    const message = createBaseBuildEndpoint();
+    message.Protocol = object.Protocol ?? "";
+    message.Address = object.Address ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildTransformRequest(): BuildTransformRequest {
+  return { Spec: undefined, Options: [] };
+}
+
+export const BuildTransformRequest: MessageFns<BuildTransformRequest> = {
+  encode(message: BuildTransformRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Spec !== undefined) {
+      BuildSpecRef.encode(message.Spec, writer.uint32(10).fork()).join();
+    }
+    for (const v of message.Options) {
+      BuildOption.encode(v!, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildTransformRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildTransformRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Spec = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Options.push(BuildOption.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildTransformRequest {
+    return {
+      Spec: isSet(object.Spec) ? BuildSpecRef.fromJSON(object.Spec) : undefined,
+      Options: globalThis.Array.isArray(object?.Options) ? object.Options.map((e: any) => BuildOption.fromJSON(e)) : [],
+    };
+  },
+
+  toJSON(message: BuildTransformRequest): unknown {
+    const obj: any = {};
+    if (message.Spec !== undefined) {
+      obj.Spec = BuildSpecRef.toJSON(message.Spec);
+    }
+    if (message.Options?.length) {
+      obj.Options = message.Options.map((e) => BuildOption.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildTransformRequest>): BuildTransformRequest {
+    return BuildTransformRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildTransformRequest>): BuildTransformRequest {
+    const message = createBaseBuildTransformRequest();
+    message.Spec = (object.Spec !== undefined && object.Spec !== null)
+      ? BuildSpecRef.fromPartial(object.Spec)
+      : undefined;
+    message.Options = object.Options?.map((e) => BuildOption.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuildProviderPolicy(): BuildProviderPolicy {
+  return { Mode: "", Builder: "" };
+}
+
+export const BuildProviderPolicy: MessageFns<BuildProviderPolicy> = {
+  encode(message: BuildProviderPolicy, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Mode !== "") {
+      writer.uint32(10).string(message.Mode);
+    }
+    if (message.Builder !== "") {
+      writer.uint32(18).string(message.Builder);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildProviderPolicy {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildProviderPolicy();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Mode = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Builder = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildProviderPolicy {
+    return {
+      Mode: isSet(object.Mode) ? globalThis.String(object.Mode) : "",
+      Builder: isSet(object.Builder) ? globalThis.String(object.Builder) : "",
+    };
+  },
+
+  toJSON(message: BuildProviderPolicy): unknown {
+    const obj: any = {};
+    if (message.Mode !== "") {
+      obj.Mode = message.Mode;
+    }
+    if (message.Builder !== "") {
+      obj.Builder = message.Builder;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildProviderPolicy>): BuildProviderPolicy {
+    return BuildProviderPolicy.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildProviderPolicy>): BuildProviderPolicy {
+    const message = createBaseBuildProviderPolicy();
+    message.Mode = object.Mode ?? "";
+    message.Builder = object.Builder ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildInput(): BuildInput {
+  return { Kind: "", Name: "", Data: Buffer.alloc(0) };
+}
+
+export const BuildInput: MessageFns<BuildInput> = {
+  encode(message: BuildInput, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Kind !== "") {
+      writer.uint32(10).string(message.Kind);
+    }
+    if (message.Name !== "") {
+      writer.uint32(18).string(message.Name);
+    }
+    if (message.Data.length !== 0) {
+      writer.uint32(26).bytes(message.Data);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildInput {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildInput();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Kind = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Data = Buffer.from(reader.bytes());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildInput {
+    return {
+      Kind: isSet(object.Kind) ? globalThis.String(object.Kind) : "",
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      Data: isSet(object.Data) ? Buffer.from(bytesFromBase64(object.Data)) : Buffer.alloc(0),
+    };
+  },
+
+  toJSON(message: BuildInput): unknown {
+    const obj: any = {};
+    if (message.Kind !== "") {
+      obj.Kind = message.Kind;
+    }
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.Data.length !== 0) {
+      obj.Data = base64FromBytes(message.Data);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildInput>): BuildInput {
+    return BuildInput.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildInput>): BuildInput {
+    const message = createBaseBuildInput();
+    message.Kind = object.Kind ?? "";
+    message.Name = object.Name ?? "";
+    message.Data = object.Data ?? Buffer.alloc(0);
+    return message;
+  },
+};
+
+function createBaseBuildRequest(): BuildRequest {
+  return {
+    Name: "",
+    Target: undefined,
+    Mode: "",
+    C2: [],
+    IncludeProtocols: [],
+    Format: "",
+    Core: undefined,
+    CoreOutput: undefined,
+    CoreOptions: [],
+    Transforms: [],
+    Provider: undefined,
+    Inputs: [],
+    C2Settings: undefined,
+    BeaconSettings: undefined,
+  };
+}
+
+export const BuildRequest: MessageFns<BuildRequest> = {
+  encode(message: BuildRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.Target !== undefined) {
+      BuildTarget.encode(message.Target, writer.uint32(18).fork()).join();
+    }
+    if (message.Mode !== "") {
+      writer.uint32(26).string(message.Mode);
+    }
+    for (const v of message.C2) {
+      BuildEndpoint.encode(v!, writer.uint32(34).fork()).join();
+    }
+    for (const v of message.IncludeProtocols) {
+      writer.uint32(42).string(v!);
+    }
+    if (message.Format !== "") {
+      writer.uint32(50).string(message.Format);
+    }
+    if (message.Core !== undefined) {
+      BuildSpecRef.encode(message.Core, writer.uint32(58).fork()).join();
+    }
+    if (message.CoreOutput !== undefined) {
+      BuildArtifactType.encode(message.CoreOutput, writer.uint32(66).fork()).join();
+    }
+    for (const v of message.CoreOptions) {
+      BuildOption.encode(v!, writer.uint32(74).fork()).join();
+    }
+    for (const v of message.Transforms) {
+      BuildTransformRequest.encode(v!, writer.uint32(82).fork()).join();
+    }
+    if (message.Provider !== undefined) {
+      BuildProviderPolicy.encode(message.Provider, writer.uint32(90).fork()).join();
+    }
+    for (const v of message.Inputs) {
+      BuildInput.encode(v!, writer.uint32(98).fork()).join();
+    }
+    if (message.C2Settings !== undefined) {
+      BuildC2Settings.encode(message.C2Settings, writer.uint32(106).fork()).join();
+    }
+    if (message.BeaconSettings !== undefined) {
+      BuildBeaconSettings.encode(message.BeaconSettings, writer.uint32(114).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Target = BuildTarget.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Mode = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.C2.push(BuildEndpoint.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.IncludeProtocols.push(reader.string());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.Format = reader.string();
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.Core = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.CoreOutput = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.CoreOptions.push(BuildOption.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 10: {
+            if (tag !== 82) {
+              break;
+            }
+
+            message.Transforms.push(BuildTransformRequest.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 11: {
+            if (tag !== 90) {
+              break;
+            }
+
+            message.Provider = BuildProviderPolicy.decode(reader, reader.uint32());
+            continue;
+          }
+          case 12: {
+            if (tag !== 98) {
+              break;
+            }
+
+            message.Inputs.push(BuildInput.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 13: {
+            if (tag !== 106) {
+              break;
+            }
+
+            message.C2Settings = BuildC2Settings.decode(reader, reader.uint32());
+            continue;
+          }
+          case 14: {
+            if (tag !== 114) {
+              break;
+            }
+
+            message.BeaconSettings = BuildBeaconSettings.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildRequest {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      Target: isSet(object.Target) ? BuildTarget.fromJSON(object.Target) : undefined,
+      Mode: isSet(object.Mode) ? globalThis.String(object.Mode) : "",
+      C2: globalThis.Array.isArray(object?.C2) ? object.C2.map((e: any) => BuildEndpoint.fromJSON(e)) : [],
+      IncludeProtocols: globalThis.Array.isArray(object?.IncludeProtocols)
+        ? object.IncludeProtocols.map((e: any) => globalThis.String(e))
+        : [],
+      Format: isSet(object.Format) ? globalThis.String(object.Format) : "",
+      Core: isSet(object.Core) ? BuildSpecRef.fromJSON(object.Core) : undefined,
+      CoreOutput: isSet(object.CoreOutput) ? BuildArtifactType.fromJSON(object.CoreOutput) : undefined,
+      CoreOptions: globalThis.Array.isArray(object?.CoreOptions)
+        ? object.CoreOptions.map((e: any) => BuildOption.fromJSON(e))
+        : [],
+      Transforms: globalThis.Array.isArray(object?.Transforms)
+        ? object.Transforms.map((e: any) => BuildTransformRequest.fromJSON(e))
+        : [],
+      Provider: isSet(object.Provider) ? BuildProviderPolicy.fromJSON(object.Provider) : undefined,
+      Inputs: globalThis.Array.isArray(object?.Inputs) ? object.Inputs.map((e: any) => BuildInput.fromJSON(e)) : [],
+      C2Settings: isSet(object.C2Settings) ? BuildC2Settings.fromJSON(object.C2Settings) : undefined,
+      BeaconSettings: isSet(object.BeaconSettings) ? BuildBeaconSettings.fromJSON(object.BeaconSettings) : undefined,
+    };
+  },
+
+  toJSON(message: BuildRequest): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.Target !== undefined) {
+      obj.Target = BuildTarget.toJSON(message.Target);
+    }
+    if (message.Mode !== "") {
+      obj.Mode = message.Mode;
+    }
+    if (message.C2?.length) {
+      obj.C2 = message.C2.map((e) => BuildEndpoint.toJSON(e));
+    }
+    if (message.IncludeProtocols?.length) {
+      obj.IncludeProtocols = message.IncludeProtocols;
+    }
+    if (message.Format !== "") {
+      obj.Format = message.Format;
+    }
+    if (message.Core !== undefined) {
+      obj.Core = BuildSpecRef.toJSON(message.Core);
+    }
+    if (message.CoreOutput !== undefined) {
+      obj.CoreOutput = BuildArtifactType.toJSON(message.CoreOutput);
+    }
+    if (message.CoreOptions?.length) {
+      obj.CoreOptions = message.CoreOptions.map((e) => BuildOption.toJSON(e));
+    }
+    if (message.Transforms?.length) {
+      obj.Transforms = message.Transforms.map((e) => BuildTransformRequest.toJSON(e));
+    }
+    if (message.Provider !== undefined) {
+      obj.Provider = BuildProviderPolicy.toJSON(message.Provider);
+    }
+    if (message.Inputs?.length) {
+      obj.Inputs = message.Inputs.map((e) => BuildInput.toJSON(e));
+    }
+    if (message.C2Settings !== undefined) {
+      obj.C2Settings = BuildC2Settings.toJSON(message.C2Settings);
+    }
+    if (message.BeaconSettings !== undefined) {
+      obj.BeaconSettings = BuildBeaconSettings.toJSON(message.BeaconSettings);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildRequest>): BuildRequest {
+    return BuildRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildRequest>): BuildRequest {
+    const message = createBaseBuildRequest();
+    message.Name = object.Name ?? "";
+    message.Target = (object.Target !== undefined && object.Target !== null)
+      ? BuildTarget.fromPartial(object.Target)
+      : undefined;
+    message.Mode = object.Mode ?? "";
+    message.C2 = object.C2?.map((e) => BuildEndpoint.fromPartial(e)) || [];
+    message.IncludeProtocols = object.IncludeProtocols?.map((e) => e) || [];
+    message.Format = object.Format ?? "";
+    message.Core = (object.Core !== undefined && object.Core !== null)
+      ? BuildSpecRef.fromPartial(object.Core)
+      : undefined;
+    message.CoreOutput = (object.CoreOutput !== undefined && object.CoreOutput !== null)
+      ? BuildArtifactType.fromPartial(object.CoreOutput)
+      : undefined;
+    message.CoreOptions = object.CoreOptions?.map((e) => BuildOption.fromPartial(e)) || [];
+    message.Transforms = object.Transforms?.map((e) => BuildTransformRequest.fromPartial(e)) || [];
+    message.Provider = (object.Provider !== undefined && object.Provider !== null)
+      ? BuildProviderPolicy.fromPartial(object.Provider)
+      : undefined;
+    message.Inputs = object.Inputs?.map((e) => BuildInput.fromPartial(e)) || [];
+    message.C2Settings = (object.C2Settings !== undefined && object.C2Settings !== null)
+      ? BuildC2Settings.fromPartial(object.C2Settings)
+      : undefined;
+    message.BeaconSettings = (object.BeaconSettings !== undefined && object.BeaconSettings !== null)
+      ? BuildBeaconSettings.fromPartial(object.BeaconSettings)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseBuildC2Settings(): BuildC2Settings {
+  return {
+    ConnectionStrategy: "",
+    ReconnectSeconds: "0",
+    PollTimeoutSeconds: "0",
+    MaxConnectionErrors: 0,
+    HTTPC2Profile: "",
+    WireguardKeyExchangePort: 0,
+    WireguardTCPCommsPort: 0,
+  };
+}
+
+export const BuildC2Settings: MessageFns<BuildC2Settings> = {
+  encode(message: BuildC2Settings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.ConnectionStrategy !== "") {
+      writer.uint32(10).string(message.ConnectionStrategy);
+    }
+    if (message.ReconnectSeconds !== "0") {
+      writer.uint32(16).uint64(message.ReconnectSeconds);
+    }
+    if (message.PollTimeoutSeconds !== "0") {
+      writer.uint32(24).uint64(message.PollTimeoutSeconds);
+    }
+    if (message.MaxConnectionErrors !== 0) {
+      writer.uint32(32).uint32(message.MaxConnectionErrors);
+    }
+    if (message.HTTPC2Profile !== "") {
+      writer.uint32(42).string(message.HTTPC2Profile);
+    }
+    if (message.WireguardKeyExchangePort !== 0) {
+      writer.uint32(48).uint32(message.WireguardKeyExchangePort);
+    }
+    if (message.WireguardTCPCommsPort !== 0) {
+      writer.uint32(56).uint32(message.WireguardTCPCommsPort);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildC2Settings {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildC2Settings();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.ConnectionStrategy = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.ReconnectSeconds = reader.uint64().toString();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.PollTimeoutSeconds = reader.uint64().toString();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.MaxConnectionErrors = reader.uint32();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.HTTPC2Profile = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.WireguardKeyExchangePort = reader.uint32();
+            continue;
+          }
+          case 7: {
+            if (tag !== 56) {
+              break;
+            }
+
+            message.WireguardTCPCommsPort = reader.uint32();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildC2Settings {
+    return {
+      ConnectionStrategy: isSet(object.ConnectionStrategy) ? globalThis.String(object.ConnectionStrategy) : "",
+      ReconnectSeconds: isSet(object.ReconnectSeconds) ? globalThis.String(object.ReconnectSeconds) : "0",
+      PollTimeoutSeconds: isSet(object.PollTimeoutSeconds) ? globalThis.String(object.PollTimeoutSeconds) : "0",
+      MaxConnectionErrors: isSet(object.MaxConnectionErrors) ? globalThis.Number(object.MaxConnectionErrors) : 0,
+      HTTPC2Profile: isSet(object.HTTPC2Profile) ? globalThis.String(object.HTTPC2Profile) : "",
+      WireguardKeyExchangePort: isSet(object.WireguardKeyExchangePort)
+        ? globalThis.Number(object.WireguardKeyExchangePort)
+        : 0,
+      WireguardTCPCommsPort: isSet(object.WireguardTCPCommsPort) ? globalThis.Number(object.WireguardTCPCommsPort) : 0,
+    };
+  },
+
+  toJSON(message: BuildC2Settings): unknown {
+    const obj: any = {};
+    if (message.ConnectionStrategy !== "") {
+      obj.ConnectionStrategy = message.ConnectionStrategy;
+    }
+    if (message.ReconnectSeconds !== "0") {
+      obj.ReconnectSeconds = message.ReconnectSeconds;
+    }
+    if (message.PollTimeoutSeconds !== "0") {
+      obj.PollTimeoutSeconds = message.PollTimeoutSeconds;
+    }
+    if (message.MaxConnectionErrors !== 0) {
+      obj.MaxConnectionErrors = Math.round(message.MaxConnectionErrors);
+    }
+    if (message.HTTPC2Profile !== "") {
+      obj.HTTPC2Profile = message.HTTPC2Profile;
+    }
+    if (message.WireguardKeyExchangePort !== 0) {
+      obj.WireguardKeyExchangePort = Math.round(message.WireguardKeyExchangePort);
+    }
+    if (message.WireguardTCPCommsPort !== 0) {
+      obj.WireguardTCPCommsPort = Math.round(message.WireguardTCPCommsPort);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildC2Settings>): BuildC2Settings {
+    return BuildC2Settings.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildC2Settings>): BuildC2Settings {
+    const message = createBaseBuildC2Settings();
+    message.ConnectionStrategy = object.ConnectionStrategy ?? "";
+    message.ReconnectSeconds = object.ReconnectSeconds ?? "0";
+    message.PollTimeoutSeconds = object.PollTimeoutSeconds ?? "0";
+    message.MaxConnectionErrors = object.MaxConnectionErrors ?? 0;
+    message.HTTPC2Profile = object.HTTPC2Profile ?? "";
+    message.WireguardKeyExchangePort = object.WireguardKeyExchangePort ?? 0;
+    message.WireguardTCPCommsPort = object.WireguardTCPCommsPort ?? 0;
+    return message;
+  },
+};
+
+function createBaseBuildBeaconSettings(): BuildBeaconSettings {
+  return { IntervalSeconds: "0", JitterSeconds: "0" };
+}
+
+export const BuildBeaconSettings: MessageFns<BuildBeaconSettings> = {
+  encode(message: BuildBeaconSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.IntervalSeconds !== "0") {
+      writer.uint32(8).uint64(message.IntervalSeconds);
+    }
+    if (message.JitterSeconds !== "0") {
+      writer.uint32(16).uint64(message.JitterSeconds);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildBeaconSettings {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildBeaconSettings();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.IntervalSeconds = reader.uint64().toString();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.JitterSeconds = reader.uint64().toString();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildBeaconSettings {
+    return {
+      IntervalSeconds: isSet(object.IntervalSeconds) ? globalThis.String(object.IntervalSeconds) : "0",
+      JitterSeconds: isSet(object.JitterSeconds) ? globalThis.String(object.JitterSeconds) : "0",
+    };
+  },
+
+  toJSON(message: BuildBeaconSettings): unknown {
+    const obj: any = {};
+    if (message.IntervalSeconds !== "0") {
+      obj.IntervalSeconds = message.IntervalSeconds;
+    }
+    if (message.JitterSeconds !== "0") {
+      obj.JitterSeconds = message.JitterSeconds;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildBeaconSettings>): BuildBeaconSettings {
+    return BuildBeaconSettings.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildBeaconSettings>): BuildBeaconSettings {
+    const message = createBaseBuildBeaconSettings();
+    message.IntervalSeconds = object.IntervalSeconds ?? "0";
+    message.JitterSeconds = object.JitterSeconds ?? "0";
+    return message;
+  },
+};
+
+function createBaseBuildProfileDocument(): BuildProfileDocument {
+  return { Name: "", Revision: "0", YAML: "", FinalArtifact: undefined, Migrated: false, MigrationError: "" };
+}
+
+export const BuildProfileDocument: MessageFns<BuildProfileDocument> = {
+  encode(message: BuildProfileDocument, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.Revision !== "0") {
+      writer.uint32(16).uint64(message.Revision);
+    }
+    if (message.YAML !== "") {
+      writer.uint32(26).string(message.YAML);
+    }
+    if (message.FinalArtifact !== undefined) {
+      BuildArtifactType.encode(message.FinalArtifact, writer.uint32(34).fork()).join();
+    }
+    if (message.Migrated !== false) {
+      writer.uint32(40).bool(message.Migrated);
+    }
+    if (message.MigrationError !== "") {
+      writer.uint32(50).string(message.MigrationError);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildProfileDocument {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildProfileDocument();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.Revision = reader.uint64().toString();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.YAML = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.FinalArtifact = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.Migrated = reader.bool();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.MigrationError = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildProfileDocument {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      Revision: isSet(object.Revision) ? globalThis.String(object.Revision) : "0",
+      YAML: isSet(object.YAML) ? globalThis.String(object.YAML) : "",
+      FinalArtifact: isSet(object.FinalArtifact) ? BuildArtifactType.fromJSON(object.FinalArtifact) : undefined,
+      Migrated: isSet(object.Migrated) ? globalThis.Boolean(object.Migrated) : false,
+      MigrationError: isSet(object.MigrationError) ? globalThis.String(object.MigrationError) : "",
+    };
+  },
+
+  toJSON(message: BuildProfileDocument): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.Revision !== "0") {
+      obj.Revision = message.Revision;
+    }
+    if (message.YAML !== "") {
+      obj.YAML = message.YAML;
+    }
+    if (message.FinalArtifact !== undefined) {
+      obj.FinalArtifact = BuildArtifactType.toJSON(message.FinalArtifact);
+    }
+    if (message.Migrated !== false) {
+      obj.Migrated = message.Migrated;
+    }
+    if (message.MigrationError !== "") {
+      obj.MigrationError = message.MigrationError;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildProfileDocument>): BuildProfileDocument {
+    return BuildProfileDocument.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildProfileDocument>): BuildProfileDocument {
+    const message = createBaseBuildProfileDocument();
+    message.Name = object.Name ?? "";
+    message.Revision = object.Revision ?? "0";
+    message.YAML = object.YAML ?? "";
+    message.FinalArtifact = (object.FinalArtifact !== undefined && object.FinalArtifact !== null)
+      ? BuildArtifactType.fromPartial(object.FinalArtifact)
+      : undefined;
+    message.Migrated = object.Migrated ?? false;
+    message.MigrationError = object.MigrationError ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildProfileRef(): BuildProfileRef {
+  return { Name: "" };
+}
+
+export const BuildProfileRef: MessageFns<BuildProfileRef> = {
+  encode(message: BuildProfileRef, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildProfileRef {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildProfileRef();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildProfileRef {
+    return { Name: isSet(object.Name) ? globalThis.String(object.Name) : "" };
+  },
+
+  toJSON(message: BuildProfileRef): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildProfileRef>): BuildProfileRef {
+    return BuildProfileRef.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildProfileRef>): BuildProfileRef {
+    const message = createBaseBuildProfileRef();
+    message.Name = object.Name ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildProfileList(): BuildProfileList {
+  return { Profiles: [] };
+}
+
+export const BuildProfileList: MessageFns<BuildProfileList> = {
+  encode(message: BuildProfileList, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.Profiles) {
+      BuildProfileDocument.encode(v!, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildProfileList {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildProfileList();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Profiles.push(BuildProfileDocument.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildProfileList {
+    return {
+      Profiles: globalThis.Array.isArray(object?.Profiles)
+        ? object.Profiles.map((e: any) => BuildProfileDocument.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: BuildProfileList): unknown {
+    const obj: any = {};
+    if (message.Profiles?.length) {
+      obj.Profiles = message.Profiles.map((e) => BuildProfileDocument.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildProfileList>): BuildProfileList {
+    return BuildProfileList.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildProfileList>): BuildProfileList {
+    const message = createBaseBuildProfileList();
+    message.Profiles = object.Profiles?.map((e) => BuildProfileDocument.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuildProfileImportRequest(): BuildProfileImportRequest {
+  return { YAML: "" };
+}
+
+export const BuildProfileImportRequest: MessageFns<BuildProfileImportRequest> = {
+  encode(message: BuildProfileImportRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.YAML !== "") {
+      writer.uint32(10).string(message.YAML);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildProfileImportRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildProfileImportRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.YAML = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildProfileImportRequest {
+    return { YAML: isSet(object.YAML) ? globalThis.String(object.YAML) : "" };
+  },
+
+  toJSON(message: BuildProfileImportRequest): unknown {
+    const obj: any = {};
+    if (message.YAML !== "") {
+      obj.YAML = message.YAML;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildProfileImportRequest>): BuildProfileImportRequest {
+    return BuildProfileImportRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildProfileImportRequest>): BuildProfileImportRequest {
+    const message = createBaseBuildProfileImportRequest();
+    message.YAML = object.YAML ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildProfileExecuteRequest(): BuildProfileExecuteRequest {
+  return { Name: "", BuildName: "", Provider: undefined, Inputs: [], ShellcodeEncoder: "" };
+}
+
+export const BuildProfileExecuteRequest: MessageFns<BuildProfileExecuteRequest> = {
+  encode(message: BuildProfileExecuteRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.BuildName !== "") {
+      writer.uint32(18).string(message.BuildName);
+    }
+    if (message.Provider !== undefined) {
+      BuildProviderPolicy.encode(message.Provider, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.Inputs) {
+      BuildInput.encode(v!, writer.uint32(34).fork()).join();
+    }
+    if (message.ShellcodeEncoder !== "") {
+      writer.uint32(42).string(message.ShellcodeEncoder);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildProfileExecuteRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildProfileExecuteRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.BuildName = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Provider = BuildProviderPolicy.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.Inputs.push(BuildInput.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.ShellcodeEncoder = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildProfileExecuteRequest {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      BuildName: isSet(object.BuildName) ? globalThis.String(object.BuildName) : "",
+      Provider: isSet(object.Provider) ? BuildProviderPolicy.fromJSON(object.Provider) : undefined,
+      Inputs: globalThis.Array.isArray(object?.Inputs) ? object.Inputs.map((e: any) => BuildInput.fromJSON(e)) : [],
+      ShellcodeEncoder: isSet(object.ShellcodeEncoder) ? globalThis.String(object.ShellcodeEncoder) : "",
+    };
+  },
+
+  toJSON(message: BuildProfileExecuteRequest): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.BuildName !== "") {
+      obj.BuildName = message.BuildName;
+    }
+    if (message.Provider !== undefined) {
+      obj.Provider = BuildProviderPolicy.toJSON(message.Provider);
+    }
+    if (message.Inputs?.length) {
+      obj.Inputs = message.Inputs.map((e) => BuildInput.toJSON(e));
+    }
+    if (message.ShellcodeEncoder !== "") {
+      obj.ShellcodeEncoder = message.ShellcodeEncoder;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildProfileExecuteRequest>): BuildProfileExecuteRequest {
+    return BuildProfileExecuteRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildProfileExecuteRequest>): BuildProfileExecuteRequest {
+    const message = createBaseBuildProfileExecuteRequest();
+    message.Name = object.Name ?? "";
+    message.BuildName = object.BuildName ?? "";
+    message.Provider = (object.Provider !== undefined && object.Provider !== null)
+      ? BuildProviderPolicy.fromPartial(object.Provider)
+      : undefined;
+    message.Inputs = object.Inputs?.map((e) => BuildInput.fromPartial(e)) || [];
+    message.ShellcodeEncoder = object.ShellcodeEncoder ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildPlanStep(): BuildPlanStep {
+  return {
+    ID: "",
+    Kind: "",
+    Spec: undefined,
+    Provider: "",
+    Toolchain: "",
+    Input: undefined,
+    Output: undefined,
+    ToolchainRequirements: [],
+    ToolchainIdentity: "",
+    Options: [],
+  };
+}
+
+export const BuildPlanStep: MessageFns<BuildPlanStep> = {
+  encode(message: BuildPlanStep, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.ID !== "") {
+      writer.uint32(10).string(message.ID);
+    }
+    if (message.Kind !== "") {
+      writer.uint32(18).string(message.Kind);
+    }
+    if (message.Spec !== undefined) {
+      BuildSpecRef.encode(message.Spec, writer.uint32(26).fork()).join();
+    }
+    if (message.Provider !== "") {
+      writer.uint32(34).string(message.Provider);
+    }
+    if (message.Toolchain !== "") {
+      writer.uint32(42).string(message.Toolchain);
+    }
+    if (message.Input !== undefined) {
+      BuildArtifactType.encode(message.Input, writer.uint32(50).fork()).join();
+    }
+    if (message.Output !== undefined) {
+      BuildArtifactType.encode(message.Output, writer.uint32(58).fork()).join();
+    }
+    for (const v of message.ToolchainRequirements) {
+      writer.uint32(66).string(v!);
+    }
+    if (message.ToolchainIdentity !== "") {
+      writer.uint32(74).string(message.ToolchainIdentity);
+    }
+    for (const v of message.Options) {
+      BuildOption.encode(v!, writer.uint32(82).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildPlanStep {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildPlanStep();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.ID = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Kind = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Spec = BuildSpecRef.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.Provider = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.Toolchain = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.Input = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.Output = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.ToolchainRequirements.push(reader.string());
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.ToolchainIdentity = reader.string();
+            continue;
+          }
+          case 10: {
+            if (tag !== 82) {
+              break;
+            }
+
+            message.Options.push(BuildOption.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildPlanStep {
+    return {
+      ID: isSet(object.ID) ? globalThis.String(object.ID) : "",
+      Kind: isSet(object.Kind) ? globalThis.String(object.Kind) : "",
+      Spec: isSet(object.Spec) ? BuildSpecRef.fromJSON(object.Spec) : undefined,
+      Provider: isSet(object.Provider) ? globalThis.String(object.Provider) : "",
+      Toolchain: isSet(object.Toolchain) ? globalThis.String(object.Toolchain) : "",
+      Input: isSet(object.Input) ? BuildArtifactType.fromJSON(object.Input) : undefined,
+      Output: isSet(object.Output) ? BuildArtifactType.fromJSON(object.Output) : undefined,
+      ToolchainRequirements: globalThis.Array.isArray(object?.ToolchainRequirements)
+        ? object.ToolchainRequirements.map((e: any) => globalThis.String(e))
+        : [],
+      ToolchainIdentity: isSet(object.ToolchainIdentity) ? globalThis.String(object.ToolchainIdentity) : "",
+      Options: globalThis.Array.isArray(object?.Options) ? object.Options.map((e: any) => BuildOption.fromJSON(e)) : [],
+    };
+  },
+
+  toJSON(message: BuildPlanStep): unknown {
+    const obj: any = {};
+    if (message.ID !== "") {
+      obj.ID = message.ID;
+    }
+    if (message.Kind !== "") {
+      obj.Kind = message.Kind;
+    }
+    if (message.Spec !== undefined) {
+      obj.Spec = BuildSpecRef.toJSON(message.Spec);
+    }
+    if (message.Provider !== "") {
+      obj.Provider = message.Provider;
+    }
+    if (message.Toolchain !== "") {
+      obj.Toolchain = message.Toolchain;
+    }
+    if (message.Input !== undefined) {
+      obj.Input = BuildArtifactType.toJSON(message.Input);
+    }
+    if (message.Output !== undefined) {
+      obj.Output = BuildArtifactType.toJSON(message.Output);
+    }
+    if (message.ToolchainRequirements?.length) {
+      obj.ToolchainRequirements = message.ToolchainRequirements;
+    }
+    if (message.ToolchainIdentity !== "") {
+      obj.ToolchainIdentity = message.ToolchainIdentity;
+    }
+    if (message.Options?.length) {
+      obj.Options = message.Options.map((e) => BuildOption.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildPlanStep>): BuildPlanStep {
+    return BuildPlanStep.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildPlanStep>): BuildPlanStep {
+    const message = createBaseBuildPlanStep();
+    message.ID = object.ID ?? "";
+    message.Kind = object.Kind ?? "";
+    message.Spec = (object.Spec !== undefined && object.Spec !== null)
+      ? BuildSpecRef.fromPartial(object.Spec)
+      : undefined;
+    message.Provider = object.Provider ?? "";
+    message.Toolchain = object.Toolchain ?? "";
+    message.Input = (object.Input !== undefined && object.Input !== null)
+      ? BuildArtifactType.fromPartial(object.Input)
+      : undefined;
+    message.Output = (object.Output !== undefined && object.Output !== null)
+      ? BuildArtifactType.fromPartial(object.Output)
+      : undefined;
+    message.ToolchainRequirements = object.ToolchainRequirements?.map((e) => e) || [];
+    message.ToolchainIdentity = object.ToolchainIdentity ?? "";
+    message.Options = object.Options?.map((e) => BuildOption.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuildPlan(): BuildPlan {
+  return { Request: undefined, Steps: [], FinalArtifact: undefined, PlanSHA256: "" };
+}
+
+export const BuildPlan: MessageFns<BuildPlan> = {
+  encode(message: BuildPlan, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Request !== undefined) {
+      BuildRequest.encode(message.Request, writer.uint32(10).fork()).join();
+    }
+    for (const v of message.Steps) {
+      BuildPlanStep.encode(v!, writer.uint32(18).fork()).join();
+    }
+    if (message.FinalArtifact !== undefined) {
+      BuildArtifactType.encode(message.FinalArtifact, writer.uint32(26).fork()).join();
+    }
+    if (message.PlanSHA256 !== "") {
+      writer.uint32(34).string(message.PlanSHA256);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildPlan {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildPlan();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Request = BuildRequest.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Steps.push(BuildPlanStep.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.FinalArtifact = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.PlanSHA256 = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildPlan {
+    return {
+      Request: isSet(object.Request) ? BuildRequest.fromJSON(object.Request) : undefined,
+      Steps: globalThis.Array.isArray(object?.Steps) ? object.Steps.map((e: any) => BuildPlanStep.fromJSON(e)) : [],
+      FinalArtifact: isSet(object.FinalArtifact) ? BuildArtifactType.fromJSON(object.FinalArtifact) : undefined,
+      PlanSHA256: isSet(object.PlanSHA256) ? globalThis.String(object.PlanSHA256) : "",
+    };
+  },
+
+  toJSON(message: BuildPlan): unknown {
+    const obj: any = {};
+    if (message.Request !== undefined) {
+      obj.Request = BuildRequest.toJSON(message.Request);
+    }
+    if (message.Steps?.length) {
+      obj.Steps = message.Steps.map((e) => BuildPlanStep.toJSON(e));
+    }
+    if (message.FinalArtifact !== undefined) {
+      obj.FinalArtifact = BuildArtifactType.toJSON(message.FinalArtifact);
+    }
+    if (message.PlanSHA256 !== "") {
+      obj.PlanSHA256 = message.PlanSHA256;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildPlan>): BuildPlan {
+    return BuildPlan.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildPlan>): BuildPlan {
+    const message = createBaseBuildPlan();
+    message.Request = (object.Request !== undefined && object.Request !== null)
+      ? BuildRequest.fromPartial(object.Request)
+      : undefined;
+    message.Steps = object.Steps?.map((e) => BuildPlanStep.fromPartial(e)) || [];
+    message.FinalArtifact = (object.FinalArtifact !== undefined && object.FinalArtifact !== null)
+      ? BuildArtifactType.fromPartial(object.FinalArtifact)
+      : undefined;
+    message.PlanSHA256 = object.PlanSHA256 ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildFailure(): BuildFailure {
+  return { Code: "", Message: "", StepID: "" };
+}
+
+export const BuildFailure: MessageFns<BuildFailure> = {
+  encode(message: BuildFailure, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Code !== "") {
+      writer.uint32(10).string(message.Code);
+    }
+    if (message.Message !== "") {
+      writer.uint32(18).string(message.Message);
+    }
+    if (message.StepID !== "") {
+      writer.uint32(26).string(message.StepID);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildFailure {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildFailure();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Code = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Message = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.StepID = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildFailure {
+    return {
+      Code: isSet(object.Code) ? globalThis.String(object.Code) : "",
+      Message: isSet(object.Message) ? globalThis.String(object.Message) : "",
+      StepID: isSet(object.StepID) ? globalThis.String(object.StepID) : "",
+    };
+  },
+
+  toJSON(message: BuildFailure): unknown {
+    const obj: any = {};
+    if (message.Code !== "") {
+      obj.Code = message.Code;
+    }
+    if (message.Message !== "") {
+      obj.Message = message.Message;
+    }
+    if (message.StepID !== "") {
+      obj.StepID = message.StepID;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildFailure>): BuildFailure {
+    return BuildFailure.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildFailure>): BuildFailure {
+    const message = createBaseBuildFailure();
+    message.Code = object.Code ?? "";
+    message.Message = object.Message ?? "";
+    message.StepID = object.StepID ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildArtifactMetadata(): BuildArtifactMetadata {
+  return { Type: undefined, FileName: "", SizeBytes: "0", SHA256: "" };
+}
+
+export const BuildArtifactMetadata: MessageFns<BuildArtifactMetadata> = {
+  encode(message: BuildArtifactMetadata, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Type !== undefined) {
+      BuildArtifactType.encode(message.Type, writer.uint32(10).fork()).join();
+    }
+    if (message.FileName !== "") {
+      writer.uint32(18).string(message.FileName);
+    }
+    if (message.SizeBytes !== "0") {
+      writer.uint32(24).uint64(message.SizeBytes);
+    }
+    if (message.SHA256 !== "") {
+      writer.uint32(34).string(message.SHA256);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildArtifactMetadata {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildArtifactMetadata();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Type = BuildArtifactType.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.FileName = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.SizeBytes = reader.uint64().toString();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.SHA256 = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildArtifactMetadata {
+    return {
+      Type: isSet(object.Type) ? BuildArtifactType.fromJSON(object.Type) : undefined,
+      FileName: isSet(object.FileName) ? globalThis.String(object.FileName) : "",
+      SizeBytes: isSet(object.SizeBytes) ? globalThis.String(object.SizeBytes) : "0",
+      SHA256: isSet(object.SHA256) ? globalThis.String(object.SHA256) : "",
+    };
+  },
+
+  toJSON(message: BuildArtifactMetadata): unknown {
+    const obj: any = {};
+    if (message.Type !== undefined) {
+      obj.Type = BuildArtifactType.toJSON(message.Type);
+    }
+    if (message.FileName !== "") {
+      obj.FileName = message.FileName;
+    }
+    if (message.SizeBytes !== "0") {
+      obj.SizeBytes = message.SizeBytes;
+    }
+    if (message.SHA256 !== "") {
+      obj.SHA256 = message.SHA256;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildArtifactMetadata>): BuildArtifactMetadata {
+    return BuildArtifactMetadata.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildArtifactMetadata>): BuildArtifactMetadata {
+    const message = createBaseBuildArtifactMetadata();
+    message.Type = (object.Type !== undefined && object.Type !== null)
+      ? BuildArtifactType.fromPartial(object.Type)
+      : undefined;
+    message.FileName = object.FileName ?? "";
+    message.SizeBytes = object.SizeBytes ?? "0";
+    message.SHA256 = object.SHA256 ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildArtifactRevision(): BuildArtifactRevision {
+  return { Number: 0, UpdatedUnix: "0", Artifact: undefined };
+}
+
+export const BuildArtifactRevision: MessageFns<BuildArtifactRevision> = {
+  encode(message: BuildArtifactRevision, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Number !== 0) {
+      writer.uint32(8).uint32(message.Number);
+    }
+    if (message.UpdatedUnix !== "0") {
+      writer.uint32(16).int64(message.UpdatedUnix);
+    }
+    if (message.Artifact !== undefined) {
+      BuildArtifactMetadata.encode(message.Artifact, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildArtifactRevision {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildArtifactRevision();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.Number = reader.uint32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.UpdatedUnix = reader.int64().toString();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Artifact = BuildArtifactMetadata.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildArtifactRevision {
+    return {
+      Number: isSet(object.Number) ? globalThis.Number(object.Number) : 0,
+      UpdatedUnix: isSet(object.UpdatedUnix) ? globalThis.String(object.UpdatedUnix) : "0",
+      Artifact: isSet(object.Artifact) ? BuildArtifactMetadata.fromJSON(object.Artifact) : undefined,
+    };
+  },
+
+  toJSON(message: BuildArtifactRevision): unknown {
+    const obj: any = {};
+    if (message.Number !== 0) {
+      obj.Number = Math.round(message.Number);
+    }
+    if (message.UpdatedUnix !== "0") {
+      obj.UpdatedUnix = message.UpdatedUnix;
+    }
+    if (message.Artifact !== undefined) {
+      obj.Artifact = BuildArtifactMetadata.toJSON(message.Artifact);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildArtifactRevision>): BuildArtifactRevision {
+    return BuildArtifactRevision.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildArtifactRevision>): BuildArtifactRevision {
+    const message = createBaseBuildArtifactRevision();
+    message.Number = object.Number ?? 0;
+    message.UpdatedUnix = object.UpdatedUnix ?? "0";
+    message.Artifact = (object.Artifact !== undefined && object.Artifact !== null)
+      ? BuildArtifactMetadata.fromPartial(object.Artifact)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseBuildStepCandidate(): BuildStepCandidate {
+  return {
+    Name: "",
+    ReportedUnix: "0",
+    AvailableMemoryBytes: "0",
+    ReservedMemoryBytes: "0",
+    RoundedAvailableMB: "0",
+    EffectiveCPUCores: 0,
+    ToolchainIdentity: "",
+  };
+}
+
+export const BuildStepCandidate: MessageFns<BuildStepCandidate> = {
+  encode(message: BuildStepCandidate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Name !== "") {
+      writer.uint32(10).string(message.Name);
+    }
+    if (message.ReportedUnix !== "0") {
+      writer.uint32(16).int64(message.ReportedUnix);
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      writer.uint32(24).uint64(message.AvailableMemoryBytes);
+    }
+    if (message.ReservedMemoryBytes !== "0") {
+      writer.uint32(32).uint64(message.ReservedMemoryBytes);
+    }
+    if (message.RoundedAvailableMB !== "0") {
+      writer.uint32(40).uint64(message.RoundedAvailableMB);
+    }
+    if (message.EffectiveCPUCores !== 0) {
+      writer.uint32(48).uint32(message.EffectiveCPUCores);
+    }
+    if (message.ToolchainIdentity !== "") {
+      writer.uint32(58).string(message.ToolchainIdentity);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildStepCandidate {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildStepCandidate();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Name = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.ReportedUnix = reader.int64().toString();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.AvailableMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.ReservedMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.RoundedAvailableMB = reader.uint64().toString();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.EffectiveCPUCores = reader.uint32();
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.ToolchainIdentity = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildStepCandidate {
+    return {
+      Name: isSet(object.Name) ? globalThis.String(object.Name) : "",
+      ReportedUnix: isSet(object.ReportedUnix) ? globalThis.String(object.ReportedUnix) : "0",
+      AvailableMemoryBytes: isSet(object.AvailableMemoryBytes) ? globalThis.String(object.AvailableMemoryBytes) : "0",
+      ReservedMemoryBytes: isSet(object.ReservedMemoryBytes) ? globalThis.String(object.ReservedMemoryBytes) : "0",
+      RoundedAvailableMB: isSet(object.RoundedAvailableMB) ? globalThis.String(object.RoundedAvailableMB) : "0",
+      EffectiveCPUCores: isSet(object.EffectiveCPUCores) ? globalThis.Number(object.EffectiveCPUCores) : 0,
+      ToolchainIdentity: isSet(object.ToolchainIdentity) ? globalThis.String(object.ToolchainIdentity) : "",
+    };
+  },
+
+  toJSON(message: BuildStepCandidate): unknown {
+    const obj: any = {};
+    if (message.Name !== "") {
+      obj.Name = message.Name;
+    }
+    if (message.ReportedUnix !== "0") {
+      obj.ReportedUnix = message.ReportedUnix;
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      obj.AvailableMemoryBytes = message.AvailableMemoryBytes;
+    }
+    if (message.ReservedMemoryBytes !== "0") {
+      obj.ReservedMemoryBytes = message.ReservedMemoryBytes;
+    }
+    if (message.RoundedAvailableMB !== "0") {
+      obj.RoundedAvailableMB = message.RoundedAvailableMB;
+    }
+    if (message.EffectiveCPUCores !== 0) {
+      obj.EffectiveCPUCores = Math.round(message.EffectiveCPUCores);
+    }
+    if (message.ToolchainIdentity !== "") {
+      obj.ToolchainIdentity = message.ToolchainIdentity;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildStepCandidate>): BuildStepCandidate {
+    return BuildStepCandidate.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildStepCandidate>): BuildStepCandidate {
+    const message = createBaseBuildStepCandidate();
+    message.Name = object.Name ?? "";
+    message.ReportedUnix = object.ReportedUnix ?? "0";
+    message.AvailableMemoryBytes = object.AvailableMemoryBytes ?? "0";
+    message.ReservedMemoryBytes = object.ReservedMemoryBytes ?? "0";
+    message.RoundedAvailableMB = object.RoundedAvailableMB ?? "0";
+    message.EffectiveCPUCores = object.EffectiveCPUCores ?? 0;
+    message.ToolchainIdentity = object.ToolchainIdentity ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildStepSelection(): BuildStepSelection {
+  return {
+    Builder: "",
+    ReportedUnix: "0",
+    AvailableMemoryBytes: "0",
+    ReservedMemoryBytes: "0",
+    RoundedAvailableMB: "0",
+    EffectiveCPUCores: 0,
+    RequiredPeakMemoryBytes: "0",
+    Decision: "",
+    Candidates: [],
+  };
+}
+
+export const BuildStepSelection: MessageFns<BuildStepSelection> = {
+  encode(message: BuildStepSelection, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.Builder !== "") {
+      writer.uint32(10).string(message.Builder);
+    }
+    if (message.ReportedUnix !== "0") {
+      writer.uint32(16).int64(message.ReportedUnix);
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      writer.uint32(24).uint64(message.AvailableMemoryBytes);
+    }
+    if (message.ReservedMemoryBytes !== "0") {
+      writer.uint32(32).uint64(message.ReservedMemoryBytes);
+    }
+    if (message.RoundedAvailableMB !== "0") {
+      writer.uint32(40).uint64(message.RoundedAvailableMB);
+    }
+    if (message.EffectiveCPUCores !== 0) {
+      writer.uint32(48).uint32(message.EffectiveCPUCores);
+    }
+    if (message.RequiredPeakMemoryBytes !== "0") {
+      writer.uint32(56).uint64(message.RequiredPeakMemoryBytes);
+    }
+    if (message.Decision !== "") {
+      writer.uint32(66).string(message.Decision);
+    }
+    for (const v of message.Candidates) {
+      BuildStepCandidate.encode(v!, writer.uint32(74).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildStepSelection {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildStepSelection();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.Builder = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.ReportedUnix = reader.int64().toString();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.AvailableMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.ReservedMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.RoundedAvailableMB = reader.uint64().toString();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.EffectiveCPUCores = reader.uint32();
+            continue;
+          }
+          case 7: {
+            if (tag !== 56) {
+              break;
+            }
+
+            message.RequiredPeakMemoryBytes = reader.uint64().toString();
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.Decision = reader.string();
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.Candidates.push(BuildStepCandidate.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildStepSelection {
+    return {
+      Builder: isSet(object.Builder) ? globalThis.String(object.Builder) : "",
+      ReportedUnix: isSet(object.ReportedUnix) ? globalThis.String(object.ReportedUnix) : "0",
+      AvailableMemoryBytes: isSet(object.AvailableMemoryBytes) ? globalThis.String(object.AvailableMemoryBytes) : "0",
+      ReservedMemoryBytes: isSet(object.ReservedMemoryBytes) ? globalThis.String(object.ReservedMemoryBytes) : "0",
+      RoundedAvailableMB: isSet(object.RoundedAvailableMB) ? globalThis.String(object.RoundedAvailableMB) : "0",
+      EffectiveCPUCores: isSet(object.EffectiveCPUCores) ? globalThis.Number(object.EffectiveCPUCores) : 0,
+      RequiredPeakMemoryBytes: isSet(object.RequiredPeakMemoryBytes)
+        ? globalThis.String(object.RequiredPeakMemoryBytes)
+        : "0",
+      Decision: isSet(object.Decision) ? globalThis.String(object.Decision) : "",
+      Candidates: globalThis.Array.isArray(object?.Candidates)
+        ? object.Candidates.map((e: any) => BuildStepCandidate.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: BuildStepSelection): unknown {
+    const obj: any = {};
+    if (message.Builder !== "") {
+      obj.Builder = message.Builder;
+    }
+    if (message.ReportedUnix !== "0") {
+      obj.ReportedUnix = message.ReportedUnix;
+    }
+    if (message.AvailableMemoryBytes !== "0") {
+      obj.AvailableMemoryBytes = message.AvailableMemoryBytes;
+    }
+    if (message.ReservedMemoryBytes !== "0") {
+      obj.ReservedMemoryBytes = message.ReservedMemoryBytes;
+    }
+    if (message.RoundedAvailableMB !== "0") {
+      obj.RoundedAvailableMB = message.RoundedAvailableMB;
+    }
+    if (message.EffectiveCPUCores !== 0) {
+      obj.EffectiveCPUCores = Math.round(message.EffectiveCPUCores);
+    }
+    if (message.RequiredPeakMemoryBytes !== "0") {
+      obj.RequiredPeakMemoryBytes = message.RequiredPeakMemoryBytes;
+    }
+    if (message.Decision !== "") {
+      obj.Decision = message.Decision;
+    }
+    if (message.Candidates?.length) {
+      obj.Candidates = message.Candidates.map((e) => BuildStepCandidate.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildStepSelection>): BuildStepSelection {
+    return BuildStepSelection.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildStepSelection>): BuildStepSelection {
+    const message = createBaseBuildStepSelection();
+    message.Builder = object.Builder ?? "";
+    message.ReportedUnix = object.ReportedUnix ?? "0";
+    message.AvailableMemoryBytes = object.AvailableMemoryBytes ?? "0";
+    message.ReservedMemoryBytes = object.ReservedMemoryBytes ?? "0";
+    message.RoundedAvailableMB = object.RoundedAvailableMB ?? "0";
+    message.EffectiveCPUCores = object.EffectiveCPUCores ?? 0;
+    message.RequiredPeakMemoryBytes = object.RequiredPeakMemoryBytes ?? "0";
+    message.Decision = object.Decision ?? "";
+    message.Candidates = object.Candidates?.map((e) => BuildStepCandidate.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuildStepProgress(): BuildStepProgress {
+  return {
+    StepID: "",
+    State: 0,
+    Message: "",
+    StartedUnix: "0",
+    FinishedUnix: "0",
+    Artifact: undefined,
+    Failure: undefined,
+    ProgressPercent: 0,
+    ToolchainIdentity: "",
+    Selection: undefined,
+  };
+}
+
+export const BuildStepProgress: MessageFns<BuildStepProgress> = {
+  encode(message: BuildStepProgress, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.StepID !== "") {
+      writer.uint32(10).string(message.StepID);
+    }
+    if (message.State !== 0) {
+      writer.uint32(16).int32(message.State);
+    }
+    if (message.Message !== "") {
+      writer.uint32(26).string(message.Message);
+    }
+    if (message.StartedUnix !== "0") {
+      writer.uint32(32).int64(message.StartedUnix);
+    }
+    if (message.FinishedUnix !== "0") {
+      writer.uint32(40).int64(message.FinishedUnix);
+    }
+    if (message.Artifact !== undefined) {
+      BuildArtifactMetadata.encode(message.Artifact, writer.uint32(50).fork()).join();
+    }
+    if (message.Failure !== undefined) {
+      BuildFailure.encode(message.Failure, writer.uint32(58).fork()).join();
+    }
+    if (message.ProgressPercent !== 0) {
+      writer.uint32(64).uint32(message.ProgressPercent);
+    }
+    if (message.ToolchainIdentity !== "") {
+      writer.uint32(74).string(message.ToolchainIdentity);
+    }
+    if (message.Selection !== undefined) {
+      BuildStepSelection.encode(message.Selection, writer.uint32(82).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildStepProgress {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildStepProgress();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.StepID = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.State = reader.int32() as any;
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Message = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.StartedUnix = reader.int64().toString();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.FinishedUnix = reader.int64().toString();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.Artifact = BuildArtifactMetadata.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.Failure = BuildFailure.decode(reader, reader.uint32());
+            continue;
+          }
+          case 8: {
+            if (tag !== 64) {
+              break;
+            }
+
+            message.ProgressPercent = reader.uint32();
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.ToolchainIdentity = reader.string();
+            continue;
+          }
+          case 10: {
+            if (tag !== 82) {
+              break;
+            }
+
+            message.Selection = BuildStepSelection.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildStepProgress {
+    return {
+      StepID: isSet(object.StepID) ? globalThis.String(object.StepID) : "",
+      State: isSet(object.State) ? buildStepStateFromJSON(object.State) : 0,
+      Message: isSet(object.Message) ? globalThis.String(object.Message) : "",
+      StartedUnix: isSet(object.StartedUnix) ? globalThis.String(object.StartedUnix) : "0",
+      FinishedUnix: isSet(object.FinishedUnix) ? globalThis.String(object.FinishedUnix) : "0",
+      Artifact: isSet(object.Artifact) ? BuildArtifactMetadata.fromJSON(object.Artifact) : undefined,
+      Failure: isSet(object.Failure) ? BuildFailure.fromJSON(object.Failure) : undefined,
+      ProgressPercent: isSet(object.ProgressPercent) ? globalThis.Number(object.ProgressPercent) : 0,
+      ToolchainIdentity: isSet(object.ToolchainIdentity) ? globalThis.String(object.ToolchainIdentity) : "",
+      Selection: isSet(object.Selection) ? BuildStepSelection.fromJSON(object.Selection) : undefined,
+    };
+  },
+
+  toJSON(message: BuildStepProgress): unknown {
+    const obj: any = {};
+    if (message.StepID !== "") {
+      obj.StepID = message.StepID;
+    }
+    if (message.State !== 0) {
+      obj.State = buildStepStateToJSON(message.State);
+    }
+    if (message.Message !== "") {
+      obj.Message = message.Message;
+    }
+    if (message.StartedUnix !== "0") {
+      obj.StartedUnix = message.StartedUnix;
+    }
+    if (message.FinishedUnix !== "0") {
+      obj.FinishedUnix = message.FinishedUnix;
+    }
+    if (message.Artifact !== undefined) {
+      obj.Artifact = BuildArtifactMetadata.toJSON(message.Artifact);
+    }
+    if (message.Failure !== undefined) {
+      obj.Failure = BuildFailure.toJSON(message.Failure);
+    }
+    if (message.ProgressPercent !== 0) {
+      obj.ProgressPercent = Math.round(message.ProgressPercent);
+    }
+    if (message.ToolchainIdentity !== "") {
+      obj.ToolchainIdentity = message.ToolchainIdentity;
+    }
+    if (message.Selection !== undefined) {
+      obj.Selection = BuildStepSelection.toJSON(message.Selection);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildStepProgress>): BuildStepProgress {
+    return BuildStepProgress.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildStepProgress>): BuildStepProgress {
+    const message = createBaseBuildStepProgress();
+    message.StepID = object.StepID ?? "";
+    message.State = object.State ?? 0;
+    message.Message = object.Message ?? "";
+    message.StartedUnix = object.StartedUnix ?? "0";
+    message.FinishedUnix = object.FinishedUnix ?? "0";
+    message.Artifact = (object.Artifact !== undefined && object.Artifact !== null)
+      ? BuildArtifactMetadata.fromPartial(object.Artifact)
+      : undefined;
+    message.Failure = (object.Failure !== undefined && object.Failure !== null)
+      ? BuildFailure.fromPartial(object.Failure)
+      : undefined;
+    message.ProgressPercent = object.ProgressPercent ?? 0;
+    message.ToolchainIdentity = object.ToolchainIdentity ?? "";
+    message.Selection = (object.Selection !== undefined && object.Selection !== null)
+      ? BuildStepSelection.fromPartial(object.Selection)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseBuildRecord(): BuildRecord {
+  return {
+    ID: "",
+    State: 0,
+    Plan: undefined,
+    Steps: [],
+    FinalArtifact: undefined,
+    Failure: undefined,
+    CreatedUnix: "0",
+    FinishedUnix: "0",
+    UpdatedUnix: "0",
+    FinalRevision: 0,
+    FinalHistory: [],
+  };
+}
+
+export const BuildRecord: MessageFns<BuildRecord> = {
+  encode(message: BuildRecord, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.ID !== "") {
+      writer.uint32(10).string(message.ID);
+    }
+    if (message.State !== 0) {
+      writer.uint32(16).int32(message.State);
+    }
+    if (message.Plan !== undefined) {
+      BuildPlan.encode(message.Plan, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.Steps) {
+      BuildStepProgress.encode(v!, writer.uint32(34).fork()).join();
+    }
+    if (message.FinalArtifact !== undefined) {
+      BuildArtifactMetadata.encode(message.FinalArtifact, writer.uint32(42).fork()).join();
+    }
+    if (message.Failure !== undefined) {
+      BuildFailure.encode(message.Failure, writer.uint32(50).fork()).join();
+    }
+    if (message.CreatedUnix !== "0") {
+      writer.uint32(56).int64(message.CreatedUnix);
+    }
+    if (message.FinishedUnix !== "0") {
+      writer.uint32(64).int64(message.FinishedUnix);
+    }
+    if (message.UpdatedUnix !== "0") {
+      writer.uint32(72).int64(message.UpdatedUnix);
+    }
+    if (message.FinalRevision !== 0) {
+      writer.uint32(80).uint32(message.FinalRevision);
+    }
+    for (const v of message.FinalHistory) {
+      BuildArtifactRevision.encode(v!, writer.uint32(90).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildRecord {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildRecord();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.ID = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.State = reader.int32() as any;
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.Plan = BuildPlan.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.Steps.push(BuildStepProgress.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.FinalArtifact = BuildArtifactMetadata.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.Failure = BuildFailure.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 56) {
+              break;
+            }
+
+            message.CreatedUnix = reader.int64().toString();
+            continue;
+          }
+          case 8: {
+            if (tag !== 64) {
+              break;
+            }
+
+            message.FinishedUnix = reader.int64().toString();
+            continue;
+          }
+          case 9: {
+            if (tag !== 72) {
+              break;
+            }
+
+            message.UpdatedUnix = reader.int64().toString();
+            continue;
+          }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.FinalRevision = reader.uint32();
+            continue;
+          }
+          case 11: {
+            if (tag !== 90) {
+              break;
+            }
+
+            message.FinalHistory.push(BuildArtifactRevision.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildRecord {
+    return {
+      ID: isSet(object.ID) ? globalThis.String(object.ID) : "",
+      State: isSet(object.State) ? buildRecordStateFromJSON(object.State) : 0,
+      Plan: isSet(object.Plan) ? BuildPlan.fromJSON(object.Plan) : undefined,
+      Steps: globalThis.Array.isArray(object?.Steps) ? object.Steps.map((e: any) => BuildStepProgress.fromJSON(e)) : [],
+      FinalArtifact: isSet(object.FinalArtifact) ? BuildArtifactMetadata.fromJSON(object.FinalArtifact) : undefined,
+      Failure: isSet(object.Failure) ? BuildFailure.fromJSON(object.Failure) : undefined,
+      CreatedUnix: isSet(object.CreatedUnix) ? globalThis.String(object.CreatedUnix) : "0",
+      FinishedUnix: isSet(object.FinishedUnix) ? globalThis.String(object.FinishedUnix) : "0",
+      UpdatedUnix: isSet(object.UpdatedUnix) ? globalThis.String(object.UpdatedUnix) : "0",
+      FinalRevision: isSet(object.FinalRevision) ? globalThis.Number(object.FinalRevision) : 0,
+      FinalHistory: globalThis.Array.isArray(object?.FinalHistory)
+        ? object.FinalHistory.map((e: any) => BuildArtifactRevision.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: BuildRecord): unknown {
+    const obj: any = {};
+    if (message.ID !== "") {
+      obj.ID = message.ID;
+    }
+    if (message.State !== 0) {
+      obj.State = buildRecordStateToJSON(message.State);
+    }
+    if (message.Plan !== undefined) {
+      obj.Plan = BuildPlan.toJSON(message.Plan);
+    }
+    if (message.Steps?.length) {
+      obj.Steps = message.Steps.map((e) => BuildStepProgress.toJSON(e));
+    }
+    if (message.FinalArtifact !== undefined) {
+      obj.FinalArtifact = BuildArtifactMetadata.toJSON(message.FinalArtifact);
+    }
+    if (message.Failure !== undefined) {
+      obj.Failure = BuildFailure.toJSON(message.Failure);
+    }
+    if (message.CreatedUnix !== "0") {
+      obj.CreatedUnix = message.CreatedUnix;
+    }
+    if (message.FinishedUnix !== "0") {
+      obj.FinishedUnix = message.FinishedUnix;
+    }
+    if (message.UpdatedUnix !== "0") {
+      obj.UpdatedUnix = message.UpdatedUnix;
+    }
+    if (message.FinalRevision !== 0) {
+      obj.FinalRevision = Math.round(message.FinalRevision);
+    }
+    if (message.FinalHistory?.length) {
+      obj.FinalHistory = message.FinalHistory.map((e) => BuildArtifactRevision.toJSON(e));
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildRecord>): BuildRecord {
+    return BuildRecord.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildRecord>): BuildRecord {
+    const message = createBaseBuildRecord();
+    message.ID = object.ID ?? "";
+    message.State = object.State ?? 0;
+    message.Plan = (object.Plan !== undefined && object.Plan !== null) ? BuildPlan.fromPartial(object.Plan) : undefined;
+    message.Steps = object.Steps?.map((e) => BuildStepProgress.fromPartial(e)) || [];
+    message.FinalArtifact = (object.FinalArtifact !== undefined && object.FinalArtifact !== null)
+      ? BuildArtifactMetadata.fromPartial(object.FinalArtifact)
+      : undefined;
+    message.Failure = (object.Failure !== undefined && object.Failure !== null)
+      ? BuildFailure.fromPartial(object.Failure)
+      : undefined;
+    message.CreatedUnix = object.CreatedUnix ?? "0";
+    message.FinishedUnix = object.FinishedUnix ?? "0";
+    message.UpdatedUnix = object.UpdatedUnix ?? "0";
+    message.FinalRevision = object.FinalRevision ?? 0;
+    message.FinalHistory = object.FinalHistory?.map((e) => BuildArtifactRevision.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseBuildRecordRef(): BuildRecordRef {
+  return { ID: "" };
+}
+
+export const BuildRecordRef: MessageFns<BuildRecordRef> = {
+  encode(message: BuildRecordRef, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.ID !== "") {
+      writer.uint32(10).string(message.ID);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildRecordRef {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildRecordRef();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.ID = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildRecordRef {
+    return { ID: isSet(object.ID) ? globalThis.String(object.ID) : "" };
+  },
+
+  toJSON(message: BuildRecordRef): unknown {
+    const obj: any = {};
+    if (message.ID !== "") {
+      obj.ID = message.ID;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildRecordRef>): BuildRecordRef {
+    return BuildRecordRef.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildRecordRef>): BuildRecordRef {
+    const message = createBaseBuildRecordRef();
+    message.ID = object.ID ?? "";
+    return message;
+  },
+};
+
+function createBaseBuildArtifactResponse(): BuildArtifactResponse {
+  return { File: undefined, Metadata: undefined };
+}
+
+export const BuildArtifactResponse: MessageFns<BuildArtifactResponse> = {
+  encode(message: BuildArtifactResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.File !== undefined) {
+      File.encode(message.File, writer.uint32(10).fork()).join();
+    }
+    if (message.Metadata !== undefined) {
+      BuildArtifactMetadata.encode(message.Metadata, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuildArtifactResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseBuildArtifactResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.File = File.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.Metadata = BuildArtifactMetadata.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): BuildArtifactResponse {
+    return {
+      File: isSet(object.File) ? File.fromJSON(object.File) : undefined,
+      Metadata: isSet(object.Metadata) ? BuildArtifactMetadata.fromJSON(object.Metadata) : undefined,
+    };
+  },
+
+  toJSON(message: BuildArtifactResponse): unknown {
+    const obj: any = {};
+    if (message.File !== undefined) {
+      obj.File = File.toJSON(message.File);
+    }
+    if (message.Metadata !== undefined) {
+      obj.Metadata = BuildArtifactMetadata.toJSON(message.Metadata);
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<BuildArtifactResponse>): BuildArtifactResponse {
+    return BuildArtifactResponse.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<BuildArtifactResponse>): BuildArtifactResponse {
+    const message = createBaseBuildArtifactResponse();
+    message.File = (object.File !== undefined && object.File !== null) ? File.fromPartial(object.File) : undefined;
+    message.Metadata = (object.Metadata !== undefined && object.Metadata !== null)
+      ? BuildArtifactMetadata.fromPartial(object.Metadata)
+      : undefined;
     return message;
   },
 };

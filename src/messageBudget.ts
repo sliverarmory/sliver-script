@@ -20,6 +20,10 @@ export const TUNNEL_STREAM_RPC_MESSAGE_BYTES = 66 * KiB;
 export const BEACON_TASK_MAX_PAYLOAD_BYTES = 64 * KiB;
 /** Room for the bounded beacon response plus task and protobuf framing. */
 export const BEACON_TASK_RPC_MESSAGE_BYTES = 80 * KiB;
+/** Upstream permits a worker to submit a build artifact of up to 512 MiB. */
+export const BUILD_ARTIFACT_MAX_PAYLOAD_BYTES = 512 * MiB;
+/** Reserve 2 MiB for build metadata and protobuf framing. */
+export const BUILD_ARTIFACT_RPC_MESSAGE_BYTES = 514 * MiB;
 
 export const RPC_MESSAGE_DOMAINS = [
   "control",
@@ -28,6 +32,7 @@ export const RPC_MESSAGE_DOMAINS = [
   "tunnel-stream",
   "workbench-artifact",
   "artifact",
+  "build-artifact",
 ] as const;
 export type RpcMessageDomain = (typeof RPC_MESSAGE_DOMAINS)[number];
 
@@ -69,6 +74,10 @@ export const RPC_MESSAGE_BUDGETS = Object.freeze({
   artifact: Object.freeze({
     maxSendBytes: 256 * MiB,
     maxReceiveBytes: 256 * MiB,
+  }),
+  "build-artifact": Object.freeze({
+    maxSendBytes: BUILD_ARTIFACT_RPC_MESSAGE_BYTES,
+    maxReceiveBytes: BUILD_ARTIFACT_RPC_MESSAGE_BYTES,
   }),
 } satisfies Record<RpcMessageDomain, { maxSendBytes: number; maxReceiveBytes: number }>);
 

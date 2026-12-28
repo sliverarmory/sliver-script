@@ -11,6 +11,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "responseStream": false,
     },
     {
+      "key": "builderGetStep",
+      "name": "BuilderGetStep",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
       "key": "builderRegister",
       "name": "BuilderRegister",
       "requestStream": false,
@@ -23,8 +29,14 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "responseStream": false,
     },
     {
-      "key": "builderTrigger",
-      "name": "BuilderTrigger",
+      "key": "builderSubmitStep",
+      "name": "BuilderSubmitStep",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "builderUpdateStatus",
+      "name": "BuilderUpdateStatus",
       "requestStream": false,
       "responseStream": false,
     },
@@ -401,6 +413,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "responseStream": false,
     },
     {
+      "key": "deleteBuildProfile",
+      "name": "DeleteBuildProfile",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
       "key": "deleteImplantBuild",
       "name": "DeleteImplantBuild",
       "requestStream": false,
@@ -437,8 +455,20 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "responseStream": false,
     },
     {
+      "key": "executeBuild",
+      "name": "ExecuteBuild",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
       "key": "executeChildren",
       "name": "ExecuteChildren",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "executeProfileBuild",
+      "name": "ExecuteProfileBuild",
       "requestStream": false,
       "responseStream": false,
     },
@@ -457,24 +487,6 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
     {
       "key": "generate",
       "name": "Generate",
-      "requestStream": false,
-      "responseStream": false,
-    },
-    {
-      "key": "generateExternal",
-      "name": "GenerateExternal",
-      "requestStream": false,
-      "responseStream": false,
-    },
-    {
-      "key": "generateExternalGetBuildConfig",
-      "name": "GenerateExternalGetBuildConfig",
-      "requestStream": false,
-      "responseStream": false,
-    },
-    {
-      "key": "generateExternalSaveBuild",
-      "name": "GenerateExternalSaveBuild",
       "requestStream": false,
       "responseStream": false,
     },
@@ -547,6 +559,30 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
     {
       "key": "getBeaconTasks",
       "name": "GetBeaconTasks",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "getBuildArtifact",
+      "name": "GetBuildArtifact",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "getBuildProfile",
+      "name": "GetBuildProfile",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "getBuildRecord",
+      "name": "GetBuildRecord",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "getBuildSpec",
+      "name": "GetBuildSpec",
       "requestStream": false,
       "responseStream": false,
     },
@@ -713,6 +749,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
       "responseStream": false,
     },
     {
+      "key": "importBuildProfile",
+      "name": "ImportBuildProfile",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
       "key": "kill",
       "name": "Kill",
       "requestStream": false,
@@ -721,6 +763,18 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
     {
       "key": "killJob",
       "name": "KillJob",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "listBuildProfiles",
+      "name": "ListBuildProfiles",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "listBuildSpecs",
+      "name": "ListBuildSpecs",
       "requestStream": false,
       "responseStream": false,
     },
@@ -901,6 +955,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
     {
       "key": "pivotStopListener",
       "name": "PivotStopListener",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "planBuild",
+      "name": "PlanBuild",
       "requestStream": false,
       "responseStream": false,
     },
@@ -1273,6 +1333,12 @@ exports[`RPC definition includes all methods (snapshot) 1`] = `
     {
       "key": "upload",
       "name": "Upload",
+      "requestStream": false,
+      "responseStream": false,
+    },
+    {
+      "key": "validateBuildProfile",
+      "name": "ValidateBuildProfile",
       "requestStream": false,
       "responseStream": false,
     },

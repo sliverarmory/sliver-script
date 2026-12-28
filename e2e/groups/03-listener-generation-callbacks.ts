@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import type { clientpb as ClientPB } from "../../lib";
 import type { E2ESuiteContext, ImplantMode } from "../context";
 import { waitForLoopbackTCP } from "../context";
+import { nativeBuildProfileYAML, nativeBuildRequest } from "../build";
 
 const sliverScript = require("../../../lib") as typeof import("../../lib");
 const { clientpb } = sliverScript;
@@ -53,19 +54,13 @@ export async function run(context: E2ESuiteContext): Promise<void> {
   assert.equal(listedJob.Port, port, "mTLS listener inventory port");
 
   const sessionName = "sliverscripte2esession";
-  const generatedSession = await client.generateImplant(
-    implantConfig(context, "session"),
-    sessionName,
-    generationTimeoutSeconds,
-  );
-  assert.equal(generatedSession.ImplantName, sessionName, "generated session implant name");
-  assert.ok(generatedSession.File, "generated session file");
-  const sessionDigest = createHash("sha256").update(generatedSession.File.Data).digest("hex");
+  const builtSession = await buildFixture(context, "session", sessionName);
+  const sessionDigest = builtSession.record.FinalArtifact!.SHA256;
   const derivedSessionEvents: ClientPB.Event[] = [];
   const sessionSubscription = client.session$.subscribe((event) => derivedSessionEvents.push(event));
   let session;
   try {
-    session = await context.launchGeneratedImplant("session", generatedSession);
+    session = await context.launchBuiltImplant("session", builtSession.record, builtSession.artifact);
   } finally {
     sessionSubscription.unsubscribe();
   }
@@ -76,7 +71,7 @@ export async function run(context: E2ESuiteContext): Promise<void> {
     "derived session observable must emit the exact callback",
   );
 
-  const regenerated = await client.regenerateImplant(session.buildName, 120);
+  const regenerated = await client.regenerate(session.buildName, 120);
   try {
     assert.equal(regenerated.ImplantName, session.buildName, "regenerated implant name");
     assert.equal(regenerated.ImplantBuildID, session.buildId, "regenerated implant build ID");
@@ -91,17 +86,12 @@ export async function run(context: E2ESuiteContext): Promise<void> {
   }
 
   const beaconName = "sliverscripte2ebeacon";
-  const generatedBeacon = await client.generateImplant(
-    implantConfig(context, "beacon"),
-    beaconName,
-    generationTimeoutSeconds,
-  );
-  assert.equal(generatedBeacon.ImplantName, beaconName, "generated beacon implant name");
+  const builtBeacon = await buildFixture(context, "beacon", beaconName);
   const derivedBeaconEvents: ClientPB.Event[] = [];
   const beaconSubscription = client.beacon$.subscribe((event) => derivedBeaconEvents.push(event));
   let beacon;
   try {
-    beacon = await context.launchGeneratedImplant("beacon", generatedBeacon);
+    beacon = await context.launchBuiltImplant("beacon", builtBeacon.record, builtBeacon.artifact);
   } finally {
     beaconSubscription.unsubscribe();
   }
@@ -122,6 +112,8 @@ export async function run(context: E2ESuiteContext): Promise<void> {
   assert.equal(builds.Configs[beacon.buildName]?.IsBeacon, true, "beacon build inventory mode");
   assert.equal(builds.Configs[session.buildName]?.GOOS, environment.expectedOS, "session build operating system");
   assert.equal(builds.Configs[beacon.buildName]?.GOARCH, environment.expectedArch, "beacon build architecture");
+  assert.deepEqual(builds.CoreSpecs[session.buildName], builtSession.record.Plan?.Steps[0]?.Spec, "session core provenance");
+  assert.deepEqual(builds.CoreSpecs[beacon.buildName], builtBeacon.record.Plan?.Steps[0]?.Spec, "beacon core provenance");
 
   try {
     await client.stageImplantBuild([session.buildName, beacon.buildName], 30);
@@ -136,25 +128,48 @@ export async function run(context: E2ESuiteContext): Promise<void> {
   assert.equal(unstaged.staged[beacon.buildName] ?? false, false, "beacon build unstaged state");
 }
 
-function implantConfig(context: E2ESuiteContext, mode: ImplantMode): ClientPB.ImplantConfig {
+async function buildFixture(
+  context: E2ESuiteContext,
+  mode: ImplantMode,
+  buildName: string,
+): Promise<{ record: ClientPB.BuildRecord; artifact: ClientPB.BuildArtifactResponse }> {
+  const { client } = context;
   assert.ok(context.listener, "listener fixture");
-  return clientpb.ImplantConfig.create({
-    GOOS: context.environment.expectedOS,
-    GOARCH: context.environment.expectedArch,
-    TemplateName: "sliver",
-    Debug: false,
-    ObfuscateSymbols: false,
-    IsBeacon: mode === "beacon",
-    BeaconInterval: "10000000000",
-    BeaconJitter: "0",
-    Format: clientpb.OutputFormat.EXECUTABLE,
-    C2: [clientpb.ImplantC2.create({ URL: context.listener.c2Url })],
-    HTTPC2ConfigName: "default",
-    ConnectionStrategy: "s",
-    ReconnectInterval: "1000000000",
-    PollTimeout: "1000000000",
-    MaxConnectionErrors: 20,
-    NetGoEnabled: true,
-    IncludeMTLS: true,
-  });
+  const core = await client.getBuildSpec(clientpb.BuildSpecKind.BUILD_SPEC_CORE, { Name: "builtin/sliver" }, 30);
+  assert.ok(core.Ref, "installed Sliver core reference");
+  const request = nativeBuildRequest(context, buildName, mode, context.listener.c2Url, core.Ref);
+  const plan = await client.planBuild(request, 30);
+  assert.equal(plan.FinalArtifact?.Kind, "executable", "fixture final artifact kind");
+  assert.equal(plan.Steps.length, 1, "fixture only uses the core step");
+  context.buildNames.add(buildName);
+
+  let record: ClientPB.BuildRecord;
+  if (mode === "beacon") {
+    const profileName = `${buildName}profile`;
+    await client.importBuildProfile(nativeBuildProfileYAML(profileName, 1, plan), 30);
+    context.profileNames.add(profileName);
+    try {
+      record = await client.executeProfileBuild({ Name: profileName, BuildName: buildName }, generationTimeoutSeconds);
+    } finally {
+      await client.deleteBuildProfile(profileName, 30);
+      context.profileNames.delete(profileName);
+    }
+  } else {
+    record = await client.executeBuild(request, generationTimeoutSeconds);
+  }
+
+  assert.equal(record.State, clientpb.BuildRecordState.BUILD_RECORD_SUCCEEDED, `build failed: ${record.Failure?.Message ?? "unknown"}`);
+  assert.ok(record.ID, "completed build record ID");
+  assert.equal(record.Plan?.Request?.Name, buildName, "completed build name");
+  assert.deepEqual(record.Plan?.Steps[0]?.Spec, core.Ref, "completed build core provenance");
+  assert.ok(record.FinalArtifact, "completed build metadata");
+  const persisted = await client.getBuildRecord(record.ID, 30);
+  assert.deepEqual(persisted, record, "persisted immutable build record");
+  const artifact = await client.getBuildArtifact(record.ID, 120);
+  assert.ok(artifact.File && artifact.Metadata, "completed build artifact");
+  assert.deepEqual(artifact.Metadata, record.FinalArtifact, "artifact metadata matches the frozen record");
+  assert.equal(artifact.File.Name, record.FinalArtifact.FileName, "artifact filename");
+  assert.equal(artifact.Metadata.SizeBytes, String(artifact.File.Data.length), "artifact size");
+  assert.equal(createHash("sha256").update(artifact.File.Data).digest("hex"), artifact.Metadata.SHA256, "artifact checksum");
+  return { record, artifact };
 }

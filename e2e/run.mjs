@@ -436,7 +436,10 @@ async function resolveSliverSource(testRoot) {
   const mode = resolveSliverSourceMode();
   const [submoduleRevision, gitlinkRevision] = await Promise.all([
     runCommand("git", ["rev-parse", "HEAD"], { cwd: sliverDir, quiet: true }),
-    runCommand("git", ["rev-parse", "HEAD:sliver"], { cwd: repoRoot, quiet: true }),
+    // The index records the pin intended for the next commit, allowing a
+    // staged submodule upgrade to be tested before committing it. In a clean
+    // CI checkout this is identical to HEAD's gitlink.
+    runCommand("git", ["rev-parse", ":sliver"], { cwd: repoRoot, quiet: true }),
   ]);
   const sliverSha = submoduleRevision.stdout.trim();
   const gitlinkSha = gitlinkRevision.stdout.trim();
@@ -555,6 +558,21 @@ async function buildSliverServer(testRoot, source) {
   } else {
     log("Using cached Sliver build assets");
   }
+
+  // The server embeds the installed Rust core's locked dependency archive.
+  // Upstream's preparation command validates its input/content stamp and
+  // returns immediately when the existing archive is current.
+  log("Preparing Sliver's embedded core dependencies");
+  await runCommand("go", [
+    "run",
+    "-buildvcs=false",
+    "-mod=vendor",
+    "./util/cmd/vendor-archive",
+  ], {
+    cwd: sliverDir,
+    env: buildEnv,
+    timeoutMilliseconds: buildCommandTimeoutMilliseconds,
+  });
 
   const binDir = path.join(testRoot, "bin");
   await mkdir(binDir, { recursive: true });

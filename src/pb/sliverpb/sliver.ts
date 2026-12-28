@@ -801,11 +801,6 @@ export interface UnsetEnv {
   Response?: Response | undefined;
 }
 
-/** HTTP Sepecific message */
-export interface HTTPSessionInit {
-  Key: Buffer;
-}
-
 /** ScreenshotReq - Request the implant take a screenshot */
 export interface ScreenshotReq {
   Request?: Request | undefined;
@@ -11816,73 +11811,6 @@ export const UnsetEnv: MessageFns<UnsetEnv> = {
     message.Response = (object.Response !== undefined && object.Response !== null)
       ? Response.fromPartial(object.Response)
       : undefined;
-    return message;
-  },
-};
-
-function createBaseHTTPSessionInit(): HTTPSessionInit {
-  return { Key: Buffer.alloc(0) };
-}
-
-export const HTTPSessionInit: MessageFns<HTTPSessionInit> = {
-  encode(message: HTTPSessionInit, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.Key.length !== 0) {
-      writer.uint32(10).bytes(message.Key);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): HTTPSessionInit {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseHTTPSessionInit();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.Key = Buffer.from(reader.bytes());
-            continue;
-          }
-        }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
-        }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
-
-  fromJSON(object: any): HTTPSessionInit {
-    return { Key: isSet(object.Key) ? Buffer.from(bytesFromBase64(object.Key)) : Buffer.alloc(0) };
-  },
-
-  toJSON(message: HTTPSessionInit): unknown {
-    const obj: any = {};
-    if (message.Key.length !== 0) {
-      obj.Key = base64FromBytes(message.Key);
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<HTTPSessionInit>): HTTPSessionInit {
-    return HTTPSessionInit.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<HTTPSessionInit>): HTTPSessionInit {
-    const message = createBaseHTTPSessionInit();
-    message.Key = object.Key ?? Buffer.alloc(0);
     return message;
   },
 };

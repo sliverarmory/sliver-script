@@ -1,4 +1,5 @@
 export * from './client';
+export * from './build';
 export * from './chat';
 export * from './config';
 export * from './forwarding';

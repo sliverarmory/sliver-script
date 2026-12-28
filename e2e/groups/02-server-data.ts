@@ -5,6 +5,7 @@ import { isIP } from "node:net";
 import type { clientpb as ClientPB } from "../../lib";
 
 import type { E2ESuiteContext } from "../context";
+import { nativeBuildProfileYAML, nativeBuildRequest } from "../build";
 
 // This module is emitted below e2e/dist/groups, so its runtime package path
 // differs from the source-level path used for declaration checking.
@@ -68,73 +69,75 @@ async function verifyProfileLifecycle(
   context: E2ESuiteContext,
   profileName: string,
 ): Promise<void> {
-  const c2Url = "mtls://127.0.0.1:65534";
-  const config = clientpb.ImplantConfig.create({
-    GOOS: context.environment.expectedOS,
-    GOARCH: context.environment.expectedArch,
-    TemplateName: "sliver",
-    IncludeMTLS: true,
-    ReconnectInterval: "1000000000",
-    MaxConnectionErrors: 20,
-    PollTimeout: "1000000000",
-    C2: [clientpb.ImplantC2.create({ Priority: 0, URL: c2Url })],
-    ConnectionStrategy: "s",
-    Format: clientpb.OutputFormat.EXECUTABLE,
-    HTTPC2ConfigName: "default",
-    NetGoEnabled: true,
-  });
+  const { client } = context;
+  const query = {
+    Kind: clientpb.BuildSpecKind.BUILD_SPEC_CORE,
+    Name: "builtin/sliver",
+    TargetGOOS: context.environment.expectedOS,
+    TargetGOARCH: context.environment.expectedArch,
+    Availability: clientpb.BuildSpecAvailability.BUILD_SPEC_AVAILABLE,
+  };
+  const catalog = await client.listBuildSpecs(query, RPC_TIMEOUT_SECONDS);
+  const listedCore = catalog.Specs.find((spec) => spec.Ref?.Name === "builtin/sliver");
+  assert.ok(listedCore?.Ref, "installed Sliver core must support the native target");
+  assert.match(listedCore.Ref.Digest, /^sha256:[0-9a-f]{64}$/, "immutable core digest");
+  const core = await client.getBuildSpec(query.Kind, listedCore.Ref, RPC_TIMEOUT_SECONDS);
+  assert.deepEqual(core.Ref, listedCore.Ref, "exact core lookup");
+  assert.ok(core.YAML.length > 0, "core definition YAML");
+
+  const transforms = await client.listBuildSpecs(
+    { Kind: clientpb.BuildSpecKind.BUILD_SPEC_TRANSFORM }, RPC_TIMEOUT_SECONDS,
+  );
+  assert.ok(transforms.Specs.length > 0, "transform catalog inventory");
+  assert.ok(transforms.Specs.every((spec) => spec.Kind === clientpb.BuildSpecKind.BUILD_SPEC_TRANSFORM));
+  const builders = await client.builders(RPC_TIMEOUT_SECONDS);
+  assert.ok(Array.isArray(builders.Builders), "builder inventory");
+
+  const request = nativeBuildRequest(context, profileName, "session", "mtls://127.0.0.1:65534", listedCore.Ref);
+  const plan = await client.planBuild(request, RPC_TIMEOUT_SECONDS);
+  assert.match(plan.PlanSHA256, /^[0-9a-f]{64}$/, "plan digest");
+  assert.deepEqual(plan.Steps[0]?.Spec, listedCore.Ref, "planned immutable core");
+  assert.equal(plan.FinalArtifact?.Kind, "executable", "planned final artifact");
+  assert.deepEqual(plan.Request?.Inputs, [], "plan contains no per-build input bytes");
+
+  const yaml = nativeBuildProfileYAML(profileName, 1, plan);
+  const validated = await client.validateBuildProfile(yaml, RPC_TIMEOUT_SECONDS);
+  assert.equal(validated.Name, profileName, "validated profile name");
+  assert.equal(validated.Revision, "1", "validated profile revision");
+  assert.deepEqual(validated.FinalArtifact, plan.FinalArtifact, "profile resolves the planned artifact");
+  assert.equal(
+    (await client.listBuildProfiles(RPC_TIMEOUT_SECONDS)).Profiles.some((profile) => profile.Name === profileName),
+    false,
+    "validation must not persist the profile",
+  );
 
   let created = false;
   try {
-    const saved: ClientPB.ImplantProfile = await context.client.saveImplantProfile(
-      clientpb.ImplantProfile.create({ Name: profileName, Config: config }),
-      RPC_TIMEOUT_SECONDS,
-    );
+    const saved = await client.importBuildProfile(yaml, RPC_TIMEOUT_SECONDS);
     created = true;
     context.profileNames.add(profileName);
-
-    assert.match(saved.ID, UUID_PATTERN, "saved profile id");
     assert.equal(saved.Name, profileName, "saved profile name");
-    assert.ok(saved.Config, "saved profile config");
-    assert.equal(saved.Config.GOOS, context.environment.expectedOS, "saved profile operating system");
-    assert.equal(saved.Config.GOARCH, context.environment.expectedArch, "saved profile architecture");
-    assert.equal(saved.Config.Format, clientpb.OutputFormat.EXECUTABLE, "saved profile format");
-    assert.equal(saved.Config.C2.length, 1, "saved profile C2 count");
-    assert.equal(saved.Config.C2[0]?.URL, c2Url, "saved profile C2 URL");
+    assert.equal(saved.Revision, "1", "saved profile revision");
+    assert.equal(saved.Migrated, false, "authored profile is not a migration");
+    assert.equal(saved.MigrationError, "", "authored profile has no migration error");
+    assert.deepEqual(await client.getBuildProfile(profileName, RPC_TIMEOUT_SECONDS), saved, "profile lookup");
+    assert.deepEqual(await client.importBuildProfile(saved.YAML, RPC_TIMEOUT_SECONDS), saved, "idempotent import");
 
-    const updated: ClientPB.ImplantProfile = await context.client.saveImplantProfile(
-      clientpb.ImplantProfile.create({
-        ID: saved.ID,
-        Name: saved.Name,
-        Config: clientpb.ImplantConfig.create({
-          ...saved.Config,
-          Debug: true,
-        }),
-      }),
-      RPC_TIMEOUT_SECONDS,
-    );
-
-    assert.equal(updated.ID, saved.ID, "updated profile id");
-    assert.equal(updated.Name, profileName, "updated profile name");
-    assert.equal(updated.Config?.Debug, true, "updated profile debug flag");
-
-    const profiles: ClientPB.ImplantProfiles = await context.client.implantProfiles(RPC_TIMEOUT_SECONDS);
-    assert.ok(Array.isArray(profiles.Profiles), "implant profiles response must contain an array");
-    const listed = profiles.Profiles.find((profile) => profile.Name === profileName);
-    assert.ok(listed, "saved profile must be listed");
-    assert.equal(listed.ID, saved.ID, "listed profile id");
-    assert.equal(listed.Config?.Debug, true, "listed profile update");
-    assert.equal(listed.Config?.C2[0]?.URL, c2Url, "listed profile C2 URL");
+    const updated = await client.importBuildProfile(nativeBuildProfileYAML(profileName, 2, plan), RPC_TIMEOUT_SECONDS);
+    assert.equal(updated.Revision, "2", "updated profile revision");
+    assert.equal(saved.Revision, "1", "prior response remains immutable");
+    const listed = (await client.listBuildProfiles(RPC_TIMEOUT_SECONDS)).Profiles.find((profile) => profile.Name === profileName);
+    assert.deepEqual(listed, updated, "profile inventory reflects the latest revision");
+    await assert.rejects(client.importBuildProfile(yaml, RPC_TIMEOUT_SECONDS), "stale profile revision must be rejected");
   } finally {
     if (created) {
-      await context.client.deleteImplantProfile(profileName, RPC_TIMEOUT_SECONDS);
+      await client.deleteBuildProfile(profileName, RPC_TIMEOUT_SECONDS);
       context.profileNames.delete(profileName);
     }
   }
 
-  const afterDelete = await context.client.implantProfiles(RPC_TIMEOUT_SECONDS);
   assert.equal(
-    afterDelete.Profiles.some((profile) => profile.Name === profileName),
+    (await client.listBuildProfiles(RPC_TIMEOUT_SECONDS)).Profiles.some((profile) => profile.Name === profileName),
     false,
     "deleted profile must not be listed",
   );

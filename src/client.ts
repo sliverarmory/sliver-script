@@ -5,6 +5,8 @@ import { createChannel, createClient, Metadata, type Channel } from "nice-grpc";
 import { BehaviorSubject, Subject, filter, map, type Observable } from "rxjs";
 
 import type { SliverClientConfig } from "./config";
+import type { BuilderRegistrationOptions } from "./build";
+import { RpcStreamOperation, rpcStreamIterator } from "./internal/rpcStream";
 import type { ChatChannelOptions, ChatHistoryOptions, ChatPageOptions, ChatSearchOptions, ChatTarget } from "./chat";
 import {
   chatChannelId,
@@ -28,7 +30,7 @@ import type {
   Socks5Proxy,
   Socks5ProxyOptions,
 } from "./forwarding";
-import { HOST_METRICS_REGISTRATION_HEADER, type HostMetricsQueryOptions, type HostMetricsStreamOptions } from "./hostMetrics";
+import { HOST_METRICS_CAPABILITY_HEADER, HOST_METRICS_REGISTRATION_HEADER, type HostMetricsQueryOptions, type HostMetricsStreamOptions } from "./hostMetrics";
 import { HostMetricsOperation, hostMetricsIterator, hostMetricsQuery, hostMetricsReadings } from "./internal/hostMetrics";
 import { createSliverRpcCredentials } from "./internal/credentials";
 import { createPortForward, type ManagedPortForward } from "./internal/portForward";
@@ -53,7 +55,12 @@ import {
   rpcTlsAuthorityOverride,
   type RpcMessageDomain,
 } from "./messageBudget";
-import { BeaconTask, ImplantConfig, ShellcodeEncoder } from "./pb/clientpb/client";
+import {
+  BeaconTask, ImplantConfig, ShellcodeEncoder,
+  BuildSpecQuery, BuildSpecRequest, BuildRequest, BuildProfileExecuteRequest,
+  Builder, BuilderStatusReport, BuilderStepRef, BuilderStepResult, GenerateReq, GenerateStageReq,
+  type BuildSpecKind, type BuildSpecRef, type DeepPartial,
+} from "./pb/clientpb/client";
 import type {
   BeaconTasks,
   Event,
@@ -66,13 +73,11 @@ import type {
   Jobs,
   Beacon,
   GenerateSpoofMetadataReq,
-  ImplantProfile,
   Loot,
   Credential,
   WebContent,
   Compiler,
   Generate,
-  GenerateStageReq,
   HTTPListenerReq,
   StagerListenerReq,
   UniqueWGIP,
@@ -978,6 +983,7 @@ export class SliverClient {
   private readonly socksTunnelLeases = new SocksTunnelLeases();
   private readonly managedReversePortForwards = new Map<string, ManagedReversePortForward>();
   private readonly hostMetricsOperations = new Set<HostMetricsOperation>();
+  private readonly builderOperations = new Set<RpcStreamOperation>();
 
   private readonly eventSubject = new Subject<Event>();
   readonly event$ = this.eventSubject.asObservable();
@@ -1035,6 +1041,10 @@ export class SliverClient {
 
   private get artifactRpc(): SliverRPCClient {
     return this.clientFor("artifact");
+  }
+
+  private get buildArtifactRpc(): SliverRPCClient {
+    return this.clientFor("build-artifact");
   }
 
   private get workbenchArtifactRpc(): SliverRPCClient {
@@ -1150,6 +1160,7 @@ export class SliverClient {
     this.eventsAbort = null;
 
     for (const operation of this.hostMetricsOperations) operation.abort();
+    for (const operation of this.builderOperations) operation.abort();
 
     for (const forward of this.managedReversePortForwards.values()) {
       forward.markDetached("client-disconnected");
@@ -3044,13 +3055,11 @@ export class SliverClient {
     return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.generateUniqueIP(this.empty, { signal }));
   }
 
-  generateImplant(config: ImplantConfig, name = "", timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<Generate> {
-    return withTimeoutSignal(timeoutSeconds, (signal) => this.artifactRpc.generate({ Config: config, Name: name }, { signal }));
-  }
-
-  async generate(config: ImplantConfig, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
-    const res = await this.generateImplant(config, "", timeoutSeconds);
-    return res.File;
+  /** Generate with the complete upstream request; returns bytes, identity, and workspace metadata. */
+  generate(request: DeepPartial<GenerateReq>, timeoutSeconds: OperationTimeout = 0): Promise<Generate> {
+    return withTimeoutSignal(operationOptions(timeoutSeconds, 0), (signal) =>
+      this.buildArtifactRpc.generate(GenerateReq.create(request), { signal }),
+    );
   }
 
   generateSpoofMetadata(req: GenerateSpoofMetadataReq, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
@@ -3059,19 +3068,16 @@ export class SliverClient {
     });
   }
 
-  async regenerate(implantName: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
-    const res = await this.regenerateImplant(implantName, timeoutSeconds);
-    return res.File;
-  }
-
-  regenerateImplant(implantName: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<Generate> {
+  regenerate(implantName: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<Generate> {
     return withTimeoutSignal(timeoutSeconds, (signal) =>
-      this.artifactRpc.regenerate({ ImplantName: implantName }, { signal }),
+      this.buildArtifactRpc.regenerate({ ImplantName: implantName }, { signal }),
     );
   }
 
-  generateStage(request: GenerateStageReq, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<Generate> {
-    return withTimeoutSignal(timeoutSeconds, (signal) => this.artifactRpc.generateStage(request, { signal }));
+  generateStage(request: DeepPartial<GenerateStageReq>, timeoutSeconds: OperationTimeout = 0): Promise<Generate> {
+    return withTimeoutSignal(operationOptions(timeoutSeconds, 0), (signal) =>
+      this.buildArtifactRpc.generateStage(GenerateStageReq.create(request), { signal }),
+    );
   }
 
   stageImplantBuild(buildNames: string[], timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
@@ -3094,17 +3100,146 @@ export class SliverClient {
     return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.canaries(this.empty, { signal }));
   }
 
-  implantProfiles(timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
-    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.implantProfiles(this.empty, { signal }));
+  /** Catalog filters apply to both cores and transforms; availability is live server state. */
+  listBuildSpecs(query: DeepPartial<BuildSpecQuery> = {}, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    return withTimeoutSignal(timeoutSeconds, (signal) =>
+      this.inventoryRpc.listBuildSpecs(BuildSpecQuery.create(query), { signal }),
+    );
   }
 
-  saveImplantProfile(profile: ImplantProfile, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
-    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.saveImplantProfile(profile, { signal }));
+  getBuildSpec(kind: BuildSpecKind, ref: DeepPartial<BuildSpecRef>, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    return withTimeoutSignal(timeoutSeconds, (signal) =>
+      this.inventoryRpc.getBuildSpec(BuildSpecRequest.create({ Kind: kind, Ref: ref }), { signal }),
+    );
   }
 
-  deleteImplantProfile(name: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+  /** Resolve a pipeline without running it. The server omits per-build Inputs from the plan. */
+  planBuild(request: DeepPartial<BuildRequest>, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    return withTimeoutSignal(timeoutSeconds, (signal) =>
+      this.buildArtifactRpc.planBuild(BuildRequest.create(request), { signal }),
+    );
+  }
+
+  /** Wait for execution and return its full record, including FAILED records. No deadline by default. */
+  executeBuild(request: DeepPartial<BuildRequest>, timeoutSeconds: OperationTimeout = 0) {
+    return withTimeoutSignal(operationOptions(timeoutSeconds, 0), (signal) =>
+      this.buildArtifactRpc.executeBuild(BuildRequest.create(request), { signal }),
+    );
+  }
+
+  getBuildRecord(id: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    assertNonEmptyString(id, "Build record id");
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.getBuildRecord({ ID: id }, { signal }));
+  }
+
+  /** Retrieve the current artifact revision together with its observed metadata. */
+  getBuildArtifact(id: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    assertNonEmptyString(id, "Build record id");
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.buildArtifactRpc.getBuildArtifact({ ID: id }, { signal }));
+  }
+
+  /** Includes migration failures; inspect each document's MigrationError before using it. */
+  listBuildProfiles(timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.listBuildProfiles(this.empty, { signal }));
+  }
+
+  getBuildProfile(name: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    assertNonEmptyString(name, "Build profile name");
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.getBuildProfile({ Name: name }, { signal }));
+  }
+
+  /** Validate and canonicalize YAML without storing a profile. */
+  validateBuildProfile(yaml: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    assertBuildProfileYAML(yaml);
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.validateBuildProfile({ YAML: yaml }, { signal }));
+  }
+
+  /** Import a YAML profile; the server enforces increasing profile revisions. */
+  importBuildProfile(yaml: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    assertBuildProfileYAML(yaml);
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.importBuildProfile({ YAML: yaml }, { signal }));
+  }
+
+  deleteBuildProfile(name: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    assertNonEmptyString(name, "Build profile name");
     return withTimeoutSignal(timeoutSeconds, async (signal) => {
-      await this.rpc.deleteImplantProfile({ Name: name }, { signal });
+      await this.rpc.deleteBuildProfile({ Name: name }, { signal });
+    });
+  }
+
+  /** Execute a frozen profile with the server-supported per-build overrides. */
+  executeProfileBuild(request: DeepPartial<BuildProfileExecuteRequest>, timeoutSeconds: OperationTimeout = 0) {
+    return withTimeoutSignal(operationOptions(timeoutSeconds, 0), (signal) =>
+      this.buildArtifactRpc.executeProfileBuild(BuildProfileExecuteRequest.create(request), { signal }),
+    );
+  }
+
+  /** Worker inventory includes capabilities and scheduling status, never session tokens. */
+  builders(timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    return withTimeoutSignal(timeoutSeconds, (signal) => this.inventoryRpc.builders(this.empty, { signal }));
+  }
+
+  /**
+   * Keep this single-use stream open while serving assignments. The caller supplies a fresh
+   * 32-byte SessionToken for each registration. Breaking iteration or disconnecting unregisters it.
+   */
+  registerBuilder(registration: DeepPartial<Builder>, operation: BuilderRegistrationOptions = {}): AsyncIterable<Event> {
+    validateTimeoutSeconds(operation.timeoutSeconds ?? 0);
+    const request = Builder.create(registration);
+    if (request.SessionToken.length !== 32) throw new Error("Builder session token must contain exactly 32 bytes");
+    const client = this;
+    let started = false;
+    return {
+      [Symbol.asyncIterator]() {
+        if (started) throw new Error("Builder registration can only be consumed once");
+        started = true;
+        const rpc = client.rpc;
+        const owned = Builder.create(request);
+        owned.SessionToken = Buffer.from(request.SessionToken);
+        const scope = new RpcStreamOperation(operation, (completed) => {
+          owned.SessionToken.fill(0);
+          client.builderOperations.delete(completed);
+        });
+        if (!scope.signal.aborted) client.builderOperations.add(scope);
+        try {
+          scope.signal.throwIfAborted();
+          const metrics = operation.hostMetrics || operation.onHostMetricsRegistration !== undefined;
+          return rpcStreamIterator(rpc.builderRegister(owned, {
+            signal: scope.signal,
+            ...(metrics ? { metadata: Metadata({ [HOST_METRICS_CAPABILITY_HEADER]: "v1" }) } : {}),
+            onHeader: (metadata) => {
+              const id = metadata.get(HOST_METRICS_REGISTRATION_HEADER);
+              if (typeof id !== "string" || !id) return;
+              try {
+                Promise.resolve(operation.onHostMetricsRegistration?.(id)).catch((error: unknown) => scope.abort(error));
+              } catch (error) {
+                scope.abort(error);
+              }
+            },
+          }), scope);
+        } catch (error) {
+          scope.abort();
+          throw error;
+        }
+      },
+    };
+  }
+
+  updateBuilderStatus(report: DeepPartial<BuilderStatusReport>, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    return withTimeoutSignal(timeoutSeconds, async (signal) => {
+      await this.rpc.builderUpdateStatus(BuilderStatusReport.create(report), { signal });
+    });
+  }
+
+  getBuilderStep(ref: DeepPartial<BuilderStepRef>, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS) {
+    return withTimeoutSignal(timeoutSeconds, (signal) =>
+      this.buildArtifactRpc.builderGetStep(BuilderStepRef.create(ref), { signal }),
+    );
+  }
+
+  submitBuilderStep(result: DeepPartial<BuilderStepResult>, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
+    return withTimeoutSignal(timeoutSeconds, async (signal) => {
+      await this.buildArtifactRpc.builderSubmitStep(BuilderStepResult.create(result), { signal });
     });
   }
 
@@ -3871,6 +4006,13 @@ export class SliverClient {
 
   async rmBeacon(beaconId: string, timeoutSeconds: OperationTimeout = DEFAULT_TIMEOUT_SECONDS): Promise<void> {
     await withTimeoutSignal(timeoutSeconds, (signal) => this.rpc.rmBeacon({ ID: beaconId }, { signal }));
+  }
+}
+
+function assertBuildProfileYAML(yaml: string): void {
+  assertNonEmptyString(yaml, "Build profile YAML");
+  if (Buffer.byteLength(yaml, "utf8") > 1024 * 1024) {
+    throw new RangeError("Build profile YAML must not exceed 1 MiB");
   }
 }
 

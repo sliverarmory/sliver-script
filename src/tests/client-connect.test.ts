@@ -13,6 +13,9 @@ jest.mock("../internal/credentials", () => ({
 
 import { SliverClient } from "../client";
 import type { SliverClientConfig } from "../config";
+import { RPC_MESSAGE_DOMAINS } from "../messageBudget";
+
+const channelCount = RPC_MESSAGE_DOMAINS.length;
 import { OperationAbortedError, OperationTimeoutError } from "../internal/timeout";
 
 function emptyStream<T>(): AsyncIterable<T> {
@@ -53,7 +56,7 @@ test("SliverClient.connect() uses the direct operator endpoint", async () => {
   await client.connect();
 
   expect(createSliverRpcCredentials).toHaveBeenCalledTimes(1);
-  expect(createChannel).toHaveBeenCalledTimes(6);
+  expect(createChannel).toHaveBeenCalledTimes(channelCount);
   for (const [, credentials] of createChannel.mock.calls) {
     expect(credentials).toBe(createSliverRpcCredentials.mock.results[0]!.value);
   }
@@ -94,7 +97,7 @@ test("SliverClient.connect() cleans up direct channels when startup fails", asyn
   const client = new SliverClient(dummyConfig());
 
   await expect(client.connect()).rejects.toThrow("auth failed");
-  expect(close).toHaveBeenCalledTimes(6);
+  expect(close).toHaveBeenCalledTimes(channelCount);
   expect(client.isConnected).toBe(false);
 });
 
@@ -177,10 +180,10 @@ test("connect deadline includes reconciliation and closes old channels before a 
     await firstRejected;
     await expect(reconnected).resolves.toBe(client);
     expect(client.isConnected).toBe(true);
-    expect(channels).toHaveLength(12);
-    expect(channels.slice(0, 6).every((channel) => channel.close.mock.calls.length === 1)).toBe(true);
-    expect(channels.slice(6).every((channel) => channel.close.mock.calls.length === 0)).toBe(true);
-    expect(ordering.indexOf("close-5")).toBeLessThan(ordering.indexOf("create-6"));
+    expect(channels).toHaveLength(channelCount * 2);
+    expect(channels.slice(0, channelCount).every((channel) => channel.close.mock.calls.length === 1)).toBe(true);
+    expect(channels.slice(channelCount).every((channel) => channel.close.mock.calls.length === 0)).toBe(true);
+    expect(ordering.indexOf(`close-${channelCount - 1}`)).toBeLessThan(ordering.indexOf(`create-${channelCount}`));
     expect(getRportFwdListeners).toHaveBeenCalledTimes(2);
   } finally {
     await client.disconnect();
@@ -220,10 +223,10 @@ test("cancellation during connection handoff cleans up before a concurrent conne
     await firstRejected;
     await expect(second).resolves.toBe(client);
     expect(client.isConnected).toBe(true);
-    expect(channels).toHaveLength(12);
-    expect(channels.slice(0, 6).every((channel) => channel.close.mock.calls.length === 1)).toBe(true);
-    expect(channels.slice(6).every((channel) => channel.close.mock.calls.length === 0)).toBe(true);
-    expect(ordering.indexOf("close-5")).toBeLessThan(ordering.indexOf("create-6"));
+    expect(channels).toHaveLength(channelCount * 2);
+    expect(channels.slice(0, channelCount).every((channel) => channel.close.mock.calls.length === 1)).toBe(true);
+    expect(channels.slice(channelCount).every((channel) => channel.close.mock.calls.length === 0)).toBe(true);
+    expect(ordering.indexOf(`close-${channelCount - 1}`)).toBeLessThan(ordering.indexOf(`create-${channelCount}`));
     expect(getVersion).toHaveBeenCalledTimes(2);
   } finally {
     await client.disconnect();
@@ -258,7 +261,7 @@ test.each(["caller", "deadline"] as const)("%s cancellation while connect is que
     if (cause === "caller") controller.abort();
     else await jest.advanceTimersByTimeAsync(1_000);
     await rejected;
-    expect(createChannel).toHaveBeenCalledTimes(6);
+    expect(createChannel).toHaveBeenCalledTimes(channelCount);
     expect(close).not.toHaveBeenCalled();
     expect(jest.getTimerCount()).toBe(0);
 
@@ -267,7 +270,7 @@ test.each(["caller", "deadline"] as const)("%s cancellation while connect is que
     await expect(client.connect(0)).resolves.toBe(client);
     expect(client.isConnected).toBe(true);
     expect(getVersion).toHaveBeenCalledTimes(1);
-    expect(createChannel).toHaveBeenCalledTimes(6);
+    expect(createChannel).toHaveBeenCalledTimes(channelCount);
     expect(close).not.toHaveBeenCalled();
   } finally {
     await client.disconnect();

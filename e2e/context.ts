@@ -150,30 +150,33 @@ export class E2ESuiteContext {
     return root;
   }
 
-  async launchGeneratedImplant(
+  async launchBuiltImplant(
     mode: ImplantMode,
-    generated: clientpb.Generate,
+    record: clientpb.BuildRecord,
+    artifact: clientpb.BuildArtifactResponse,
   ): Promise<LiveImplant> {
     assert.ok(this.listener, "mTLS listener must be running before an implant is launched");
-    assert.ok(generated.File, `${mode} generation must return a file`);
-    assert.ok(generated.File.Name.trim(), `${mode} generation file name`);
-    assert.ok(generated.File.Data.length > 0, `${mode} generation file contents`);
-    assert.ok(generated.ImplantName.trim(), `${mode} generated implant name`);
-    assert.ok(generated.ImplantBuildID.trim(), `${mode} generated build ID`);
+    assert.equal(record.State, sliverScript.clientpb.BuildRecordState.BUILD_RECORD_SUCCEEDED, `${mode} build state`);
+    assert.ok(artifact.File, `${mode} build must return a file`);
+    assert.ok(artifact.File.Name.trim(), `${mode} build file name`);
+    assert.ok(artifact.File.Data.length > 0, `${mode} build file contents`);
+    const buildName = record.Plan?.Request?.Name;
+    assert.ok(buildName && buildName.trim(), `${mode} frozen build name`);
+    assert.ok(record.ID.trim(), `${mode} build ID`);
+    this.buildNames.add(buildName);
 
     const root = await this.createTargetRoot(mode);
-    const fileName = path.basename(generated.File.Name);
-    assert.notEqual(fileName, ".", `${mode} generated file basename`);
-    assert.notEqual(fileName, "..", `${mode} generated file basename`);
+    const fileName = path.basename(artifact.File.Name);
+    assert.notEqual(fileName, ".", `${mode} build file basename`);
+    assert.notEqual(fileName, "..", `${mode} build file basename`);
     const filePath = path.join(root, fileName);
     try {
-      await writeFile(filePath, generated.File.Data, { mode: 0o700 });
+      await writeFile(filePath, artifact.File.Data, { mode: 0o700 });
       if (process.platform !== "win32") await chmod(filePath, 0o700);
     } finally {
-      generated.File.Data.fill(0);
+      artifact.File.Data.fill(0);
     }
 
-    this.buildNames.add(generated.ImplantName);
     const cursor = this.eventCursor();
     const child = spawn(filePath, [], {
       cwd: root,
@@ -187,9 +190,9 @@ export class E2ESuiteContext {
 
     const implant: LiveImplant = {
       mode,
-      name: generated.ImplantName,
-      buildName: generated.ImplantName,
-      buildId: generated.ImplantBuildID,
+      name: buildName,
+      buildName,
+      buildId: record.ID,
       filePath,
       root,
       child,
@@ -381,11 +384,11 @@ export class E2ESuiteContext {
           }
         }
       });
-      await attempt("delete implant profiles", async () => {
-        const profiles = await this.client.implantProfiles(30);
+      await attempt("delete build profiles", async () => {
+        const profiles = await this.client.listBuildProfiles(30);
         for (const profileName of this.profileNames) {
           if (profiles.Profiles.some((profile) => profile.Name === profileName)) {
-            await this.client.deleteImplantProfile(profileName, 30);
+            await this.client.deleteBuildProfile(profileName, 30);
           }
         }
       });

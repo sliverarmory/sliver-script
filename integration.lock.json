@@ -7,7 +7,7 @@
   },
   "sliver": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "sourceCommit": "47e6ecd02efacb94ed57606ffaf96c2eb63ea191",
+    "sourceCommit": "5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232",
     "protobufLock": "protobuf.lock.json"
   },
   "importedPaths": [
@@ -61,6 +61,13 @@
         "src/internal/hostMetrics.ts"
       ],
       "reason": "Expose typed operator chat and host metrics helpers with bounded chat inputs, lossless cursors, registration metadata, and cancellable metric streams."
+    },
+    {
+      "paths": [
+        "src/build.ts",
+        "src/internal/rpcStream.ts"
+      ],
+      "reason": "Expose the upstream core/transform pipeline, YAML profiles, and worker step protocol with lossless request types, a dedicated build artifact budget, and cancellable registration streams."
     },
     {
       "paths": [

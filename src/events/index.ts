@@ -10,6 +10,8 @@ export enum Events {
     JobStopped = 'job-stopped',
     Build = 'build',
     BuildCompleted = 'build-completed',
+    BuilderReady = 'builder-ready',
+    BuildStepAssigned = 'build-step-assigned',
     Profile = 'profile',
     Website = 'website',
 	LootAddedEvent = 'loot-added',

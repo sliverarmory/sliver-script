@@ -115,9 +115,13 @@ async function verifyNetstat(context: E2ESuiteContext, sessionId: string): Promi
         RPC_TIMEOUT_SECONDS,
       );
       assertImplantSuccess(response, `session netstat ${variant.label}`);
+      const fixtureEntries = response.Entries
+        .filter((entry) => entry.LocalAddr?.Port === variant.port || entry.RemoteAddr?.Port === variant.port)
+        .map((entry) => ({ protocol: entry.Protocol, state: entry.SkState }));
       assert.ok(
         response.Entries.some((entry) => socketMatches(entry, variant.port, variant.protocol, variant.state)),
-        `${variant.label} fixture socket must be present on port ${variant.port}`,
+        `${variant.label} fixture socket must be present on port ${variant.port}; `
+          + `${response.Entries.length} entries returned, fixture matches: ${JSON.stringify(fixtureEntries)}`,
       );
     }
   } finally {

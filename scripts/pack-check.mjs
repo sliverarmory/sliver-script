@@ -167,7 +167,7 @@ try {
       "-e",
       [
         "const library = require('sliver-script')",
-        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb', 'chatpb', 'hostmetricspb']) {",
+        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb', 'chatpb', 'hostmetricspb', 'buildOption']) {",
         "  if (!(key in library)) throw new Error(`Missing public export: ${key}`)",
         "}",
       ].join("\n"),
@@ -182,7 +182,7 @@ try {
       "-e",
       [
         "const library = await import('sliver-script')",
-        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb', 'chatpb', 'hostmetricspb']) {",
+        "for (const key of ['SliverClient', 'ParseConfigFile', 'clientpb', 'chatpb', 'hostmetricspb', 'buildOption']) {",
         "  if (!(key in library)) throw new Error(`Missing ESM public export: ${key}`)",
         "}",
       ].join("\n"),
@@ -201,7 +201,12 @@ try {
       "const metrics: typeof library.hostmetricspb = library.hostmetricspb;",
       "const openChat: typeof library.SliverClient.prototype.chatOpen = Client.prototype.chatOpen;",
       "const watchMetrics: typeof library.SliverClient.prototype.watchHostMetrics = Client.prototype.watchHostMetrics;",
-      "void [Client, parse, messages, chat, metrics, openChat, watchMetrics];",
+      'const option: library.clientpb.BuildOption = library.buildOption("test-option", { enabled: false, count: 0 });',
+      "const request: Parameters<library.SliverClient['executeBuild']>[0] = { Core: { Name: 'test/core' }, CoreOptions: [option], Transforms: [] };",
+      "const registration: library.BuilderRegistrationOptions = { hostMetrics: true, onHostMetricsRegistration: (id) => { void id; } };",
+      "const executeBuild: typeof library.SliverClient.prototype.executeBuild = Client.prototype.executeBuild;",
+      "const registerBuilder: typeof library.SliverClient.prototype.registerBuilder = Client.prototype.registerBuilder;",
+      "void [Client, parse, messages, chat, metrics, openChat, watchMetrics, option, request, registration, executeBuild, registerBuilder];",
       "",
     ].join("\n"),
   );
