@@ -948,6 +948,7 @@ async function main() {
       client: path.join(testRoot, "client"),
       home: path.join(testRoot, "home"),
       tmp: path.join(testRoot, "tmp"),
+      goCache: path.join(testRoot, "runtime-go-cache"),
     };
     serverRoot = runtimeDirs.server;
     await Promise.all(Object.values(runtimeDirs).map((directory) => mkdir(directory, { recursive: true })));
@@ -960,6 +961,9 @@ async function main() {
       TMPDIR: runtimeDirs.tmp,
       TMP: runtimeDirs.tmp,
       TEMP: runtimeDirs.tmp,
+      // Mage compiles its runner with the daemon's environment. On Windows,
+      // Go cannot derive a cache from HOME/USERPROFILE without LocalAppData.
+      GOCACHE: runtimeDirs.goCache,
       SLIVER_ROOT_DIR: runtimeDirs.server,
       SLIVER_CLIENT_ROOT_DIR: runtimeDirs.client,
       // The embedded toolchain intentionally omits its VERSION file to reduce
