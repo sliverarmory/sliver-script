@@ -1,6 +1,6 @@
 {
   "name": "sliver-script",
-  "version": "2.0.0-rc.8",
+  "version": "2.0.0-rc.9",
   "description": "TypeScript/JavaScript Sliver client library",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
