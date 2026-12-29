@@ -18,8 +18,8 @@ On macOS (darwin/arm64), only <code>Compress</code> is currently used (beignet a
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">ShellcodeConfig</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#bypass">Bypass</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#compress">Compress</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#entropy">Entropy</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#exitopt">ExitOpt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#headers">Headers</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#oep">OEP</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#thread">Thread</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#unicode">Unicode</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5498">src/pb/clientpb/client.ts:5498</a></li>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L9474">src/pb/clientpb/client.ts:9474</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5498">src/pb/clientpb/client.ts:5498</a></li>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L9474">src/pb/clientpb/client.ts:9474</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -45,56 +45,56 @@ On macOS (darwin/arm64), only <code>Compress</code> is currently used (beignet a
 <div class="tsd-comment tsd-typography"><p>1=none, 2=abort on failure, 3=continue on failure (Windows/Donut only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5506">src/pb/clientpb/client.ts:5506</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5506">src/pb/clientpb/client.ts:5506</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="compress"><span>Compress</span><a href="#compress" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Compress</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>1=none, 2=aplib (Windows/Donut + macOS/beignet)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5502">src/pb/clientpb/client.ts:5502</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5502">src/pb/clientpb/client.ts:5502</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="entropy"><span>Entropy</span><a href="#entropy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Entropy</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>1=none, 2=random names, 3=random names + symmetric encryption (Windows/Donut only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5500">src/pb/clientpb/client.ts:5500</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5500">src/pb/clientpb/client.ts:5500</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="exitopt"><span>Exit<wbr/>Opt</span><a href="#exitopt" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ExitOpt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>1=exit thread, 2=exit process, 3=block (Windows/Donut only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5504">src/pb/clientpb/client.ts:5504</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5504">src/pb/clientpb/client.ts:5504</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="headers"><span>Headers</span><a href="#headers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Headers</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>1=overwrite headers, 2=keep headers (Windows/Donut only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5508">src/pb/clientpb/client.ts:5508</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5508">src/pb/clientpb/client.ts:5508</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="oep"><span>OEP</span><a href="#oep" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">OEP</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Override original entry point (0 = default) (Windows/Donut only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5514">src/pb/clientpb/client.ts:5514</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5514">src/pb/clientpb/client.ts:5514</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="thread"><span>Thread</span><a href="#thread" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Thread</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>Run unmanaged EXE entrypoint as a new thread (Windows/Donut only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5510">src/pb/clientpb/client.ts:5510</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5510">src/pb/clientpb/client.ts:5510</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="unicode"><span>Unicode</span><a href="#unicode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Unicode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>Convert command line to Unicode for unmanaged DLL entrypoints (Windows/Donut only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L5512">src/pb/clientpb/client.ts:5512</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L5512">src/pb/clientpb/client.ts:5512</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

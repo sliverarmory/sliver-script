@@ -143,15 +143,11 @@ GitHub Actions runs the full suite with a recursive submodule checkout, Node.js
 | `windows/amd64` | `windows-2025` |
 | `darwin/arm64` | `macos-15` |
 
-### Known upstream blocker at the current pin
+### Darwin netstat regression coverage
 
-Native `darwin/arm64` validation against Sliver
-`5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232` fails in
-`06-session-process-network`: the upstream netstat response omits the live
-loopback TCP listener fixture. A focused rerun reproduces the omission. The
-client sends the expected protocol, address-family, and listening flags; the
-Darwin parser in `implant/sliver/source/netstat/netstat_darwin.go` has record
-iteration, packed-layout, and state-filter defects requiring an upstream fix.
-The submodule remains pinned to this master commit, and the fixture assertion
-remains enforced. A passing package check or separate run of other groups must
-not be reported as a passing full native suite.
+Sliver `c3b2a99293321c73293d9be877e7ff89d016b3f3` includes the upstream
+Darwin netstat fix. The full native suite passed all 16 groups on
+`darwin/arm64` with this clean pin on December 29, 2026, including
+`06-session-process-network` and `09-beacon-process-network`. The session
+netstat checks continue to require the live loopback TCP listening, TCP
+established, and UDP IPv4 fixtures; all assertions remain enforced.

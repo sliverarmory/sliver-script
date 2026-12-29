@@ -7,7 +7,7 @@
   },
   "sliver": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "sourceCommit": "5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232",
+    "sourceCommit": "c3b2a99293321c73293d9be877e7ff89d016b3f3",
     "protobufLock": "protobuf.lock.json"
   },
   "importedPaths": [

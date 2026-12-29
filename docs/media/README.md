@@ -38,6 +38,12 @@ through a saved YAML profile. It retrieves each immutable build record and
 checks the artifact filename, byte count, SHA-256, and core provenance before
 launching the existing loopback fixtures. Those fixtures use no transforms.
 
+Beacon process inventory verifies the decoded list contains the fixture PID
+when it fits the task-content budget. On a busy host where even the basic list
+exceeds that budget, group 09 instead verifies the exact gRPC receive-limit
+rejection and the completed `PsReq` task's identity and metadata. It does not
+widen the channel limit or fetch the content through another channel.
+
 `npm run build:e2e` compiles the package and all E2E consumers without starting
 a server, building targets, or launching processes. Passing that command is a
 type check; runtime evidence requires the suite command below.
@@ -49,8 +55,10 @@ npm run test:e2e
 ```
 
 The default `pinned` source mode requires the Sliver submodule to be clean and
-requires its `HEAD` to match both the parent repository gitlink and
-`integration.lock.json`. For an intentional, uncommitted Sliver patch, a local
+requires its `HEAD` to match both the parent repository's staged gitlink and
+`integration.lock.json`. When upgrading the pin, stage it with `git add sliver`
+before testing; the source checkout must still be clean and match the lock.
+For an intentional, uncommitted Sliver patch, a local
 developer can opt into the fail-closed working-tree mode explicitly:
 
 ```sh
@@ -134,3 +142,12 @@ GitHub Actions runs the full suite with a recursive submodule checkout, Node.js
 | `linux/amd64` | `ubuntu-24.04` |
 | `windows/amd64` | `windows-2025` |
 | `darwin/arm64` | `macos-15` |
+
+### Darwin netstat regression coverage
+
+Sliver `c3b2a99293321c73293d9be877e7ff89d016b3f3` includes the upstream
+Darwin netstat fix. The full native suite passed all 16 groups on
+`darwin/arm64` with this clean pin on December 29, 2026, including
+`06-session-process-network` and `09-beacon-process-network`. The session
+netstat checks continue to require the live loopback TCP listening, TCP
+established, and UDP IPv4 fixtures; all assertions remain enforced.

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "repository": "https://github.com/BishopFox/sliver.git",
-    "commit": "5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232",
-    "tree": "76547d5798450d794683a077d451876efef71ec1"
+    "commit": "c3b2a99293321c73293d9be877e7ff89d016b3f3",
+    "tree": "569e35e35936191aa7c9e92bfa364c44a1df1921"
   },
   "toolchain": {
     "protoc": "35.1",

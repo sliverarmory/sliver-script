@@ -13,8 +13,8 @@
 <h1>Interface CrackTask</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">CrackTask</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#attempt">Attempt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#command">Command</a><span class="tsd-signature-symbol">?:</span> <a href="../modules/clientpb.html" class="tsd-signature-type tsd-kind-namespace">clientpb</a><span class="tsd-signature-symbol">.</span><a href="clientpb.CrackCommand.html" class="tsd-signature-type tsd-kind-interface">CrackCommand</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#completedat">CompletedAt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#crackjobid">CrackJobID</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#createdat">CreatedAt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#err">Err</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#exitcode">ExitCode</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#hostuuid">HostUUID</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#id">ID</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#keyspace">Keyspace</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#kind">Kind</a><span class="tsd-signature-symbol">:</span> <a href="../enums/clientpb.CrackTaskKind.html" class="tsd-signature-type tsd-kind-enum">CrackTaskKind</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#lastheartbeatat">LastHeartbeatAt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#lateststatusjson">LatestStatusJSON</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#leaseexpiresat">LeaseExpiresAt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#leasetoken">LeaseToken</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#recoveredjson">RecoveredJSON</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#shardlimit">ShardLimit</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#shardskip">ShardSkip</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#startedat">StartedAt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#state">State</a><span class="tsd-signature-symbol">:</span> <a href="../enums/clientpb.CrackTaskState.html" class="tsd-signature-type tsd-kind-enum">CrackTaskState</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stderr">Stderr</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stderrtotalbytes">StderrTotalBytes</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stderrtruncated">StderrTruncated</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stdout">Stdout</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stdouttotalbytes">StdoutTotalBytes</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stdouttruncated">StdoutTruncated</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#updatedat">UpdatedAt</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6484">src/pb/clientpb/client.ts:6484</a></li>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L25342">src/pb/clientpb/client.ts:25342</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6484">src/pb/clientpb/client.ts:6484</a></li>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L25342">src/pb/clientpb/client.ts:25342</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -57,139 +57,139 @@
 <h3 class="tsd-anchor-link" id="attempt"><span>Attempt</span><a href="#attempt" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Attempt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6503">src/pb/clientpb/client.ts:6503</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6503">src/pb/clientpb/client.ts:6503</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="command"><code class="tsd-tag">Optional</code><span>Command</span><a href="#command" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Command</span><span class="tsd-signature-symbol">?:</span> <a href="../modules/clientpb.html" class="tsd-signature-type tsd-kind-namespace">clientpb</a><span class="tsd-signature-symbol">.</span><a href="clientpb.CrackCommand.html" class="tsd-signature-type tsd-kind-interface">CrackCommand</a></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6493">src/pb/clientpb/client.ts:6493</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6493">src/pb/clientpb/client.ts:6493</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="completedat"><span>Completed<wbr/>At</span><a href="#completedat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">CompletedAt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6490">src/pb/clientpb/client.ts:6490</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6490">src/pb/clientpb/client.ts:6490</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="crackjobid"><span>Crack<wbr/>Job<wbr/>ID</span><a href="#crackjobid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">CrackJobID</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6500">src/pb/clientpb/client.ts:6500</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6500">src/pb/clientpb/client.ts:6500</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="createdat"><span>Created<wbr/>At</span><a href="#createdat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">CreatedAt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6488">src/pb/clientpb/client.ts:6488</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6488">src/pb/clientpb/client.ts:6488</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="err"><span>Err</span><a href="#err" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Err</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6491">src/pb/clientpb/client.ts:6491</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6491">src/pb/clientpb/client.ts:6491</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="exitcode"><span>Exit<wbr/>Code</span><a href="#exitcode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ExitCode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6495">src/pb/clientpb/client.ts:6495</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6495">src/pb/clientpb/client.ts:6495</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="hostuuid"><span>Host<wbr/>UUID</span><a href="#hostuuid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">HostUUID</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>CrackstationID</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6487">src/pb/clientpb/client.ts:6487</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6487">src/pb/clientpb/client.ts:6487</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="id"><span>ID</span><a href="#id" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ID</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6485">src/pb/clientpb/client.ts:6485</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6485">src/pb/clientpb/client.ts:6485</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="keyspace"><span>Keyspace</span><a href="#keyspace" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Keyspace</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6508">src/pb/clientpb/client.ts:6508</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6508">src/pb/clientpb/client.ts:6508</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="kind"><span>Kind</span><a href="#kind" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Kind</span><span class="tsd-signature-symbol">:</span> <a href="../enums/clientpb.CrackTaskKind.html" class="tsd-signature-type tsd-kind-enum">CrackTaskKind</a></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6501">src/pb/clientpb/client.ts:6501</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6501">src/pb/clientpb/client.ts:6501</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="lastheartbeatat"><span>Last<wbr/>Heartbeat<wbr/>At</span><a href="#lastheartbeatat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">LastHeartbeatAt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6507">src/pb/clientpb/client.ts:6507</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6507">src/pb/clientpb/client.ts:6507</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="lateststatusjson"><span>Latest<wbr/>Status<wbr/>JSON</span><a href="#lateststatusjson" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">LatestStatusJSON</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6509">src/pb/clientpb/client.ts:6509</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6509">src/pb/clientpb/client.ts:6509</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="leaseexpiresat"><span>Lease<wbr/>Expires<wbr/>At</span><a href="#leaseexpiresat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">LeaseExpiresAt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6505">src/pb/clientpb/client.ts:6505</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6505">src/pb/clientpb/client.ts:6505</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="leasetoken"><span>Lease<wbr/>Token</span><a href="#leasetoken" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">LeaseToken</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6504">src/pb/clientpb/client.ts:6504</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6504">src/pb/clientpb/client.ts:6504</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="recoveredjson"><span>Recovered<wbr/>JSON</span><a href="#recoveredjson" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">RecoveredJSON</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6510">src/pb/clientpb/client.ts:6510</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6510">src/pb/clientpb/client.ts:6510</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="shardlimit"><span>Shard<wbr/>Limit</span><a href="#shardlimit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ShardLimit</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6512">src/pb/clientpb/client.ts:6512</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6512">src/pb/clientpb/client.ts:6512</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="shardskip"><span>Shard<wbr/>Skip</span><a href="#shardskip" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ShardSkip</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6511">src/pb/clientpb/client.ts:6511</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6511">src/pb/clientpb/client.ts:6511</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="startedat"><span>Started<wbr/>At</span><a href="#startedat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">StartedAt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6489">src/pb/clientpb/client.ts:6489</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6489">src/pb/clientpb/client.ts:6489</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="state"><span>State</span><a href="#state" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">State</span><span class="tsd-signature-symbol">:</span> <a href="../enums/clientpb.CrackTaskState.html" class="tsd-signature-type tsd-kind-enum">CrackTaskState</a></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6502">src/pb/clientpb/client.ts:6502</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6502">src/pb/clientpb/client.ts:6502</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stderr"><span>Stderr</span><a href="#stderr" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Stderr</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6494">src/pb/clientpb/client.ts:6494</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6494">src/pb/clientpb/client.ts:6494</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stderrtotalbytes"><span>Stderr<wbr/>Total<wbr/>Bytes</span><a href="#stderrtotalbytes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">StderrTotalBytes</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6499">src/pb/clientpb/client.ts:6499</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6499">src/pb/clientpb/client.ts:6499</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stderrtruncated"><span>Stderr<wbr/>Truncated</span><a href="#stderrtruncated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">StderrTruncated</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6497">src/pb/clientpb/client.ts:6497</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6497">src/pb/clientpb/client.ts:6497</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stdout"><span>Stdout</span><a href="#stdout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">Stdout</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Buffer</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6492">src/pb/clientpb/client.ts:6492</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6492">src/pb/clientpb/client.ts:6492</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stdouttotalbytes"><span>Stdout<wbr/>Total<wbr/>Bytes</span><a href="#stdouttotalbytes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">StdoutTotalBytes</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6498">src/pb/clientpb/client.ts:6498</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6498">src/pb/clientpb/client.ts:6498</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stdouttruncated"><span>Stdout<wbr/>Truncated</span><a href="#stdouttruncated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">StdoutTruncated</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6496">src/pb/clientpb/client.ts:6496</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6496">src/pb/clientpb/client.ts:6496</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatedat"><span>Updated<wbr/>At</span><a href="#updatedat" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">UpdatedAt</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/897b357ab8a7c36ca084ea673c788269074e9ced/src/pb/clientpb/client.ts#L6506">src/pb/clientpb/client.ts:6506</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/sliverarmory/sliver-script/blob/b4aefb4d111b7784ba1f0f141f12996c8ff8b821/src/pb/clientpb/client.ts#L6506">src/pb/clientpb/client.ts:6506</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

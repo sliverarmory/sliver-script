@@ -71,7 +71,7 @@ responses retain the existing 64 KiB limit.
 ### Builds, cores, transforms, and profiles
 
 The client targets Sliver's build pipeline at commit
-[`5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232`](https://github.com/BishopFox/sliver/commit/5c1b53c098f6eb07a2f7d7e0948edc12cf4d2232).
+[`c3b2a99293321c73293d9be877e7ff89d016b3f3`](https://github.com/BishopFox/sliver/commit/c3b2a99293321c73293d9be877e7ff89d016b3f3).
 Requests use the generated `clientpb` field names. Partial request objects are
 accepted and protobuf defaults are filled automatically; responses retain every
 field, including artifact history, worker selection, migration errors, and
